@@ -1,8 +1,12 @@
-# Sums (3Sum, 3Sum Closest, 4Sum)
+# Sums (Two Sum, 3Sum, 3Sum Closest, 4Sum)
 
 ## General solution
 
-1. **Sort** the array. Two pointers only work on sorted data: moving the left pointer right must give a bigger number, and moving the right pointer left a smaller one. Sorting is allowed because the answer is **values**, not indices.
+**Two Sum is the odd one out:** it asks for **indices**, so you can't sort (sorting moves the numbers). Use a `HashMap` instead: for each number, check whether `target - nums[i]` was already seen. O(n).
+
+**3Sum, 3Sum Closest, 4Sum** ask for **values**, so sorting is allowed:
+
+1. **Sort** the array. Two pointers only work on sorted data: moving the left pointer right must give a bigger number, and moving the right pointer left a smaller one.
 2. **Fix** some numbers with loops: 1 for 3Sum, 2 for 4Sum.
 3. Find the last two with **two pointers from both ends**:
    - left starts right after the last fixed number, right starts at the end
@@ -18,11 +22,39 @@ Sorting is O(n log n), smaller than the main loops, so it is free.
 
 | Problem | Fixed loops | Time |
 |---|---|---|
+| Two Sum (HashMap) | 0 | O(n) |
 | 3Sum | 1 | O(n²) |
 | 3Sum Closest | 1 | O(n²) |
 | 4Sum | 2 | O(n³) |
 
 ---
+
+## 1. Two Sum (Easy) — `0001-two-sum.java`
+
+https://leetcode.com/problems/two-sum/
+
+**Idea (my version):** check every pair with two nested loops; stop at the first pair that adds up to `target`.
+
+**Complexity:** O(n²) time, O(1) space.
+
+**Traps I hit:**
+- `var int[] result` and `var boolean found` don't compile: `var` **replaces** the type, so write one or the other.
+- `j <= nums.length` reads past the end. The last index is `length - 1`.
+- Returned the **values** instead of the **indices**.
+
+**Next: the O(n) HashMap version.**
+```java
+Map<Integer, Integer> seen = new HashMap<>(); // value -> index
+for (int i = 0; i < nums.length; i++) {
+    int complement = target - nums[i];
+    if (seen.containsKey(complement)) {
+        return new int[] { seen.get(complement), i };
+    }
+    seen.put(nums[i], i);
+}
+return new int[0];
+```
+Trade-off: O(n) extra memory for the map. The `found` flag and `break`s can also go: `return new int[] { i, j };` as soon as you find the pair.
 
 ## 15. 3Sum (Medium) — `0015-3sum.java`
 
