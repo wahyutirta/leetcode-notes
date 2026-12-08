@@ -2,7 +2,7 @@
 
 ## General solution
 
-The row pattern repeats in **cycles** of `2 × numRows − 2` characters. For `numRows = 4`, the cycle is 6:
+The row pattern repeats in **cycles** of `2 × numRows − 2` characters. For `numRows = 4`, the cycle length is 6:
 
 ```
 row 0:  step 0                     (step 6 = next cycle)
@@ -12,10 +12,10 @@ row 3:  step 3
 ```
 
 For position `i`, `step = i % cycle`:
-- going **down** (`step < numRows`): row = `step`
-- going **up**: row = `cycle − step` ("how many steps are left until the top")
+- **Down** direction (`step < numRows`): row = `step`.
+- **Up** direction: row = `cycle − step`. This is the number of steps that remain until the top.
 
-`numRows = 1` is a special case: the cycle would be 0, and `% 0` crashes.
+`numRows = 1` is a special case. The cycle length is 0, and `% 0` causes a crash.
 
 ---
 
@@ -23,29 +23,29 @@ For position `i`, `step = i % cycle`:
 
 https://leetcode.com/problems/zigzag-conversion/
 
-**Idea:** fill a `char[]` **row by row**. For each row `r`, scan the whole string and copy every character whose row is `r` into the next empty slot (`pos`).
+**Method:** Fill a `char[]` **one row at a time**. For each row `r`, read the full string. Copy each character that is in row `r` into the next empty position (`pos`).
 
-**Why row by row:** in a single pass, you can't know where a character lands in the answer. That depends on how many characters the rows **above** it get, which you only know at the end.
+**Why one row at a time:** In one pass, you cannot know the position of a character in the result. The position depends on the number of characters in the rows **above** it. You know this number only at the end.
 
-**Complexity:** O(n × numRows) time (at most about 1,000 × 1,000 on LeetCode), O(n) space for the output.
+**Complexity:** O(n × numRows) time. On LeetCode, this is a maximum of approximately 1,000 × 1,000. O(n) space for the output.
 
-**Traps I hit:**
-- `ArrayList.get(i)` on an empty list **throws**; it never returns `null` (that's `Map.get`). Create all rows first.
-- An inner loop over `j` that did nothing → every character added `numRows` times.
-- Going up: `step − numRows` is wrong; it's `cycle − step`.
+**Errors that I made:**
+- `ArrayList.get(i)` on an empty list **throws** an exception. It never returns `null`. Only `Map.get` returns `null`. Make all rows first.
+- An inner loop on `j` did nothing. Thus, the code added each character `numRows` times.
+- Up direction: `step − numRows` is incorrect. Use `cycle − step`.
 - `listResult.add(row)` adds at the **end**, not at index `row`.
 
-**More traps (from my first attempt, in an earlier chat):**
-- `i % numRows` only counts **up** (`0 1 2 0 1 2`). No modulo can count back down: use `% cycle` to find the position, then fold the way up with `cycle − step`.
-- `i % cycle` without folding gives positions up to `cycle − 1`, but rows only go to `numRows − 1` → `ArrayIndexOutOfBoundsException`.
-- The cycle is the length of **one trip** down and back up, not `s.length()`. The string length only decides how many trips there are.
-- `String` has no `append`. Arrays have no `join()`: use `String.join("", rows)`.
-- Unfilled `String` rows are `null`, and `String.join` writes the text `"null"`. Fill them first with `Arrays.fill(rows, "")`.
-- Don't use `Arrays.fill` with `new StringBuilder()`: every row would share **one** builder. Create one per row in a loop.
-- `[]String` → `String[]`. `split()` needs an argument, and you don't need it: `s.charAt(i)` reads any character.
+**More errors (from my first attempt, in an earlier chat):**
+- `i % numRows` only counts **up** (`0 1 2 0 1 2`). No modulo can count down again. Use `% cycle` to find the position. Then use `cycle − step` for the up direction.
+- `i % cycle` alone gives positions up to `cycle − 1`. But the rows go only to `numRows − 1`. The result is `ArrayIndexOutOfBoundsException`.
+- The cycle is the length of **one trip** down and up again. It is not `s.length()`. The string length sets only the number of trips.
+- `String` has no `append` method. Arrays have no `join()` method. Use `String.join("", rows)`.
+- If you do not fill the `String` rows, they are `null`. Then `String.join` writes the text `"null"`. Fill them first with `Arrays.fill(rows, "")`.
+- Do not use `Arrays.fill` with `new StringBuilder()`. All rows then share **one** builder. Make one builder for each row in a loop.
+- `[]String` is incorrect. Write `String[]`. `split()` needs an argument, and you do not need `split()`: `s.charAt(i)` reads all characters.
 
-**Other approaches:**
-- **`String[]` buckets (my first version):** `Arrays.fill(rows, "")`, then `rows[row] += s.charAt(i)` for each character, then `String.join("", rows)`. One pass, but `+=` copies the whole row each time; `StringBuilder[]` avoids that.
-- **One list per row** (`List<List<Character>>`, rows created first, `rows.get(row).add(c)`), then join the rows: one pass, O(n).
-- **Jump directly, O(n) without lists:** for each row `r` and each cycle start `c`, row `r` gets index `c + r`, and middle rows also get `c + cycle − r`. Each character is visited once.
-- `if (numRows >= s.length()) return s;` skips empty passes.
+**Other methods:**
+- **`String[]` rows (my first version):** `Arrays.fill(rows, "")`, then `rows[row] += s.charAt(i)` for each character, then `String.join("", rows)`. This method uses one pass, but `+=` copies the full row each time. `StringBuilder[]` prevents this copy.
+- **One list for each row:** use `List<List<Character>>`, make the rows first, then `rows.get(row).add(c)`. Then join the rows. One pass, O(n).
+- **Jump directly, O(n) without lists:** for each row `r` and each cycle start `c`, row `r` gets index `c + r`. Middle rows also get `c + cycle − r`. The code reads each character one time.
+- `if (numRows >= s.length()) return s;` prevents empty passes.

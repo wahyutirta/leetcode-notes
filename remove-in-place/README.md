@@ -2,19 +2,19 @@
 
 ## General solution
 
-**Read/write pointers** (also called fast/slow):
-- `j` **reads** every element
-- `i` marks **where the next kept value goes**
-- when `nums[j]` should be kept: write it at `i`, then move `i`
-- at the end, the kept values are at the front, and LeetCode only checks the first `k` positions
+**Read and write pointers** (also known as fast and slow pointers):
+- `j` **reads** all elements.
+- `i` is the position for the **next value that you keep**.
+- If you keep `nums[j]`, write it at `i`, then move `i`.
+- At the end, the kept values are at the start of the array. LeetCode examines only the first `k` positions.
 
-"In place" means: change the array you were given. `nums = result;` inside the method only changes your local variable, not the caller's array.
+"In place" means: change the array that you received. `nums = result;` in the method changes only your local variable. It does not change the array of the caller.
 
-**What `i` means decides the return value:**
-- "write, then move" → `i` is the **next empty slot** → return `i`
-- "move, then write" → `i` is the **last filled slot** → return `i + 1`
+**What `i` points to sets the return value:**
+- "Write, then move": `i` is the **next empty position**. Return `i`.
+- "Move, then write": `i` is the **last full position**. Return `i + 1`.
 
-**One template for both problems** ("write, then move", return `i`):
+**One template for the two problems** ("write, then move", return `i`):
 
 ```java
 // 27. Remove Element: keep values that are not val
@@ -40,7 +40,7 @@ for (int j = 1; j < nums.length; j++) {
 return i;
 ```
 
-O(n) time, O(1) space. The same template works for 283 Move Zeroes and 80 Remove Duplicates II.
+This is O(n) time and O(1) space. The same template works for 283 Move Zeroes and 80 Remove Duplicates II.
 
 ---
 
@@ -48,21 +48,21 @@ O(n) time, O(1) space. The same template works for 283 Move Zeroes and 80 Remove
 
 https://leetcode.com/problems/remove-duplicates-from-sorted-array/
 
-**Idea (my version, "move, then write"):** `i` = index of the last unique value kept. The array is sorted, so duplicates are next to each other: a value is new when it differs from `nums[i]`. Return `i + 1`.
+**Method (my version, "move, then write"):** `i` is the index of the last unique value that you keep. The array is sorted, thus duplicates are adjacent. A value is new if it is not equal to `nums[i]`. Return `i + 1`.
 
-**Traps I hit:**
-- Counted with a `HashSet` but never wrote into `nums`.
-- Compared with the **empty** slot (a new `int[]` is full of `0`s) instead of the last kept value.
-- Wrote at `i` before moving → overwrote the value I wanted to keep. Here: move first, then write.
-- `i` is an index, so the count is `i + 1`.
-- With no duplicates, `nums[i] = nums[j]` copies a value onto itself (`i == j`). That's fine.
+**Errors that I made:**
+- I counted with a `HashSet`, but I did not write into `nums`.
+- I compared with the **empty** position. A new `int[]` contains only `0` values. Compare with the last value that you kept.
+- I wrote at `i` before I moved `i`. This wrote over a value that I had to keep. In this version, move first, then write.
+- `i` is an index. The count is `i + 1`.
+- If there are no duplicates, `nums[i] = nums[j]` copies a value onto itself (`i == j`). This is correct.
 
 ## 27. Remove Element (Easy) — `0027-remove-element.java`
 
 https://leetcode.com/problems/remove-element/
 
-**Idea (my version, swap):** `i` = next slot to fill. When `nums[i]` is `val`, `j` searches for the next value that is not `val` and swaps it into `i`. Return `i`.
+**Method (my version, swap):** `i` is the next position to fill. If `nums[i]` is `val`, `j` finds the next value that is not `val`. Then the code swaps that value into position `i`. Return `i`.
 
-**Traps I hit:**
-- My counter only went up on swaps, so values already in place (like the leading `0, 1`) were never counted. `i` is the right count.
-- LeetCode accepts the kept values in **any order**.
+**Errors that I made:**
+- My counter increased only on swaps. Thus, it did not count the values that were already in the correct position, for example the first `0, 1`. `i` is the correct count.
+- LeetCode accepts the kept values in **all** orders.
