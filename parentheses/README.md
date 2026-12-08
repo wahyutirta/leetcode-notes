@@ -3,11 +3,11 @@
 ## General solution
 
 Use a **stack**:
-- opening bracket → push it
-- closing bracket → the top of the stack must be the matching opening bracket; pop it. Empty stack or wrong top → invalid.
-- at the end, the stack must be empty (no openings left over)
+- Opening bracket: push it.
+- Closing bracket: the top of the stack must be the opening bracket of the same type. Pop it. If the stack is empty or the top is incorrect, the string is not valid.
+- At the end, the stack must be empty. If opening brackets remain, the string is not valid.
 
-Quick exit: an odd length can never be valid.
+Fast exit: a string with an odd length is never valid.
 
 ---
 
@@ -15,19 +15,19 @@ Quick exit: an odd length can never be valid.
 
 https://leetcode.com/problems/valid-parentheses/
 
-**Idea:** the map's keys are the **closing** brackets, so `!pairs.containsKey(c)` means `c` is an opening bracket. The input only has bracket characters, so "not closing" = "opening".
+**Method:** The keys of the map are the **closing** brackets. Thus, `!pairs.containsKey(c)` means that `c` is an opening bracket. The input contains only bracket characters. Thus, "not closing" is the same as "opening".
 
 **Complexity:** O(n) time, O(n) space.
 
-**Traps I hit:**
-- `==` / `!=` on `String`s compares **objects**, not text → use `.equals()`, or work with `char`.
-- `Map<String, String>` searched with a `char` never finds anything: key types must match.
-- A closing bracket with an **empty** stack must return `false` right away (`")"`, `"))"`). I once changed `empty || wrong` into `!empty && wrong`, and `"))"` became valid.
-- Leftover openings (`"(("`) → invalid.
+**Errors that I made:**
+- `==` and `!=` on `String` values compare **objects**, not text. Use `.equals()`, or use `char`.
+- If the map is `Map<String, String>` and you search with a `char`, the search never finds a key. The key types must be the same.
+- For a closing bracket and an **empty** stack, return `false` immediately (`")"`, `"))"`). I changed `empty || wrong` into `!empty && wrong`, and then `"))"` was valid.
+- If opening brackets remain at the end (`"(("`), the string is not valid.
 
-**Possible improvements:**
-- `stack.peek()` instead of `stack.get(stack.size() - 1)`.
-- `stack.peek() != pairs.get(c)` compares two `Character` **objects**. It only works because Java reuses cached objects for small characters. Safer: `char top = stack.peek();` then compare.
-- `ArrayDeque` instead of the old `Stack` class, or a `char[]` with a `top` index (all primitives, fastest).
-- Trick without a map: on `(` push `)`, on `[` push `]`, on `{` push `}`. For a closing bracket, pop and compare with `c` directly.
-- The `else if` and `else` branches re-check things the earlier branches already handled. Both can become one condition: `stack.isEmpty() || top != expected` → `false`.
+**Improvements:**
+- Use `stack.peek()`, not `stack.get(stack.size() - 1)`.
+- `stack.peek() != pairs.get(c)` compares two `Character` **objects**. It works only because Java uses the same cached objects again for small characters. A safer method is `char top = stack.peek();`, then compare.
+- Use `ArrayDeque`, not the old `Stack` class. Or use a `char[]` with a `top` index. This method uses only primitives and is the fastest.
+- A method without a map: for `(`, push `)`. For `[`, push `]`. For `{`, push `}`. For a closing bracket, pop and compare the result with `c`.
+- The `else if` and `else` branches check conditions that the earlier branches already checked. Change them into one condition: if `stack.isEmpty() || top != expected`, return `false`.

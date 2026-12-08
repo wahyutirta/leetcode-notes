@@ -2,16 +2,16 @@
 
 ## General solution
 
-Add numbers **digit by digit with a carry**, the same way as column addition on paper:
+Add the numbers **one digit at a time, with a carry**. This is the same as column addition on paper:
 
 - `sum = digit1 + digit2 + carry`
-- digit to keep: `sum % 10`
-- new carry: `sum / 10` (0 or 1)
-- keep going while **either** number has digits left **or** the carry is not 0
+- The digit to keep: `sum % 10`
+- The new carry: `sum / 10` (0 or 1)
+- Continue while **one of the numbers** has digits, **or** while the carry is not 0.
 
-Don't convert the whole input into an `int` or `long`: the numbers can be far too long (up to 100 digits).
+Do not convert all of the input into an `int` or `long`. The numbers can be too long. They can have a maximum of 100 digits.
 
-The same idea works for Add Binary (`% 2`, `/ 2`), Add Strings, and Plus One.
+The same method works for Add Binary (`% 2`, `/ 2`), Add Strings, and Plus One.
 
 ---
 
@@ -19,21 +19,21 @@ The same idea works for Add Binary (`% 2`, `/ 2`), Add Strings, and Plus One.
 
 https://leetcode.com/problems/add-two-numbers/
 
-**Idea:** the lists store the digits **backwards** (`342` is `2 → 4 → 3`), so the head is the ones digit. That's exactly where column addition starts, so walk both lists from the head and build the result as you go.
+**Method:** The lists store the digits in **reverse** order: `342` is `2 → 4 → 3`. Thus, the head is the ones digit. Column addition also starts at the ones digit. Read the two lists from the head, and make the result during the walk.
 
-**Complexity:** O(max(m, n)) time, and the result list is the only extra memory.
+**Complexity:** O(max(m, n)) time. The result list is the only extra memory.
 
-**Traps I hit:**
-- Pointers started at `null` instead of `l1` / `l2` → `NullPointerException`.
-- `System.out.println` doesn't take format arguments → `printf`.
-- Missing `return` in a method that returns `ListNode`.
-- Building the number as a string: it reads backwards (`"243"` for 342), and 100 digits don't fit in any number type.
-- **`/` and `%` swapped:** `% 10` is the digit, `/ 10` is the carry. With them swapped, the carry never reached 0 → infinite loop.
-- Returned the **last** node instead of the first: keep a separate `head`.
-- `|| carry != 0` in the loop condition handles a final carry: `[5] + [5] = [0, 1]`.
+**Errors that I made:**
+- The pointers started at `null`, not at `l1` and `l2`. The result was `NullPointerException`.
+- `System.out.println` does not accept format arguments. Use `printf`.
+- A method that returns `ListNode` had no `return` statement.
+- I made the number as a string. The string is in reverse order (`"243"` for 342). Also, 100 digits are too many for all number types.
+- **I used `/` and `%` in the wrong positions.** `% 10` gives the digit, and `/ 10` gives the carry. With the wrong order, the carry never became 0. The result was an infinite loop.
+- I returned the **last** node, not the first node. Keep a different `head` variable.
+- `|| carry != 0` in the loop condition adds a final carry: `[5] + [5] = [0, 1]`.
 
-**Possible improvements:**
-- `int carry` instead of `Integer carry` (no boxing on every loop).
-- **Dummy node:** `ListNode dummy = new ListNode(0); tail = dummy;` removes the `current_node == null` check. Return `dummy.next`.
-- Start the sum at the carry (`int sum = carry;`) so you add it only once.
-- 1 ms vs 2–3 ms on LeetCode is mostly noise: the same code can give different times.
+**Improvements:**
+- Use `int carry`, not `Integer carry`. Then Java does not box the value in each loop.
+- **Dummy node:** `ListNode dummy = new ListNode(0); tail = dummy;`. Then you do not need the check `current_node == null`. Return `dummy.next`.
+- Start the sum at the carry: `int sum = carry;`. Then you add the carry only one time.
+- On LeetCode, the difference between 1 ms and 2–3 ms is almost always random. The same code can give different times.

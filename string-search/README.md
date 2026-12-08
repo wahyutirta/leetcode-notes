@@ -2,13 +2,13 @@
 
 ## General solution
 
-**Fixed-size window:** the window is always as wide as the pattern. Try every start position where the whole pattern still fits, compare character by character, and stop at the first mismatch.
+**Fixed-size window:** The window always has the same length as the pattern. Try each start position where the full pattern fits. Compare one character at a time, and stop at the first difference.
 
-Faster algorithms exist (O(n + m)):
-- **KMP:** after a mismatch, reuses what already matched; never moves backward in the text.
-- **Rabin-Karp:** compares hash numbers of windows; updates the hash in O(1) as the window slides.
+Faster algorithms are available (O(n + m)):
+- **KMP:** After a difference, KMP uses again the part that was equal. It never moves back in the text.
+- **Rabin-Karp:** It compares hash numbers of windows. When the window moves, it updates the hash in O(1).
 
-In real code, `haystack.indexOf(needle)` does it in one line.
+In real code, `haystack.indexOf(needle)` does this in one line.
 
 ---
 
@@ -16,18 +16,18 @@ In real code, `haystack.indexOf(needle)` does it in one line.
 
 https://leetcode.com/problems/find-the-index-of-the-first-occurrence-in-a-string/
 
-**Idea:** outer loop over start `i` while `i + needleLen <= haystackLen`; inner loop over `j`. If the inner loop reaches `j == needleLen`, every character matched → return `i`.
+**Method:** The outer loop moves the start `i` while `i + needleLen <= haystackLen`. The inner loop moves `j`. If the inner loop gets to `j == needleLen`, all characters are equal. Return `i`.
 
-**Complexity:** O(n × m) worst case, O(1) space.
+**Complexity:** O(n × m) in the worst case, O(1) space.
 
-**Why `charAt` never goes out of bounds:** the biggest index read is `i + j`, with `j ≤ needleLen - 1`, so `i + j ≤ i + needleLen - 1 ≤ haystackLen - 1`. If the needle is longer than the haystack, the loop never runs → `-1`.
+**Why `charAt` never reads outside the string:** The largest index that the code reads is `i + j`, and `j ≤ needleLen - 1`. Thus, `i + j ≤ i + needleLen - 1 ≤ haystackLen - 1`. If the needle is longer than the haystack, the loop does not run, and the result is `-1`.
 
-**Traps I hit:**
-- `&&` runs before `||`: `(a && b) || i != -1` kept looping forever.
-- Only compared with the **start** of the haystack instead of trying every start.
-- `subHaystack == needle` compares objects → `.equals()` (with an **s**).
-- `j` declared inside the inner `for` cannot be checked after the loop: declare it before.
-- Read `ch` from `needle` instead of `haystack`.
-- Returned `i` after every inner loop, even without a match.
+**Errors that I made:**
+- `&&` runs before `||`. Thus, `(a && b) || i != -1` caused an infinite loop.
+- I compared only with the **start** of the haystack. Try all start positions.
+- `subHaystack == needle` compares objects. Use `.equals()` (with an **s**).
+- If you declare `j` in the inner `for`, you cannot examine it after the loop. Declare it before the loop.
+- I read `ch` from `needle`, not from `haystack`.
+- I returned `i` after each inner loop, also when there was no match.
 
-**Earlier version:** `haystack.substring(i, i + needleLen).equals(needle)`. Correct, but `substring` creates a new `String` every time, even when the first character already differs.
+**Earlier version:** `haystack.substring(i, i + needleLen).equals(needle)`. This is correct, but `substring` makes a new `String` each time. It does this also when the first character is already different.

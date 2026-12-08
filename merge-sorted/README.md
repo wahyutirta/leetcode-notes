@@ -2,7 +2,7 @@
 
 ## General solution
 
-Walk two sorted inputs at the same time, with one pointer each. At every step, take the **smaller** front value and move only that pointer. When one input runs out, keep taking from the other. This visits everything in sorted order in O(n + m).
+Use one pointer for each of the two sorted inputs. At each step, take the **smaller** front value, and move only that pointer. When one input is empty, take all the other values from the other input. This gives all values in sorted order in O(n + m).
 
 ---
 
@@ -10,34 +10,34 @@ Walk two sorted inputs at the same time, with one pointer each. At every step, t
 
 https://leetcode.com/problems/median-of-two-sorted-arrays/
 
-**Idea:** merge-walk, but do not store the merged array. Keep only the last two values picked (`prev`, `curr`) and take `length / 2 + 1` steps.
-- odd length → `curr`
-- even length → `(prev + curr) / 2.0`
+**Method:** Do a merge walk, but do not store the merged array. Keep only the last two values that you took (`prev`, `curr`). Do `length / 2 + 1` steps.
+- Odd length: the result is `curr`.
+- Even length: the result is `(prev + curr) / 2.0`.
 
 **Complexity:** O(m + n) time, O(1) space.
 
-**Traps I hit:**
-- Moving the pointer of the **bigger** value. Move the smaller one.
-- Two `if` blocks that could both run → two steps per loop. Exactly one pointer must move each step.
-- Reading `nums1[pos1] + nums2[pos2]` at the end: the two middle values can both come from the **same** array, and a pointer can be past the end (`[1, 2]` + `[3, 4]` crashes). Save the values **while** walking.
-- `(a + b) / 2` with `int`s loses the `.5` → divide as `double`.
-- Odd length: do not average.
+**Errors that I made:**
+- I moved the pointer of the **larger** value. Move the pointer of the smaller value.
+- Two `if` blocks can both run. Then one loop does two steps. Make sure that exactly one pointer moves in each step.
+- At the end, I read `nums1[pos1] + nums2[pos2]`. This is not correct, because the two middle values can come from the **same** array. Also, a pointer can be after the end: `[1, 2]` + `[3, 4]` causes a crash. Save the values **during** the walk.
+- `(a + b) / 2` with `int` values removes the `.5`. Divide as `double`.
+- For an odd length, do not calculate the average.
 
-**Next:** LeetCode asks for O(log(m + n)). Binary search a **cut** in the shorter array so the two left parts hold half of all numbers. The cut is right when `L1 ≤ R2` and `L2 ≤ R1`. Use `Integer.MIN_VALUE` / `MAX_VALUE` when a side of a cut is empty. Odd total → `max(L1, L2)`; even → `(max(L1, L2) + min(R1, R2)) / 2.0`.
+**Next step:** LeetCode asks for O(log(m + n)). Use a binary search to find a **cut** in the shorter array. The two left parts must hold half of all the numbers. The cut is correct when `L1 ≤ R2` and `L2 ≤ R1`. If one side of a cut is empty, use `Integer.MIN_VALUE` or `Integer.MAX_VALUE`. For an odd total, the result is `max(L1, L2)`. For an even total, the result is `(max(L1, L2) + min(R1, R2)) / 2.0`.
 
 ## 21. Merge Two Sorted Lists (Easy) — `0021-merge-two-sorted-lists.java`
 
 https://leetcode.com/problems/merge-two-sorted-lists/
 
-**Idea:** pick the smaller node, link it after the result's tail, then move that list's pointer.
+**Method:** Select the smaller node. Connect it after the tail of the result. Then move the pointer of that list.
 
-**Complexity:** O(n + m) time, O(1) space (the existing nodes are relinked).
+**Complexity:** O(n + m) time, O(1) space. The method uses the nodes that exist again. It does not make new nodes.
 
-**Traps I hit:**
-- **Order matters:** link first (`tail.next = node; tail = node;`), **then** move the list pointer. Moving first skips the chosen node and can make a node point to **itself** → infinite loop.
+**Errors that I made:**
+- **The order is important.** First, connect the node: `tail.next = node; tail = node;`. **Then** move the list pointer. If you move the pointer first, the method does not use the selected node. Also, a node can point to **itself**, and the result is an infinite loop.
 
-**Possible improvements:**
-- **Dummy node:** start the result with a fake node (`ListNode dummy = new ListNode(0); tail = dummy;`). `tail` is never `null`, so all the `headResult == null` branches go away. Return `dummy.next`.
-- When one list runs out, the rest of the other list is already linked: attach it in one line instead of one node at a time.
-- `else if (b <= a)` after `if (a <= b)` can be just `else`.
-- With both changes, the method is about 10 lines.
+**Improvements:**
+- **Dummy node:** Start the result with an empty node: `ListNode dummy = new ListNode(0); tail = dummy;`. Then `tail` is never `null`, and you do not need the `headResult == null` branches. Return `dummy.next`.
+- When one list is empty, the nodes that remain in the other list are already connected. Connect them with one line. Do not connect them one node at a time.
+- After `if (a <= b)`, you can replace `else if (b <= a)` with `else`.
+- With these two changes, the method has approximately 10 lines.

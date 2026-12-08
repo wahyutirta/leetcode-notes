@@ -1,6 +1,6 @@
 # LeetCode Notes
 
-My LeetCode practice in Java, grouped by **problem family**.
+My LeetCode practice in Java. The problems are in groups. Each group is a **problem family**.
 
 ```
 problem-family/
@@ -9,95 +9,113 @@ problem-family/
 └── README.md             ← the general solution for the family + notes per problem
 ```
 
-Each `.java` file is one standalone LeetCode submission (`class Solution`). Compile them one at a time: they all use the same class name.
+Each `.java` file is one LeetCode submission (`class Solution`). You can paste each file directly into LeetCode. All files use the same class name. Compile them one at a time.
+
+**Language:** The text in this repository follows the rules of ASD-STE100 Simplified Technical English (STE). Each sentence is short and has one instruction or one fact. Each word refers to one thing only. Java names, LeetCode names and code are technical names. They are not changed.
+
+**Sections in each family README:**
+- **General solution:** the method for all problems in the family.
+- **Method:** how my solution works.
+- **Complexity:** time and space.
+- **Errors that I made:** the errors that I found during my work, and how to prevent them.
+- **Improvements** and **Next step:** what to do when I solve the problem again.
 
 ## Problems
 
-| # | Problem | Difficulty | Family | Key idea |
+| # | Problem | Difficulty | Family | Method |
 |---|---|---|---|---|
-| 1 | Two Sum | Easy | [sums](sums/) | check every pair (next: HashMap, O(n)) |
-| 2 | Add Two Numbers | Medium | [add-numbers](add-numbers/) | digit by digit with carry |
-| 3 | Longest Substring Without Repeating Characters | Medium | [sliding-window](sliding-window/) | grow right, shrink left on a duplicate |
-| 4 | Median of Two Sorted Arrays | Hard | [merge-sorted](merge-sorted/) | merge walk, keep `prev` / `curr` |
-| 5 | Longest Palindromic Substring | Medium | [palindrome](palindrome/) | expand from each center (odd + even) |
+| 1 | Two Sum | Easy | [sums](sums/) | examine all pairs (next step: HashMap, O(n)) |
+| 2 | Add Two Numbers | Medium | [add-numbers](add-numbers/) | add one digit at a time, with a carry |
+| 3 | Longest Substring Without Repeating Characters | Medium | [sliding-window](sliding-window/) | move `right` forward; if a character repeats, move `left` forward |
+| 4 | Median of Two Sorted Arrays | Hard | [merge-sorted](merge-sorted/) | merge walk, keep `prev` and `curr` |
+| 5 | Longest Palindromic Substring | Medium | [palindrome](palindrome/) | expand from each center (odd and even length) |
 | 6 | Zigzag Conversion | Medium | [zigzag](zigzag/) | row cycle of `2 × numRows − 2` |
-| 9 | Palindrome Number | Easy | [palindrome](palindrome/) | compare first / last digit with `/` and `%` |
-| 12 | Integer to Roman | Medium | [roman-numerals](roman-numerals/) | digit by digit, (one, five, ten) letters |
-| 13 | Roman to Integer | Easy | [roman-numerals](roman-numerals/) | smaller than next → subtract |
-| 15 | 3Sum | Medium | [sums](sums/) | sort + fix 1 + two pointers |
-| 16 | 3Sum Closest | Medium | [sums](sums/) | sort + fix 1 + two pointers |
-| 17 | Letter Combinations of a Phone Number | Medium | [combinations](combinations/) | build round by round |
-| 18 | 4Sum | Medium | [sums](sums/) | sort + fix 2 + two pointers, `long` |
+| 9 | Palindrome Number | Easy | [palindrome](palindrome/) | compare the first and the last digit with `/` and `%` |
+| 12 | Integer to Roman | Medium | [roman-numerals](roman-numerals/) | one digit at a time, with (one, five, ten) letters |
+| 13 | Roman to Integer | Easy | [roman-numerals](roman-numerals/) | if a symbol is smaller than the next symbol, subtract it |
+| 15 | 3Sum | Medium | [sums](sums/) | sort, hold 1 number, two pointers |
+| 16 | 3Sum Closest | Medium | [sums](sums/) | sort, hold 1 number, two pointers |
+| 17 | Letter Combinations of a Phone Number | Medium | [combinations](combinations/) | make the results one digit longer in each round |
+| 18 | 4Sum | Medium | [sums](sums/) | sort, hold 2 numbers, two pointers, `long` |
 | 20 | Valid Parentheses | Easy | [parentheses](parentheses/) | stack |
-| 21 | Merge Two Sorted Lists | Easy | [merge-sorted](merge-sorted/) | link first, then move |
-| 26 | Remove Duplicates from Sorted Array | Easy | [remove-in-place](remove-in-place/) | read / write pointers |
-| 27 | Remove Element | Easy | [remove-in-place](remove-in-place/) | read / write pointers |
+| 21 | Merge Two Sorted Lists | Easy | [merge-sorted](merge-sorted/) | connect the node, then move the pointer |
+| 26 | Remove Duplicates from Sorted Array | Easy | [remove-in-place](remove-in-place/) | read and write pointers |
+| 27 | Remove Element | Easy | [remove-in-place](remove-in-place/) | read and write pointers |
 | 28 | Find the Index of the First Occurrence in a String | Easy | [string-search](string-search/) | fixed-size window |
 
-## Patterns cheat sheet
+## Pattern summary
 
-**Two pointers, opposite ends** (sorted array, pairs):
-`l = 0`, `r = n − 1`. Sum too small → `l++`, too big → `r--`. Needs sorted data. Used in 3Sum, 3Sum Closest, 4Sum, Container With Most Water (move the shorter line).
+**Two pointers from the two ends** (sorted array, pairs):
+- Set `l = 0` and `r = n − 1`.
+- If the sum is too small, do `l++`. If the sum is too large, do `r--`.
+- The data must be sorted.
+- Problems: 3Sum, 3Sum Closest, 4Sum, and Container With Most Water. In Container With Most Water, move the pointer of the shorter line.
 
-**Two pointers, read / write** (in-place, O(1) space):
-`j` reads everything, `i` is where the next kept value goes. "Write, then move" → return `i`. "Move, then write" → return `i + 1`.
+**Read and write pointers** (in place, O(1) space):
+- `j` reads all values.
+- `i` is the position for the next value that you keep.
+- If you write and then move, return `i`. If you move and then write, return `i + 1`.
 
-**Sliding window** (contiguous subarray / substring, "longest", "shortest", "at most K"):
-- fixed size `k`: add the new element, remove `nums[r − k]`
-- longest valid: grow `r`; **while invalid**, shrink `l`
-- shortest valid: grow `r`; **while valid**, record, then shrink `l`
-- does not work for sums with negative numbers → prefix sum + hashmap
+**Sliding window** (contiguous subarray or substring: "longest", "shortest", "at most K"):
+- Fixed size `k`: add the new element. Then remove `nums[r − k]`.
+- Longest valid window: increase `r`. **While the window is not valid**, increase `l`.
+- Shortest valid window: increase `r`. **While the window is valid**, record the result, then increase `l`.
+- Sums with negative numbers: a sliding window does not work. Use prefix sum + hashmap.
 
-| If the problem says... | Try |
+| If the problem contains these words | Use |
 |---|---|
 | substring, subarray, longest, shortest, at most K | sliding window |
-| sorted, pair, palindrome, two lines | two pointers from both ends |
-| in-place, O(1) extra space | read / write pointers |
+| sorted, pair, palindrome, two lines | two pointers from the two ends |
+| in place, O(1) extra space | read and write pointers |
 | subarray sum with negative numbers | prefix sum + hashmap |
 
-## Java gotchas I hit
+## Java rules to remember
 
-- `==` on `String` / `Character` / `Integer` compares **objects**. Use `.equals()`, or make one side a primitive.
-- `(long) a + b + c + d`: cast the **first** value. `long x = a + b + c + d;` overflows before storing.
-- `Math.abs(Integer.MIN_VALUE)` is still negative, and `target - Integer.MAX_VALUE` can overflow. Start "best so far" with a real value.
-- `continue` inside a `while` loop skips the `i++` at the bottom → infinite loop. Use `for`.
-- `f(n--)` passes the **old** `n`.
+- `==` on `String`, `Character` or `Integer` compares **objects**. Use `.equals()`, or make one side a primitive.
+- In `(long) a + b + c + d`, cast the **first** value. `long x = a + b + c + d;` causes an overflow before Java stores the value.
+- `Math.abs(Integer.MIN_VALUE)` is a negative value. `target - Integer.MAX_VALUE` can cause an overflow. Set the first "best" value to a real result.
+- In a `while` loop, `continue` does not do the `i++` at the bottom. The result is an infinite loop. Use a `for` loop.
+- `f(n--)` sends the **old** value of `n`.
 - `&&` runs before `||`.
-- `ArrayList.get(i)` on a missing index **throws** (`Map.get` returns `null`).
-- `List` / `Map` are interfaces: `new ArrayList<>()`, `new HashMap<>()`. Generics need objects: `Character`, not `char`.
-- For-each does not work on a `String`: use `toCharArray()` or `charAt(i)`.
-- `"a"` is a `String`, `'a'` is a `char`. `{1, 2, 3}` only works when declaring an array variable; in a call use `new int[]{...}` or `List.of(...)`.
-- `nums = other;` inside a method does not change the caller's array. Write into `nums[i]`.
-- `Map.of` holds at most 10 pairs and can't be changed.
-- `x / 1000` takes the leading digit, `x % 1000` keeps the rest. For a carry: `sum % 10` is the digit, `sum / 10` the carry.
-- `substring(begin, end)` **excludes** `end`: to include index `right`, use `right + 1`.
-- Put bounds checks **first** in `&&`: `right < s.length() && s.charAt(right) == ...`.
+- `ArrayList.get(i)` with an index that does not exist **throws** an exception. `Map.get` returns `null`.
+- `List` and `Map` are interfaces. Use `new ArrayList<>()` and `new HashMap<>()`.
+- Generics need objects. Use `Character`, not `char`.
+- For-each does not work on a `String`. Use `toCharArray()` or `charAt(i)`.
+- `"a"` is a `String`, and `'a'` is a `char`.
+- `{1, 2, 3}` works only when you declare an array variable. In a method call, use `new int[]{...}` or `List.of(...)`.
+- `nums = other;` in a method does not change the array of the caller. Write into `nums[i]`.
+- `Map.of` holds a maximum of 10 pairs. You cannot change it.
+- `x / 1000` gives the first digit. `x % 1000` keeps the digits that remain.
+- For a carry, `sum % 10` is the digit and `sum / 10` is the carry.
+- `substring(begin, end)` does **not** include `end`. To include index `right`, use `right + 1`.
+- Put the bounds checks **first** in `&&`: `right < s.length() && s.charAt(right) == ...`.
 - `x % 0` throws `ArithmeticException`.
-- `var` replaces the type: `var x = ...` or `int[] x = ...`, never `var int[] x`.
-- `String(...)` is not a function: `String.valueOf(...)`. `String` has no `append`; arrays have no `join()` (use `String.join`).
-- `System.out.println` doesn't format: use `printf`. Remove debug prints before submitting.
-- Code after `while (true)` without a `break` is an "unreachable statement".
-- Unboxing a `null` `Integer` (e.g. from `map.get`) throws `NullPointerException`.
-- `Arrays.fill(arr, new StringBuilder())` puts **one shared** builder in every slot.
+- `var` replaces the type. Write `var x = ...` or `int[] x = ...`. Do not write `var int[] x`.
+- `String(...)` is not a method. Use `String.valueOf(...)`.
+- `String` has no `append` method. Arrays have no `join()` method. Use `String.join`.
+- `System.out.println` does not format text. Use `printf`. Remove the debug output before you submit.
+- If a `while (true)` loop has no `break`, the code after the loop is an "unreachable statement".
+- If Java unboxes an `Integer` that is `null` (for example, from `map.get`), it throws `NullPointerException`.
+- `Arrays.fill(arr, new StringBuilder())` puts **one** builder in all slots. All slots share this builder.
 
-## To revisit
+## Problems to do again
 
-- [ ] 1 Two Sum: the O(n) `HashMap` version
-- [ ] 2 Add Two Numbers: dummy node + `int carry`
-- [ ] 3 Longest Substring: `boolean[128]`, then the "jump `left`" version
-- [ ] 5 Longest Palindromic Substring: track indices, one `substring` at the end
-- [ ] 11 Container With Most Water: write it myself (I only read the two-pointer proof)
-- [ ] 14 Longest Common Prefix: unfinished
-- [ ] 4 Median: O(log(m + n)) binary search on the cut
-- [ ] 6 Zigzag: O(n) "jump" version
-- [ ] 17 Letter Combinations: backtracking with one `StringBuilder`
-- [ ] 21 Merge Two Lists: dummy node version
-- [ ] Re-solve 3 problems from a blank editor a few days later
+- [ ] 1 Two Sum: write the O(n) `HashMap` version.
+- [ ] 2 Add Two Numbers: use a dummy node and an `int carry`.
+- [ ] 3 Longest Substring: use a `boolean[128]`. Then write the version that moves `left` directly.
+- [ ] 5 Longest Palindromic Substring: record only the indices. Call `substring` one time at the end.
+- [ ] 11 Container With Most Water: write the solution myself. I only read the two-pointer proof.
+- [ ] 14 Longest Common Prefix: complete the solution.
+- [ ] 4 Median: write the O(log(m + n)) binary search on the cut.
+- [ ] 6 Zigzag: write the O(n) version that jumps directly to each index.
+- [ ] 17 Letter Combinations: write the backtracking version with one `StringBuilder`.
+- [ ] 21 Merge Two Lists: write the dummy node version.
+- [ ] Solve 3 problems again from an empty editor after some days.
 
 ## How I practice
 
-1. Ask for **weak hints**, not solutions.
-2. When output is wrong, **trace on paper**: a table with every variable after every step.
-3. Write one sentence for what each pointer / variable **means** before coding.
-4. Make my own test cases: empty, one element, all the same, duplicates, biggest values.
-5. Timebox: 15–20 minutes of real effort before asking.
+1. Ask for **weak hints**, not for solutions.
+2. If the output is wrong, **trace the code on paper**. Make a table that shows all variables after each step.
+3. Before you write code, write one sentence that tells what each pointer or variable **means**.
+4. Make test cases: an empty input, one element, all elements the same, duplicates, and the largest values.
+5. Set a time limit. Work for 15–20 minutes before you ask for help.

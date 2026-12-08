@@ -2,22 +2,22 @@
 
 ## General solution
 
-Roman numerals are **additive**, except six pairs where a smaller symbol comes **before** a bigger one: `IV` 4, `IX` 9, `XL` 40, `XC` 90, `CD` 400, `CM` 900.
+To read a Roman numeral, add the values of its symbols. There are six exceptions. In these pairs, a smaller symbol comes **before** a larger symbol: `IV` 4, `IX` 9, `XL` 40, `XC` 90, `CD` 400, `CM` 900.
 
-- **Integer → Roman:** handle the number one place at a time (thousands, hundreds, tens, ones). Every place uses the same pattern, only with different letters.
-- **Roman → Integer:** add each symbol, but **subtract** it when it is smaller than the next symbol.
+- **Integer to Roman:** Convert the number one position at a time: thousands, hundreds, tens, ones. All positions use the same pattern with different letters.
+- **Roman to Integer:** Add each symbol. But if a symbol is smaller than the next symbol, **subtract** it.
 
 Digit pattern, with `(one, five, ten)` = `(I, V, X)`, `(X, L, C)`, `(C, D, M)`:
 
 | Digit | Pattern | Hundreds example |
 |---|---|---|
-| 0 | nothing | `""` |
+| 0 | no letters | `""` |
 | 1–3 | one × d | 300 → `CCC` |
 | 4 | one + five | 400 → `CD` |
 | 5–8 | five + one × (d − 5) | 700 → `DCC` |
 | 9 | one + ten | 900 → `CM` |
 
-Input is at most 3999, so both are O(1) / O(length).
+The maximum input is 3999. Thus, the two methods are O(1) / O(length).
 
 ---
 
@@ -25,32 +25,32 @@ Input is at most 3999, so both are O(1) / O(length).
 
 https://leetcode.com/problems/integer-to-roman/
 
-**Idea:** take each digit with `/` and keep the rest with `%`, then convert it with the digit pattern above.
+**Method:** Find each digit with `/`, and keep the part that remains with `%`. Then convert the digit with the digit pattern above.
 
-**Traps I hit:**
-- `/` and `%` swapped: `1994 / 1000 = 1` takes the digit, `1994 % 1000 = 994` keeps the rest.
+**Errors that I made:**
+- I used `/` and `%` in the wrong positions. `1994 / 1000 = 1` gives the digit. `1994 % 1000 = 994` keeps the part that remains.
 - `x % 1` is always 0.
-- `appendSmall(res, s, n--)` passes the **old** `n` → infinite recursion. Use `n - 1`.
-- Forgot digits 6, 7, 8 (`VI`, `VII`, `VIII`).
+- `appendSmall(res, s, n--)` sends the **old** value of `n`. The result is infinite recursion. Use `n - 1`.
+- I forgot the digits 6, 7 and 8 (`VI`, `VII`, `VIII`).
 
-**Possible improvements:**
-- Use a `StringBuilder` for `result`: create once, `append`, `toString()` once at the end.
-- Replace the recursion in `appendSmall` with a loop, or `one.repeat(n)` (Java 11+).
-- Rename the 4-argument helper to `digitToRoman`: two methods called `intToRoman` is confusing.
-- Other approach: a list of 13 value/symbol pairs (1000 `M`, 900 `CM`, 500 `D`, ... 1 `I`); always take the biggest one that fits.
+**Improvements:**
+- Use a `StringBuilder` for `result`. Make it one time, use `append`, and call `toString()` one time at the end.
+- Replace the recursion in `appendSmall` with a loop, or with `one.repeat(n)` (Java 11 and later).
+- Change the name of the helper with 4 arguments to `digitToRoman`. Two methods with the name `intToRoman` are not clear.
+- Other method: use a list of 13 value/symbol pairs (1000 `M`, 900 `CM`, 500 `D`, ... 1 `I`). Always take the largest value that is not larger than the number that remains.
 
 ## 13. Roman to Integer (Easy) — `0013-roman-to-integer.java`
 
 https://leetcode.com/problems/roman-to-integer/
 
-**Idea:** compare each symbol with the next one. Smaller → it counts as negative. The last symbol is always added.
+**Method:** Compare each symbol with the next symbol. If it is smaller, it is a negative value. Always add the last symbol.
 
-**Traps I hit:**
-- Statements like `map.add(...)` cannot go directly in the class body, and `HashMap` has `put`, not `add`. Used `Map.of(...)` instead.
-- No trailing comma after the last argument of `Map.of(...)`.
-- Returning `next - current` for `IV` counted `V` twice (4 + 5 = 9). Each step should return only **its own** symbol, as + or −.
+**Errors that I made:**
+- Statements like `map.add(...)` cannot be directly in the class body. Also, `HashMap` has `put`, not `add`. I used `Map.of(...)`.
+- Do not put a comma after the last argument of `Map.of(...)`.
+- For `IV`, I returned `next - current`. This counted `V` two times (4 + 5 = 9). Each step must return only **its own** symbol, as + or −.
 
-**Possible improvements:**
-- `Map<Character, Integer>` with `'I'` keys → no `String.valueOf` for each symbol. A `switch`, or an `int[128]` indexed by `char`, is even faster.
-- Make the map `private static final`: one shared copy for the class.
-- Look up the current symbol once, at the top of `helper`.
+**Improvements:**
+- Use `Map<Character, Integer>` with `'I'` keys. Then you do not need `String.valueOf` for each symbol. A `switch`, or an `int[128]` with `char` indexes, is faster.
+- Make the map `private static final`. Then the class has one shared copy.
+- In `helper`, find the value of the current symbol one time, at the top.
