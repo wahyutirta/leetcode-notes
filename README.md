@@ -15,7 +15,11 @@ Each `.java` file is one standalone LeetCode submission (`class Solution`). Comp
 
 | # | Problem | Difficulty | Family | Key idea |
 |---|---|---|---|---|
+| 1 | Two Sum | Easy | [sums](sums/) | check every pair (next: HashMap, O(n)) |
+| 2 | Add Two Numbers | Medium | [add-numbers](add-numbers/) | digit by digit with carry |
+| 3 | Longest Substring Without Repeating Characters | Medium | [sliding-window](sliding-window/) | grow right, shrink left on a duplicate |
 | 4 | Median of Two Sorted Arrays | Hard | [merge-sorted](merge-sorted/) | merge walk, keep `prev` / `curr` |
+| 5 | Longest Palindromic Substring | Medium | [palindrome](palindrome/) | expand from each center (odd + even) |
 | 6 | Zigzag Conversion | Medium | [zigzag](zigzag/) | row cycle of `2 × numRows − 2` |
 | 9 | Palindrome Number | Easy | [palindrome](palindrome/) | compare first / last digit with `/` and `%` |
 | 12 | Integer to Roman | Medium | [roman-numerals](roman-numerals/) | digit by digit, (one, five, ten) letters |
@@ -65,10 +69,23 @@ Each `.java` file is one standalone LeetCode submission (`class Solution`). Comp
 - `"a"` is a `String`, `'a'` is a `char`. `{1, 2, 3}` only works when declaring an array variable; in a call use `new int[]{...}` or `List.of(...)`.
 - `nums = other;` inside a method does not change the caller's array. Write into `nums[i]`.
 - `Map.of` holds at most 10 pairs and can't be changed.
-- `x / 1000` takes the leading digit, `x % 1000` keeps the rest.
+- `x / 1000` takes the leading digit, `x % 1000` keeps the rest. For a carry: `sum % 10` is the digit, `sum / 10` the carry.
+- `substring(begin, end)` **excludes** `end`: to include index `right`, use `right + 1`.
+- Put bounds checks **first** in `&&`: `right < s.length() && s.charAt(right) == ...`.
+- `x % 0` throws `ArithmeticException`.
+- `var` replaces the type: `var x = ...` or `int[] x = ...`, never `var int[] x`.
+- `String(...)` is not a function: `String.valueOf(...)`. `String` has no `append`; arrays have no `join()` (use `String.join`).
+- `System.out.println` doesn't format: use `printf`. Remove debug prints before submitting.
+- Code after `while (true)` without a `break` is an "unreachable statement".
+- Unboxing a `null` `Integer` (e.g. from `map.get`) throws `NullPointerException`.
+- `Arrays.fill(arr, new StringBuilder())` puts **one shared** builder in every slot.
 
 ## To revisit
 
+- [ ] 1 Two Sum: the O(n) `HashMap` version
+- [ ] 2 Add Two Numbers: dummy node + `int carry`
+- [ ] 3 Longest Substring: `boolean[128]`, then the "jump `left`" version
+- [ ] 5 Longest Palindromic Substring: track indices, one `substring` at the end
 - [ ] 11 Container With Most Water: write it myself (I only read the two-pointer proof)
 - [ ] 14 Longest Common Prefix: unfinished
 - [ ] 4 Median: O(log(m + n)) binary search on the cut

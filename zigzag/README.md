@@ -35,7 +35,17 @@ https://leetcode.com/problems/zigzag-conversion/
 - Going up: `step − numRows` is wrong; it's `cycle − step`.
 - `listResult.add(row)` adds at the **end**, not at index `row`.
 
+**More traps (from my first attempt, in an earlier chat):**
+- `i % numRows` only counts **up** (`0 1 2 0 1 2`). No modulo can count back down: use `% cycle` to find the position, then fold the way up with `cycle − step`.
+- `i % cycle` without folding gives positions up to `cycle − 1`, but rows only go to `numRows − 1` → `ArrayIndexOutOfBoundsException`.
+- The cycle is the length of **one trip** down and back up, not `s.length()`. The string length only decides how many trips there are.
+- `String` has no `append`. Arrays have no `join()`: use `String.join("", rows)`.
+- Unfilled `String` rows are `null`, and `String.join` writes the text `"null"`. Fill them first with `Arrays.fill(rows, "")`.
+- Don't use `Arrays.fill` with `new StringBuilder()`: every row would share **one** builder. Create one per row in a loop.
+- `[]String` → `String[]`. `split()` needs an argument, and you don't need it: `s.charAt(i)` reads any character.
+
 **Other approaches:**
+- **`String[]` buckets (my first version):** `Arrays.fill(rows, "")`, then `rows[row] += s.charAt(i)` for each character, then `String.join("", rows)`. One pass, but `+=` copies the whole row each time; `StringBuilder[]` avoids that.
 - **One list per row** (`List<List<Character>>`, rows created first, `rows.get(row).add(c)`), then join the rows: one pass, O(n).
 - **Jump directly, O(n) without lists:** for each row `r` and each cycle start `c`, row `r` gets index `c + r`, and middle rows also get `c + cycle − r`. Each character is visited once.
 - `if (numRows >= s.length()) return s;` skips empty passes.

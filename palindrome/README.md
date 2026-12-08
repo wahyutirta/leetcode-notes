@@ -11,7 +11,42 @@ Compare the two ends and move inward. Without converting to a `String`, read dig
 
 Digits are just `int`s, so you compare them with `==`.
 
+**Finding the longest palindrome inside a string** works the other way around: grow **from the middle outward**. Every palindrome has a center: a character for odd lengths (`"aba"`), or the gap between two characters for even lengths (`"abba"`). For each center, expand while both sides match.
+
+```
+odd:   a b a          even:  a b b a
+         ↑                     ↑ ↑
+       (i, i)                (i, i+1)
+```
+
 ---
+
+## 5. Longest Palindromic Substring (Medium) — `0005-longest-palindromic-substring.java`
+
+https://leetcode.com/problems/longest-palindromic-substring/
+
+**Idea:** for every index `i`, expand from `(i, i)` and from `(i, i + 1)`, and keep the longest result overall.
+
+**Complexity:** O(n²) expansions. Calling `substring` on every expansion step adds copying (worst case `"aaaa…a"`), so it's closer to O(n³) there.
+
+**Traps I hit:**
+- **`&&` order:** `s.charAt(right)` ran **before** `right < s.length()` was checked → crash on the last even center. Bounds checks go first: `&&` stops at the first `false`.
+- **`substring(begin, end)` excludes `end`.** The palindrome covers `left..right`, so it's `substring(left, right + 1)`. (`right - 1` makes it even shorter.) An exclusive end means `end - begin` is the length.
+- `longest = (odd or even)` replaced the best result on every loop. Compare with `longest` too.
+- Returned `s` instead of `longest`.
+
+**Possible improvement:** inside the loop, track only the indices, and call `substring` **once** at the end:
+```java
+private int expand(String s, int left, int right) {
+    while (left >= 0 && right < s.length() && s.charAt(left) == s.charAt(right)) {
+        left--;
+        right++;
+    }
+    return right - left - 1;   // the loop stops one step past each side
+}
+// in the main loop: len = max(odd, even); start = i - (len - 1) / 2; end = i + len / 2;
+```
+O(n²) time, O(1) extra space. (Manacher's algorithm does O(n), but it's rarely expected.)
 
 ## 9. Palindrome Number (Easy) — `0009-palindrome-number.java`
 
