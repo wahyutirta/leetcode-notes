@@ -1,0 +1,133 @@
+# Two pointers
+
+## General solution
+
+Two indices move through the data. Each pointer has one function. Each pointer moves in one direction only. Thus, each pointer passes each element only one time. The time is O(n), or O(n + m) for two inputs.
+
+| Type | How the pointers move | Problems |
+|---|---|---|
+| From the two ends | `l = 0` and `r = n − 1` move toward each other. The data must be sorted. | 3Sum, 3Sum Closest, 4Sum (in [sums](../sums/)), 11 Container With Most Water |
+| Read and write | `j` reads all values. `i` is the position for the next value that you keep. | 26, 27 |
+| Expand from the center | `left` and `right` start at a center and move out. | 5 |
+| Merge walk | One pointer for each sorted input. Take the smaller value. | 4, and 21 in [linked-list](../linked-list/) |
+
+**Read and write pointers** (26, 27), also known as fast and slow pointers:
+- `j` **reads** all elements.
+- `i` is the position for the **next value that you keep**.
+- If you keep `nums[j]`, write it at `i`, then move `i`.
+- At the end, the kept values are at the start of the array. LeetCode examines only the first `k` positions.
+
+"In place" means: change the array that you received. `nums = result;` in the method changes only your local variable. It does not change the array of the caller.
+
+**What `i` points to sets the return value:**
+- "Write, then move": `i` is the **next empty position**. Return `i`.
+- "Move, then write": `i` is the **last full position**. Return `i + 1`.
+
+**One template for the two problems** ("write, then move", return `i`):
+
+```java
+// 27. Remove Element: keep values that are not val
+int i = 0;                              // nothing kept yet
+for (int j = 0; j < nums.length; j++) {
+    if (nums[j] != val) {
+        nums[i] = nums[j];
+        i++;
+    }
+}
+return i;
+```
+
+```java
+// 26. Remove Duplicates: keep values different from the last kept one
+int i = 1;                              // nums[0] is always kept
+for (int j = 1; j < nums.length; j++) {
+    if (nums[j] != nums[i - 1]) {
+        nums[i] = nums[j];
+        i++;
+    }
+}
+return i;
+```
+
+This is O(n) time and O(1) space. The same template works for 283 Move Zeroes and 80 Remove Duplicates II.
+
+**Expand from the center** (5): Use this method to find the longest palindrome in a string. Start at the center, and move out. Each palindrome has a center. For an odd length (`"aba"`), the center is a character. For an even length (`"abba"`), the center is the space between two characters. For each center, expand while the two sides are equal.
+
+```
+odd:   a b a          even:  a b b a
+         ↑                     ↑ ↑
+       (i, i)                (i, i+1)
+```
+
+**Merge walk** (4): Use one pointer for each of the two sorted inputs. At each step, take the **smaller** front value, and move only that pointer. When one input is empty, take all the other values from the other input. This gives all values in sorted order in O(n + m). 21 Merge Two Sorted Lists does the same walk on two linked lists. It is in [linked-list](../linked-list/).
+
+---
+
+## 4. Median of Two Sorted Arrays (Hard) — `0004-median-of-two-sorted-arrays.java` · `0004-median-of-two-sorted-arrays.py`
+
+https://leetcode.com/problems/median-of-two-sorted-arrays/
+
+**Method:** Do a merge walk, but do not store the merged array. Keep only the last two values that you took (`prev`, `curr`). Do `length / 2 + 1` steps.
+- Odd length: the result is `curr`.
+- Even length: the result is `(prev + curr) / 2.0`.
+
+**Complexity:** O(m + n) time, O(1) space.
+
+**Errors that I made:**
+- I moved the pointer of the **larger** value. Move the pointer of the smaller value.
+- Two `if` blocks can both run. Then one loop does two steps. Make sure that exactly one pointer moves in each step.
+- At the end, I read `nums1[pos1] + nums2[pos2]`. This is not correct, because the two middle values can come from the **same** array. Also, a pointer can be after the end: `[1, 2]` + `[3, 4]` causes a crash. Save the values **during** the walk.
+- `(a + b) / 2` with `int` values removes the `.5`. Divide as `double`.
+- For an odd length, do not calculate the average.
+
+**Next step:** LeetCode asks for O(log(m + n)). Use a binary search to find a **cut** in the shorter array. The two left parts must hold half of all the numbers. The cut is correct when `L1 ≤ R2` and `L2 ≤ R1`. If one side of a cut is empty, use `Integer.MIN_VALUE` or `Integer.MAX_VALUE`. For an odd total, the result is `max(L1, L2)`. For an even total, the result is `(max(L1, L2) + min(R1, R2)) / 2.0`.
+
+## 5. Longest Palindromic Substring (Medium) — `0005-longest-palindromic-substring.java` · `0005-longest-palindromic-substring.py`
+
+https://leetcode.com/problems/longest-palindromic-substring/
+
+**Method:** For each index `i`, expand from `(i, i)` and from `(i, i + 1)`. Keep the longest result.
+
+**Complexity:** O(n²) expansions. Each expansion step also calls `substring`, and `substring` copies characters. This copy makes the worst case (`"aaaa…a"`) almost O(n³).
+
+**Errors that I made:**
+- **The order in `&&`:** `s.charAt(right)` ran **before** the check `right < s.length()`. The result was a crash at the last even center. Put the bounds checks first. `&&` stops at the first `false`.
+- **`substring(begin, end)` does not include `end`.** The palindrome is from `left` to `right`. Use `substring(left, right + 1)`. `right - 1` makes it shorter. Because `end` is not included, `end - begin` is the length.
+- `longest = (odd or even)` replaced the best result in each loop. Also compare with `longest`.
+- I returned `s`, not `longest`.
+
+**Improvement:** In the loop, record only the indices. Call `substring` **one time** at the end:
+```java
+private int expand(String s, int left, int right) {
+    while (left >= 0 && right < s.length() && s.charAt(left) == s.charAt(right)) {
+        left--;
+        right++;
+    }
+    return right - left - 1;   // the loop stops one step past each side
+}
+// in the main loop: len = max(odd, even); start = i - (len - 1) / 2; end = i + len / 2;
+```
+This is O(n²) time and O(1) extra space. Manacher's algorithm is O(n), but interviews almost never ask for it.
+
+## 26. Remove Duplicates from Sorted Array (Easy) — `0026-remove-duplicates-from-sorted-array.java` · `0026-remove-duplicates-from-sorted-array.py`
+
+https://leetcode.com/problems/remove-duplicates-from-sorted-array/
+
+**Method (my version, "move, then write"):** `i` is the index of the last unique value that you keep. The array is sorted, thus duplicates are adjacent. A value is new if it is not equal to `nums[i]`. Return `i + 1`.
+
+**Errors that I made:**
+- I counted with a `HashSet`, but I did not write into `nums`.
+- I compared with the **empty** position. A new `int[]` contains only `0` values. Compare with the last value that you kept.
+- I wrote at `i` before I moved `i`. This wrote over a value that I had to keep. In this version, move first, then write.
+- `i` is an index. The count is `i + 1`.
+- If there are no duplicates, `nums[i] = nums[j]` copies a value onto itself (`i == j`). This is correct.
+
+## 27. Remove Element (Easy) — `0027-remove-element.java` · `0027-remove-element.py`
+
+https://leetcode.com/problems/remove-element/
+
+**Method (my version, swap):** `i` is the next position to fill. If `nums[i]` is `val`, `j` finds the next value that is not `val`. Then the code swaps that value into position `i`. Return `i`.
+
+**Errors that I made:**
+- My counter increased only on swaps. Thus, it did not count the values that were already in the correct position, for example the first `0, 1`. `i` is the correct count.
+- LeetCode accepts the kept values in **all** orders.

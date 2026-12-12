@@ -1,6 +1,6 @@
 # LeetCode Notes
 
-My LeetCode practice in Java (with a Python version of every solution). The problems are in groups. Each group is a **problem family**.
+My LeetCode practice in Java (with a Python version of every solution). The problems are in groups. Each group is a **problem family**. All problems in a family use the same technique.
 
 ```
 problem-family/
@@ -24,31 +24,44 @@ Each `.py` file has the same solution in Python 3, with the same steps. You can 
 - **Errors that I made:** the errors that I found during my work, and how to prevent them.
 - **Improvements** and **Next step:** what to do when I solve the problem again.
 
+## Families
+
+| Family | Technique | Problems |
+|---|---|---|
+| [sums](sums/) | sort, hold numbers, two pointers from the two ends | 1, 15, 16, 18 |
+| [two-pointers](two-pointers/) | read and write pointers, expand from the center, merge walk | 4, 5, 26, 27 |
+| [sliding-window](sliding-window/) | a window that moves forward on a subarray or a substring | 3, 28 |
+| [binary-search](binary-search/) | make the search range half as large in each step | 35 |
+| [linked-list](linked-list/) | order of pointer updates, dummy node, reverse, two pointers | 2, 19, 21, 206 |
+| [stack](stack/) | last in, first out | 20 |
+| [backtracking](backtracking/) | make each partial result one step longer, for all choices | 17 |
+| [math-and-simulation](math-and-simulation/) | digits with `/` and `%`, carry, cycles, symbol rules | 6, 9, 12, 13 |
+
 ## Problems
 
 | # | Problem | Difficulty | Family | Method |
 |---|---|---|---|---|
 | 1 | Two Sum | Easy | [sums](sums/) | examine all pairs (next step: HashMap, O(n)) |
-| 2 | Add Two Numbers | Medium | [add-numbers](add-numbers/) | add one digit at a time, with a carry |
+| 2 | Add Two Numbers | Medium | [linked-list](linked-list/) | add one digit at a time, with a carry |
 | 3 | Longest Substring Without Repeating Characters | Medium | [sliding-window](sliding-window/) | move `right` forward; if a character repeats, move `left` forward |
-| 4 | Median of Two Sorted Arrays | Hard | [merge-sorted](merge-sorted/) | merge walk, keep `prev` and `curr` |
-| 5 | Longest Palindromic Substring | Medium | [palindrome](palindrome/) | expand from each center (odd and even length) |
-| 6 | Zigzag Conversion | Medium | [zigzag](zigzag/) | row cycle of `2 × numRows − 2` |
-| 9 | Palindrome Number | Easy | [palindrome](palindrome/) | compare the first and the last digit with `/` and `%` |
-| 12 | Integer to Roman | Medium | [roman-numerals](roman-numerals/) | one digit at a time, with (one, five, ten) letters |
-| 13 | Roman to Integer | Easy | [roman-numerals](roman-numerals/) | if a symbol is smaller than the next symbol, subtract it |
+| 4 | Median of Two Sorted Arrays | Hard | [two-pointers](two-pointers/) | merge walk, keep `prev` and `curr` |
+| 5 | Longest Palindromic Substring | Medium | [two-pointers](two-pointers/) | expand from each center (odd and even length) |
+| 6 | Zigzag Conversion | Medium | [math-and-simulation](math-and-simulation/) | row cycle of `2 × numRows − 2` |
+| 9 | Palindrome Number | Easy | [math-and-simulation](math-and-simulation/) | compare the first and the last digit with `/` and `%` |
+| 12 | Integer to Roman | Medium | [math-and-simulation](math-and-simulation/) | one digit at a time, with (one, five, ten) letters |
+| 13 | Roman to Integer | Easy | [math-and-simulation](math-and-simulation/) | if a symbol is smaller than the next symbol, subtract it |
 | 15 | 3Sum | Medium | [sums](sums/) | sort, hold 1 number, two pointers |
 | 16 | 3Sum Closest | Medium | [sums](sums/) | sort, hold 1 number, two pointers |
-| 17 | Letter Combinations of a Phone Number | Medium | [combinations](combinations/) | make the results one digit longer in each round |
+| 17 | Letter Combinations of a Phone Number | Medium | [backtracking](backtracking/) | make the results one digit longer in each round |
 | 18 | 4Sum | Medium | [sums](sums/) | sort, hold 2 numbers, two pointers, `long` |
-| 19 | Remove Nth Node From End of List | Medium | [linked-list-two-pointers](linked-list-two-pointers/) | dummy node, two pointers with a gap of `n + 1` |
-| 20 | Valid Parentheses | Easy | [parentheses](parentheses/) | stack |
-| 21 | Merge Two Sorted Lists | Easy | [merge-sorted](merge-sorted/) | connect the node, then move the pointer |
-| 26 | Remove Duplicates from Sorted Array | Easy | [remove-in-place](remove-in-place/) | read and write pointers |
-| 27 | Remove Element | Easy | [remove-in-place](remove-in-place/) | read and write pointers |
-| 28 | Find the Index of the First Occurrence in a String | Easy | [string-search](string-search/) | fixed-size window |
+| 19 | Remove Nth Node From End of List | Medium | [linked-list](linked-list/) | dummy node, two pointers with a gap of `n + 1` |
+| 20 | Valid Parentheses | Easy | [stack](stack/) | stack |
+| 21 | Merge Two Sorted Lists | Easy | [linked-list](linked-list/) | connect the node, then move the pointer |
+| 26 | Remove Duplicates from Sorted Array | Easy | [two-pointers](two-pointers/) | read and write pointers |
+| 27 | Remove Element | Easy | [two-pointers](two-pointers/) | read and write pointers |
+| 28 | Find the Index of the First Occurrence in a String | Easy | [sliding-window](sliding-window/) | fixed-size window |
 | 35 | Search Insert Position | Easy | [binary-search](binary-search/) | recursive calls on half slices (next step: `low` / `high`, O(log n)) |
-| 206 | Reverse Linked List | Easy | [reverse-linked-list](reverse-linked-list/) | bookmark, turn, move `prev`, move `curr` |
+| 206 | Reverse Linked List | Easy | [linked-list](linked-list/) | bookmark, turn, move `prev`, move `curr` |
 
 ## Pattern summary
 
