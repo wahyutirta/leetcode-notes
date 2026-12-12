@@ -34,7 +34,7 @@ Each `.py` file has the same solution in Python 3, with the same steps. You can 
 | [binary-search](binary-search/) | make the search range half as large in each step | 35 |
 | [linked-list](linked-list/) | order of pointer updates, dummy node, reverse, two pointers | 2, 19, 21, 206 |
 | [stack](stack/) | last in, first out | 20 |
-| [backtracking](backtracking/) | make each partial result one step longer, for all choices | 17 |
+| [backtracking](backtracking/) | make each partial result one step longer, for all choices | 17, 22 |
 | [math-and-simulation](math-and-simulation/) | digits with `/` and `%`, carry, cycles, symbol rules | 6, 9, 12, 13 |
 
 ## Problems
@@ -57,6 +57,7 @@ Each `.py` file has the same solution in Python 3, with the same steps. You can 
 | 19 | Remove Nth Node From End of List | Medium | [linked-list](linked-list/) | dummy node, two pointers with a gap of `n + 1` |
 | 20 | Valid Parentheses | Easy | [stack](stack/) | stack |
 | 21 | Merge Two Sorted Lists | Easy | [linked-list](linked-list/) | connect the node, then move the pointer |
+| 22 | Generate Parentheses | Medium | [backtracking](backtracking/) | one round per character; keep a string only if it can still become valid |
 | 26 | Remove Duplicates from Sorted Array | Easy | [two-pointers](two-pointers/) | read and write pointers |
 | 27 | Remove Element | Easy | [two-pointers](two-pointers/) | read and write pointers |
 | 28 | Find the Index of the First Occurrence in a String | Easy | [sliding-window](sliding-window/) | fixed-size window |
@@ -104,6 +105,7 @@ Each `.py` file has the same solution in Python 3, with the same steps. You can 
 | sorted, find a position or an insert position, O(log n) | binary search with `low` / `high` |
 | linked list: k-th node from the end, middle, cycle | two pointers (a gap, or slow and fast) |
 | linked list: the head can change, or you can remove it | dummy node |
+| all combinations, generate all valid strings | rounds or backtracking; remove partial results that cannot become valid |
 
 ## Java rules to remember
 
@@ -138,6 +140,8 @@ Each `.py` file has the same solution in Python 3, with the same steps. You can 
 - Linked lists: Save `curr.next` before you write over it. If you do not save it, you lose the remaining list.
 - A pointer cannot stand before `head`. If the head can be removed, use a dummy node.
 - Start counters at their real value. If a gap counter starts at `1` for a gap of `0`, all comparisons are incorrect by one.
+- A method cannot be inside another method. Put each method directly in the class.
+- A method cannot use the local variables of another method. Use a field or a parameter.
 
 ## Java → Python notes
 
@@ -169,6 +173,7 @@ Each `.py` file does the same steps as its `.java` file. These are the differenc
 - [ ] 19 Remove Nth Node: write the version with two loops and no counter.
 - [ ] 35 Search Insert Position: write the `low` / `high` O(log n) version.
 - [ ] 206 Reverse Linked List: write the recursive version.
+- [ ] 22 Generate Parentheses: write the backtracking version with the counts as parameters.
 - [ ] Solve 3 problems again from an empty editor after some days (1 / 3: 206 Reverse Linked List ✓).
 
 ## How I practice
