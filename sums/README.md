@@ -29,7 +29,7 @@ The sort is O(n log n). This is less than the time of the main loops. Thus, the 
 
 ---
 
-## 1. Two Sum (Easy) — `0001-two-sum.java`
+## 1. Two Sum (Easy) — `0001-two-sum.java` · `0001-two-sum.py`
 
 https://leetcode.com/problems/two-sum/
 
@@ -56,7 +56,7 @@ return new int[0];
 ```
 Disadvantage: the map uses O(n) more memory. You can also remove the `found` flag and the `break` statements. Use `return new int[] { i, j };` immediately when you find the pair.
 
-## 15. 3Sum (Medium) — `0015-3sum.java`
+## 15. 3Sum (Medium) — `0015-3sum.java` · `0015-3sum.py`
 
 https://leetcode.com/problems/3sum/
 
@@ -68,7 +68,7 @@ https://leetcode.com/problems/3sum/
 - After a match, `j` can stop on the same value again (`[-2, 0, 0, 2, 2]`). Move `j` while `nums[j] == nums[j - 1]`.
 - In `j != k && j < k`, only `j < k` is necessary.
 
-## 16. 3Sum Closest (Medium) — `0016-3sum-closest.java`
+## 16. 3Sum Closest (Medium) — `0016-3sum-closest.java` · `0016-3sum-closest.py`
 
 https://leetcode.com/problems/3sum-closest/
 
@@ -79,7 +79,7 @@ https://leetcode.com/problems/3sum-closest/
 - Do not set the first `closest` to `Integer.MAX_VALUE`. `target - Integer.MAX_VALUE` can cause an overflow, and `Math.abs(Integer.MIN_VALUE)` is a negative value. Start with a real sum: `nums[0] + nums[1] + nums[2]`.
 - Store one `int`, not the three numbers.
 
-## 18. 4Sum (Medium) — `0018-4sum.java`
+## 18. 4Sum (Medium) — `0018-4sum.java` · `0018-4sum.py`
 
 https://leetcode.com/problems/4sum/
 

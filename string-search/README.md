@@ -12,7 +12,7 @@ In real code, `haystack.indexOf(needle)` does this in one line.
 
 ---
 
-## 28. Find the Index of the First Occurrence in a String (Easy) — `0028-find-the-index-of-the-first-occurrence.java`
+## 28. Find the Index of the First Occurrence in a String (Easy) — `0028-find-the-index-of-the-first-occurrence.java` · `0028-find-the-index-of-the-first-occurrence.py`
 
 https://leetcode.com/problems/find-the-index-of-the-first-occurrence-in-a-string/
 

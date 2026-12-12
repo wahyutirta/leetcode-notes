@@ -30,7 +30,7 @@ The same loop, with small changes, solves 704 Binary Search, 34 Find First and L
 
 ---
 
-## 35. Search Insert Position (Easy) — `0035-search-insert-position.java`
+## 35. Search Insert Position (Easy) — `0035-search-insert-position.java` · `0035-search-insert-position.py`
 
 https://leetcode.com/problems/search-insert-position/
 

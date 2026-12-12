@@ -1,15 +1,19 @@
 # LeetCode Notes
 
-My LeetCode practice in Java. The problems are in groups. Each group is a **problem family**.
+My LeetCode practice in Java (with a Python version of every solution). The problems are in groups. Each group is a **problem family**.
 
 ```
 problem-family/
 ├── 0015-3sum.java        ← my solution, paste-ready for LeetCode
+├── 0015-3sum.py          ← the same solution in Python 3, with tests
 ├── 0016-3sum-closest.java
+├── 0016-3sum-closest.py
 └── README.md             ← the general solution for the family + notes per problem
 ```
 
 Each `.java` file is one LeetCode submission (`class Solution`). You can paste each file directly into LeetCode. All files use the same class name. Compile them one at a time.
+
+Each `.py` file is the same solution, step by step, in Python 3. Paste its `class Solution` into LeetCode, or run the file to run its tests: `python3 sums/0015-3sum.py`.
 
 **Language:** The text in this repository follows the rules of ASD-STE100 Simplified Technical English (STE). Each sentence is short and has one instruction or one fact. Each word refers to one thing only. Java names, LeetCode names and code are technical names. They are not changed.
 
@@ -116,6 +120,20 @@ Each `.java` file is one LeetCode submission (`class Solution`). You can paste e
 - Linked lists: save `curr.next` before overwriting it, or the rest of the list is lost.
 - A pointer can't stand before `head`: use a dummy node when the head can be removed.
 - Start counters at their real value: a gap counter that starts at `1` for a gap of `0` is off by one everywhere.
+
+## Java → Python notes
+
+Every `.py` file follows its `.java` file step by step. What changes:
+- `/` on `int`s → `//`. Python's `/` always gives a float (that's what 4 Median wants).
+- Python `int`s never overflow, so there are no `long` casts (4Sum). The overflow traps above still matter in Java.
+- With negative numbers, `//` and `%` round toward minus infinity in Python (`-7 // 2 == -4`), but toward zero in Java (`-7 / 2 == -3`).
+- `nums[a:b]` copies like `Arrays.copyOfRange(nums, a, b)`, and it also excludes `b`.
+- `null` → `None` (check with `is None`); `&&` / `||` / `!` → `and` / `or` / `not`.
+- `HashMap` → `dict`, `HashSet` → `set`, `ArrayList` → `list`, `Stack` → `list` with `append` / `pop`, `StringBuilder` → a list of parts + `"".join(...)`.
+- No `char` type: `s[i]` is a 1-letter string. `ord(c)` / `chr(n)` convert to and from character codes.
+- No method overloading: the 4-argument `intToRoman` helper (12) is `digit_to_roman` in Python.
+- `for i in range(n)` replaces `for (int i = 0; i < n; i++)`. A `while` loop with `continue` has the same trap as in Java: nothing increments for you.
+- After `for (j = 0; j < n; j++)` ends, Java's `j` is `n`. After `for j in range(n)`, Python's `j` is `n - 1` (and is not set at all when `n == 0`). Code that checks `j == n` after the loop (28) needs a `while` loop in Python.
 
 ## Problems to do again
 

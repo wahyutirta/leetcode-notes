@@ -25,7 +25,7 @@ shortest valid:    add nums[r]
 
 ---
 
-## 3. Longest Substring Without Repeating Characters (Medium) — `0003-longest-substring-without-repeating-characters.java`
+## 3. Longest Substring Without Repeating Characters (Medium) — `0003-longest-substring-without-repeating-characters.java` · `0003-longest-substring-without-repeating-characters.py`
 
 https://leetcode.com/problems/longest-substring-without-repeating-characters/
 

@@ -11,7 +11,7 @@ Fast exit: a string with an odd length is never valid.
 
 ---
 
-## 20. Valid Parentheses (Easy) — `0020-valid-parentheses.java`
+## 20. Valid Parentheses (Easy) — `0020-valid-parentheses.java` · `0020-valid-parentheses.py`
 
 https://leetcode.com/problems/valid-parentheses/
 

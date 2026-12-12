@@ -15,7 +15,7 @@ The same method works for Add Binary (`% 2`, `/ 2`), Add Strings, and Plus One.
 
 ---
 
-## 2. Add Two Numbers (Medium) — `0002-add-two-numbers.java`
+## 2. Add Two Numbers (Medium) — `0002-add-two-numbers.java` · `0002-add-two-numbers.py`
 
 https://leetcode.com/problems/add-two-numbers/
 
