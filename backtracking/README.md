@@ -1,4 +1,4 @@
-# Combinations
+# Backtracking
 
 ## General solution
 
@@ -15,6 +15,8 @@ after '3':    [ad, ae, af, bd, be, bf, cd, ce, cf]
 ```
 
 Each new string is one string from the last round (row) plus one letter of the current digit (column).
+
+Other problems with this method: 78 Subsets, 46 Permutations, 39 Combination Sum, 22 Generate Parentheses.
 
 ---
 

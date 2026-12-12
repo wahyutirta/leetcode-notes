@@ -26,7 +26,7 @@ return low;                             // not found: low is the insert position
 - If the array does not contain the target, the loop stops with `low` on the first value that is larger than `target`. This is the insert position.
 - A slice (`Arrays.copyOfRange`) copies half of the array at each level: n/2 + n/4 + … = O(n). Thus, the time is not O(log n) any more.
 
-The same loop, with small changes, solves 704 Binary Search, 34 Find First and Last Position, 69 Sqrt(x), and 33 Search in Rotated Sorted Array. The O(log(m + n)) version of 4 Median is a binary search on a cut.
+The same loop, with small changes, solves 704 Binary Search, 34 Find First and Last Position, 69 Sqrt(x), and 33 Search in Rotated Sorted Array. The O(log(m + n)) version of 4 Median is a binary search on a cut. 4 Median is in [two-pointers](../two-pointers/), because my solution uses a merge walk.
 
 ---
 

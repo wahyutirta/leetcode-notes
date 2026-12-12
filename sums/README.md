@@ -27,6 +27,8 @@ The sort is O(n log n). This is less than the time of the main loops. Thus, the 
 | 3Sum Closest | 1 | O(n²) |
 | 4Sum | 2 | O(n³) |
 
+The other types of two pointers (read and write, expand from the center, merge walk) are in [two-pointers](../two-pointers/).
+
 ---
 
 ## 1. Two Sum (Easy) — `0001-two-sum.java` · `0001-two-sum.py`

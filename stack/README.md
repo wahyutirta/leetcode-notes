@@ -1,13 +1,19 @@
-# Parentheses
+# Stack
 
 ## General solution
 
-Use a **stack**:
+A stack gives back the item that you added last: last in, first out. Use a stack when the newest open item must close first. Also use a stack when you must compare each item with the items before it.
+
+In Java, use `ArrayDeque` (`push`, `pop`, `peek`). In Python, use a `list` (`append`, `pop`, `stack[-1]`).
+
+**Brackets** (20):
 - Opening bracket: push it.
 - Closing bracket: the top of the stack must be the opening bracket of the same type. Pop it. If the stack is empty or the top is incorrect, the string is not valid.
 - At the end, the stack must be empty. If opening brackets remain, the string is not valid.
 
 Fast exit: a string with an odd length is never valid.
+
+Other problems with a stack: 155 Min Stack, 150 Evaluate Reverse Polish Notation, 739 Daily Temperatures (monotonic stack).
 
 ---
 
