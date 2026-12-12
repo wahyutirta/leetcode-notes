@@ -16,7 +16,9 @@ after '3':    [ad, ae, af, bd, be, bf, cd, ce, cf]
 
 Each new string is one string from the last round (row) plus one letter of the current digit (column).
 
-Other problems with this method: 78 Subsets, 46 Permutations, 39 Combination Sum, 22 Generate Parentheses.
+**Remove partial results early.** If a partial result can never become a correct result, remove it in the round where this becomes clear. Then the method does not make the results that grow from it, and you do not have to examine the results at the end (22).
+
+Other problems with this method: 78 Subsets, 46 Permutations, 39 Combination Sum.
 
 ---
 
@@ -38,3 +40,44 @@ https://leetcode.com/problems/letter-combinations-of-a-phone-number/
 - My first version had 2 fixed loops. It worked only for exactly 2 digits.
 
 **Next step:** Write the backtracking version with one `StringBuilder`. Append a letter, call the method again, then use `deleteCharAt`. This version makes a `String` only when a combination is complete.
+
+## 22. Generate Parentheses (Medium) — `0022-generate-parentheses.java` · `0022-generate-parentheses.py`
+
+https://leetcode.com/problems/generate-parentheses/
+
+**The meaning of `n`:** `n` is the number of pairs. Each result has `n` `(` and `n` `)`. Thus, its length is `2n`. For `n = 2`, the result is `["(())", "()()"]`.
+
+**Method (my version, one round per character):** Start with `[""]`. Do `2n` rounds. In each round, each string from the last round tries `(` and `)`. Keep a new string only if it can still become a valid string. The sum tells this: `(` is +1, and `)` is −1.
+- The sum must not be less than 0. A negative sum closes a `(` that was never opened.
+- The sum must not be larger than the number of characters that remain (`2n − length`). If it is larger, the remaining characters cannot close all open brackets.
+
+At the full length, no characters remain. Thus, the second rule makes the sum 0, and you do not have to examine the results at the end.
+
+```
+n = 2
+round 1:   "("    ")" ✗
+round 2:   "(("   "()"
+round 3:   "(((" ✗   "(()"   "()("   "())" ✗
+round 4:   "(()(" ✗   "(())"   "()((" ✗   "()()"
+```
+
+**Complexity:** The output has 1, 2, 5, 14, …, 1430 strings for `n` = 1 … 8 (the Catalan numbers). The method makes only strings that can still become valid. For each new string, it counts the sum again, in O(n).
+
+**Other method:** Make all strings, and examine each string at the end with a counter (as in 20, but with one bracket type). This works for `n ≤ 8`, but most strings are not valid. For `n = 8`, the method makes 32,768 strings, and only 1,430 are valid.
+
+**Errors that I made:**
+- **The loop order was incorrect.** `for (char c ...)` was outside `for (String item ...)`, and `resultList` changed after each character. Thus, all strings got the same character, and the only result was `"()()"`. Make one new list in each round. Each string from the last round tries each character. This is the same structure as 17.
+- **The number of rounds:** each round adds one character. Thus, use `2n` rounds, not `n`.
+- **A rule that uses only the last character:** "after `)`, only `(`" lost `"(())"`, and it did not limit the number of `(`. Two strings with the same last character can need different decisions: `"(()"` + `)` is correct, but `"()"` + `)` is not. The rule must use the full string. The sum does this.
+- **"The sum is 0 at each even length":** this removes `"(("`, and then `"(())"` is lost. The sum must be 0 only at the end.
+- **`sum > n` is not sufficient.** The limit is the number of characters that remain, and this number becomes smaller as the string becomes longer. `"()(("` has a sum of 2, which is not more than `n = 2`. But no characters remain to close it.
+- `item == ""` compares objects. Use `item.isEmpty()`.
+- `resultList = tempResults;` was inside the `for (String item ...)` loop. Put it after that loop.
+- Compile errors: a method cannot be inside another method. A method cannot use a local variable of another method. For-each does not work on a `String`. `Map<Characters, int>` is incorrect: use `Map<Character, Integer>`, and give the variable a name.
+
+**Improvements:**
+- Put the two checks in the caller: `if (sumTemp >= 0 && sumTemp <= 2 * n - tempString.length())`. Then `sumParenthesis` only calculates the sum. A sum method that returns `-1` to mean "remove" is not clear.
+- `private final Map<Character, Integer> charValue = Map.of('(', 1, ')', -1);`. The code does not change the map. Thus, it does not need a `HashMap` copy.
+- Keep the sum of each string together with the string. Then a new character only adds or subtracts 1, and you do not count the full string again.
+
+**Next step:** Write the backtracking version. Add a character, call the method again, then remove the character. Send the count of `(` and the count of `)` as parameters.
