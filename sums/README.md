@@ -92,8 +92,8 @@ https://leetcode.com/problems/4sum/
 - **Do not stop early** as in 3Sum (`nums[i] > 0`). Negative numbers can make the sum smaller. Thus, the sum can still become equal to the target.
 - After a match, move **the two** pointers `k` and `l`. If one pointer stays, the result is a duplicate or an incorrect sum.
 
-**Possible improvement: early exits.** After sorting, for each `i`:
-- `(long) nums[i] + nums[i + 1] + nums[i + 2] + nums[i + 3] > target` → `break`: that's the smallest sum left, and every later `i` is bigger.
-- `(long) nums[i] + nums[n - 3] + nums[n - 2] + nums[n - 1] < target` → `continue`: even the biggest sum with this `i` is too small.
+**Improvements: early exits.** After the sort, do these checks for each `i`:
+- If `(long) nums[i] + nums[i + 1] + nums[i + 2] + nums[i + 3] > target`, use `break`. This is the smallest sum that remains, and all subsequent values of `i` are larger.
+- If `(long) nums[i] + nums[n - 3] + nums[n - 2] + nums[n - 1] < target`, use `continue`. The largest sum with this `i` is also too small.
 
-The same two checks work for `j`. Unlike 3Sum's `nums[i] > 0`, they're safe with negative numbers, because they use real sums.
+The same two checks also work for `j`. The 3Sum check `nums[i] > 0` is not safe with negative numbers. These checks are safe, because they use real sums.
