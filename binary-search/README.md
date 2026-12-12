@@ -2,31 +2,31 @@
 
 ## General solution
 
-On sorted data, look at the middle and throw away the half that can't hold the answer. Each step halves the range → O(log n).
+Use this method on sorted data. Look at the middle value. Then remove the half that cannot contain the result. Each step makes the range half as large. Thus, the time is O(log n).
 
-Keep two indices on the original array instead of cutting it into slices:
+Do not cut the array into slices. Keep two indices on the original array:
 
 ```java
 int low = 0;
 int high = nums.length - 1;
 while (low <= high) {
-    int mid = low + (high - low) / 2;   // same as (low + high) / 2, but can't overflow
+    int mid = low + (high - low) / 2;   // the same value as (low + high) / 2, but it cannot overflow
     if (nums[mid] == target) {
         return mid;
     } else if (nums[mid] < target) {
-        low = mid + 1;                  // the answer is to the right
+        low = mid + 1;                  // the result is on the right side
     } else {
-        high = mid - 1;                 // the answer is to the left
+        high = mid - 1;                 // the result is on the left side
     }
 }
-return low;                             // not found: low is where target would go
+return low;                             // not found: low is the insert position of target
 ```
 
-- `low` and `high` are always real positions: no offsets to add, and no special cases for 0 or 1 elements.
-- When the target isn't there, the loop ends with `low` on the first value bigger than `target`: the insert position.
-- Slicing (`Arrays.copyOfRange`) copies half the array at every level: n/2 + n/4 + … = O(n), so it isn't O(log n) anymore.
+- `low` and `high` are always real positions. You do not add offsets. You do not need special cases for 0 or 1 elements.
+- If the array does not contain the target, the loop stops with `low` on the first value that is larger than `target`. This is the insert position.
+- A slice (`Arrays.copyOfRange`) copies half of the array at each level: n/2 + n/4 + … = O(n). Thus, the time is not O(log n) any more.
 
-The same loop, with small changes, solves 704 Binary Search, 34 Find First and Last Position, 69 Sqrt(x), and 33 Search in Rotated Sorted Array. 4 Median's O(log(m + n)) version is a binary search on a cut.
+The same loop, with small changes, solves 704 Binary Search, 34 Find First and Last Position, 69 Sqrt(x), and 33 Search in Rotated Sorted Array. The O(log(m + n)) version of 4 Median is a binary search on a cut.
 
 ---
 
@@ -34,23 +34,23 @@ The same loop, with small changes, solves 704 Binary Search, 34 Find First and L
 
 https://leetcode.com/problems/search-insert-position/
 
-**Idea (my version, recursive slices):** compare `target` with `nums[middle - 1]`.
-- equal → found at `middle - 1`
-- `target` bigger → recurse on the right slice and add `middle`
-- `target` smaller → recurse on the left slice
-- base cases: empty slice → `0`; one number left → `0` if `target <= nums[0]`, else `1`
+**Method (my version, recursive slices):** Compare `target` with `nums[middle - 1]`.
+- If the two values are equal, the result is `middle - 1`.
+- If `target` is larger, call the method again on the right slice. Add `middle` to the result.
+- If `target` is smaller, call the method again on the left slice.
+- Base cases: For an empty slice, return `0`. For a slice with one number, return `0` if `target <= nums[0]`. Otherwise, return `1`.
 
-**Complexity:** O(n) time and O(n) space, because every level copies a slice. The problem asks for O(log n).
+**Complexity:** O(n) time and O(n) space, because each level copies a slice. The problem asks for O(log n).
 
-**Traps I hit:**
-- **Offsets:** an index from a slice counts from where the slice starts. The right slice starts at `middle` → add `middle`. The left slice starts at `0` → add nothing. I first added `middle` on both sides.
-- **One number left:** `return middle - 1` always gave `-1` (`middle` is `0` there). The only possible answers are `0` (target goes before it or on it) and `1` (after it). With `==` instead of `<=`, a smaller target got `1`.
-- **Empty slice:** going left from `[1, 3]` with target `0` gives `[]`, and `nums[middle - 1]` became `nums[-1]` → `ArrayIndexOutOfBoundsException`. An empty slice means "insert at 0".
-- **Found case:** the value checked is `nums[middle - 1]`, so its index is `middle - 1`, not `middle`.
-- **Test inputs:** `[1, 3, 5, 6]` with every target from `0` to `7` (answers `0 0 1 1 2 2 3 4`), `[1, 3, 5]` with `4` → `2`, and `[1, 3]` with `0` → `0`.
+**Errors that I made:**
+- **Offsets:** An index in a slice starts at the start of the slice. The right slice starts at `middle`. Thus, add `middle`. The left slice starts at `0`. Thus, add nothing. My first version added `middle` on the two sides.
+- **One number:** `return middle - 1` always gave `-1`, because `middle` is `0` there. Only two results are possible: `0` (the target goes before the number or on it) and `1` (the target goes after it). With `==` instead of `<=`, a smaller target gave `1`.
+- **Empty slice:** The left slice of `[1, 3]` with the target `0` is `[]`. Then `nums[middle - 1]` became `nums[-1]`, and Java threw `ArrayIndexOutOfBoundsException`. An empty slice means "insert at 0".
+- **Found case:** The code examines `nums[middle - 1]`. Thus, the index is `middle - 1`, not `middle`.
+- **Test inputs:** `[1, 3, 5, 6]` with all targets from `0` to `7` (results `0 0 1 1 2 2 3 4`), `[1, 3, 5]` with `4` → `2`, and `[1, 3]` with `0` → `0`.
 
-**Possible improvements:**
-- `positionTarget` is never used.
-- The one-number block can be one line: `return target <= nums[0] ? 0 : 1;`
+**Improvements:**
+- The code does not use `positionTarget`. Remove it.
+- Write the one-number block as one line: `return target <= nums[0] ? 0 : 1;`
 
-**Next:** the `low` / `high` version above. Same left-or-right idea, but no copies, no offsets, no base cases, and O(log n).
+**Next step:** Write the `low` / `high` version above. It uses the same left-or-right method. But it does not copy the array, and it has no offsets and no base cases. Its time is O(log n).

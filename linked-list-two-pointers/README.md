@@ -2,21 +2,21 @@
 
 ## General solution
 
-With a linked list you only get `head`: no length, no index, no way back. Two pointers walking the same list find a position in one pass:
+A linked list gives you only `head`. You do not get the length or an index, and you cannot go back. Two pointers on the same list find a position in one pass:
 
-- **Fixed gap** (k-th from the end): move the front pointer ahead first, then move both one step at a time. When the front reaches `null`, the back pointer is a fixed distance from the end.
-- **Different speeds** (middle, cycles): `slow` moves 1, `fast` moves 2. When `fast` reaches the end, `slow` is in the middle. If they ever meet, there's a cycle.
+- **Fixed gap** (k-th node from the end): Move the front pointer forward first. Then move the two pointers one step at a time. When the front pointer gets to `null`, the back pointer is at a fixed distance from the end.
+- **Different speeds** (middle, cycles): `slow` moves 1 step, and `fast` moves 2 steps. When `fast` gets to the end, `slow` is at the middle. If the two pointers meet, the list has a cycle.
 
-To remove a node, stand on the node **before** it: `curr.next = curr.next.next` skips one node. The head has no node before it, so put a **dummy node** in front:
+To remove a node, stand on the node **before** it. `curr.next = curr.next.next` skips one node. No node is before the head. Thus, put a **dummy node** in front of the head:
 
 ```java
 ListNode dummy = new ListNode(0);
 dummy.next = head;
 // ... start the pointers at dummy ...
-return dummy.next;   // the head may have changed
+return dummy.next;   // the head can be different now
 ```
 
-For "remove the n-th from the end", the back pointer must stop one **before** the target, so it stays `n + 1` steps behind the front:
+To remove the n-th node from the end, the back pointer must stop one node **before** the target. Thus, it stays `n + 1` steps behind the front pointer:
 
 ```
 n = 2, remove 4
@@ -27,7 +27,7 @@ dummy → 1 → 2 → 3 → 4 → 5 → null
                 |--1--|--2--|--3--|      n + 1 = 3 steps
 ```
 
-Same family: 876 Middle of the Linked List, 141 / 142 Linked List Cycle, 61 Rotate List, 160 Intersection of Two Linked Lists, 234 Palindrome Linked List (find the middle first).
+The same family: 876 Middle of the Linked List, 141 / 142 Linked List Cycle, 61 Rotate List, 160 Intersection of Two Linked Lists, 234 Palindrome Linked List (find the middle first).
 
 ---
 
@@ -35,20 +35,20 @@ Same family: 876 Middle of the Linked List, 141 / 142 Linked List Cycle, 61 Rota
 
 https://leetcode.com/problems/remove-nth-node-from-end-of-list/
 
-**What `n` means:** count from the end, starting at 1. In `[1, 2, 3, 4, 5]` with `n = 2`, `5` is 1st and `4` is 2nd from the end → `[1, 2, 3, 5]`. From the front, it's node number `length − n + 1`.
+**The meaning of `n`:** Count from the end. The last node is number 1. In `[1, 2, 3, 4, 5]` with `n = 2`, `5` is number 1 and `4` is number 2 from the end. The result is `[1, 2, 3, 5]`. From the front, the target is node number `length − n + 1`.
 
-**Idea (my version, one pass with a counter):** `curr` and `nextNode` start at a dummy. `nextNode` walks to the end, and `gapToMove` counts how far ahead it is. Once the gap would grow past `n + 1`, `curr` moves too. When `nextNode` is `null`, `curr` is right before the target: `curr.next = curr.next.next`.
+**Method (my version, one pass with a counter):** `curr` and `nextNode` start at a dummy node. `nextNode` moves to the end. `gapToMove` counts the distance between the two pointers. When the gap becomes larger than `n + 1`, `curr` also moves. When `nextNode` is `null`, `curr` is immediately before the target: `curr.next = curr.next.next`.
 
-**Complexity:** O(n) time in one pass, O(1) space. (Counting the length first and then walking again is also O(n), in two passes.)
+**Complexity:** O(n) time in one pass, O(1) space. Another method counts the length first, and then moves through the list again. This method is also O(n), but it uses two passes.
 
-**Traps I hit:**
-- **Gap one too small:** `curr` stopped on `4` and removed `5`. It must stop on `3`, the node before the target, so the gap is `n + 1`, not `n`.
-- **Counter started at 1** while both pointers were on the same node (a gap of 0), so every comparison was off by one. Start counters at the real value (`0`); then `n + 1` means what it says.
-- **Removing the head:** `[1]` with `n = 1` crashed (`curr.next` was `null`), and `[1, 2]` with `n = 2` removed `2` instead of `1`. Nothing stands before the head → dummy node. (Unlike 206, here the dummy is needed.)
+**Errors that I made:**
+- **The gap was too small by one:** `curr` stopped on `4` and removed `5`. It must stop on `3`, the node before the target. Thus, the gap is `n + 1`, not `n`.
+- **The counter started at 1** when the two pointers were on the same node (a gap of 0). Thus, all comparisons were incorrect by one. Start counters at the real value (`0`). Then `n + 1` has its real meaning.
+- **Removal of the head:** `[1]` with `n = 1` caused a crash, because `curr.next` was `null`. `[1, 2]` with `n = 2` removed `2`, not `1`. No node is before the head. Thus, use a dummy node. (Problem 206 does not need a dummy node, but this problem needs it.)
 - **Test inputs:** `[1, 2, 3, 4, 5]` n=2 → `[1, 2, 3, 5]`; `[1]` n=1 → `[]`; `[1, 2]` n=1 → `[1]`; `[1, 2]` n=2 → `[2]`.
 
-**Possible improvements:**
-- The loop only ends when `nextNode` is `null`, so the `if (nextNode == null)` block can move after the loop.
-- `toRemove != null` is never false: LeetCode guarantees `1 ≤ n ≤ length`.
-- Delete the commented-out `prev` line.
-- No counter: move `nextNode` ahead `n + 1` times in its own loop, then move both together until `nextNode` is `null`.
+**Improvements:**
+- The loop stops only when `nextNode` is `null`. Thus, you can move the `if (nextNode == null)` block after the loop.
+- `toRemove != null` is always true, because LeetCode makes sure that `1 ≤ n ≤ length`.
+- Remove the `prev` line that is a comment.
+- A version without a counter: Move `nextNode` forward `n + 1` times in a separate loop. Then move the two pointers together until `nextNode` is `null`.
