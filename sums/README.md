@@ -91,3 +91,9 @@ https://leetcode.com/problems/4sum/
 - **Loop limits:** use `i <= n - 4` and `j <= n - 3`. With `<`, the loop does not start for the input `[0, 0, 0, 0]`.
 - **Do not stop early** as in 3Sum (`nums[i] > 0`). Negative numbers can make the sum smaller. Thus, the sum can still become equal to the target.
 - After a match, move **the two** pointers `k` and `l`. If one pointer stays, the result is a duplicate or an incorrect sum.
+
+**Possible improvement: early exits.** After sorting, for each `i`:
+- `(long) nums[i] + nums[i + 1] + nums[i + 2] + nums[i + 3] > target` → `break`: that's the smallest sum left, and every later `i` is bigger.
+- `(long) nums[i] + nums[n - 3] + nums[n - 2] + nums[n - 1] < target` → `continue`: even the biggest sum with this `i` is too small.
+
+The same two checks work for `j`. Unlike 3Sum's `nums[i] > 0`, they're safe with negative numbers, because they use real sums.
