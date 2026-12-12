@@ -21,7 +21,7 @@ odd:   a b a          even:  a b b a
 
 ---
 
-## 5. Longest Palindromic Substring (Medium) — `0005-longest-palindromic-substring.java`
+## 5. Longest Palindromic Substring (Medium) — `0005-longest-palindromic-substring.java` · `0005-longest-palindromic-substring.py`
 
 https://leetcode.com/problems/longest-palindromic-substring/
 
@@ -48,7 +48,7 @@ private int expand(String s, int left, int right) {
 ```
 This is O(n²) time and O(1) extra space. Manacher's algorithm is O(n), but interviews almost never ask for it.
 
-## 9. Palindrome Number (Easy) — `0009-palindrome-number.java`
+## 9. Palindrome Number (Easy) — `0009-palindrome-number.java` · `0009-palindrome-number.py`
 
 https://leetcode.com/problems/palindrome-number/
 

@@ -44,7 +44,7 @@ This is O(n) time and O(1) space. The same template works for 283 Move Zeroes an
 
 ---
 
-## 26. Remove Duplicates from Sorted Array (Easy) — `0026-remove-duplicates-from-sorted-array.java`
+## 26. Remove Duplicates from Sorted Array (Easy) — `0026-remove-duplicates-from-sorted-array.java` · `0026-remove-duplicates-from-sorted-array.py`
 
 https://leetcode.com/problems/remove-duplicates-from-sorted-array/
 
@@ -57,7 +57,7 @@ https://leetcode.com/problems/remove-duplicates-from-sorted-array/
 - `i` is an index. The count is `i + 1`.
 - If there are no duplicates, `nums[i] = nums[j]` copies a value onto itself (`i == j`). This is correct.
 
-## 27. Remove Element (Easy) — `0027-remove-element.java`
+## 27. Remove Element (Easy) — `0027-remove-element.java` · `0027-remove-element.py`
 
 https://leetcode.com/problems/remove-element/
 

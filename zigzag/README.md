@@ -19,7 +19,7 @@ For position `i`, `step = i % cycle`:
 
 ---
 
-## 6. Zigzag Conversion (Medium) — `0006-zigzag-conversion.java`
+## 6. Zigzag Conversion (Medium) — `0006-zigzag-conversion.java` · `0006-zigzag-conversion.py`
 
 https://leetcode.com/problems/zigzag-conversion/
 

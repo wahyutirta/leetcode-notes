@@ -21,7 +21,7 @@ The maximum input is 3999. Thus, the two methods are O(1) / O(length).
 
 ---
 
-## 12. Integer to Roman (Medium) — `0012-integer-to-roman.java`
+## 12. Integer to Roman (Medium) — `0012-integer-to-roman.java` · `0012-integer-to-roman.py`
 
 https://leetcode.com/problems/integer-to-roman/
 
@@ -39,7 +39,7 @@ https://leetcode.com/problems/integer-to-roman/
 - Change the name of the helper with 4 arguments to `digitToRoman`. Two methods with the name `intToRoman` are not clear.
 - Other method: use a list of 13 value/symbol pairs (1000 `M`, 900 `CM`, 500 `D`, ... 1 `I`). Always take the largest value that is not larger than the number that remains.
 
-## 13. Roman to Integer (Easy) — `0013-roman-to-integer.java`
+## 13. Roman to Integer (Easy) — `0013-roman-to-integer.java` · `0013-roman-to-integer.py`
 
 https://leetcode.com/problems/roman-to-integer/
 

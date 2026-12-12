@@ -33,7 +33,7 @@ The same 4 steps are inside 92 Reverse Linked List II, 24 Swap Nodes in Pairs, 2
 
 ---
 
-## 206. Reverse Linked List (Easy) — `0206-reverse-linked-list.java`
+## 206. Reverse Linked List (Easy) — `0206-reverse-linked-list.java` · `0206-reverse-linked-list.py`
 
 https://leetcode.com/problems/reverse-linked-list/
 

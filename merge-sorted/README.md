@@ -6,7 +6,7 @@ Use one pointer for each of the two sorted inputs. At each step, take the **smal
 
 ---
 
-## 4. Median of Two Sorted Arrays (Hard) — `0004-median-of-two-sorted-arrays.java`
+## 4. Median of Two Sorted Arrays (Hard) — `0004-median-of-two-sorted-arrays.java` · `0004-median-of-two-sorted-arrays.py`
 
 https://leetcode.com/problems/median-of-two-sorted-arrays/
 
@@ -25,7 +25,7 @@ https://leetcode.com/problems/median-of-two-sorted-arrays/
 
 **Next step:** LeetCode asks for O(log(m + n)). Use a binary search to find a **cut** in the shorter array. The two left parts must hold half of all the numbers. The cut is correct when `L1 ≤ R2` and `L2 ≤ R1`. If one side of a cut is empty, use `Integer.MIN_VALUE` or `Integer.MAX_VALUE`. For an odd total, the result is `max(L1, L2)`. For an even total, the result is `(max(L1, L2) + min(R1, R2)) / 2.0`.
 
-## 21. Merge Two Sorted Lists (Easy) — `0021-merge-two-sorted-lists.java`
+## 21. Merge Two Sorted Lists (Easy) — `0021-merge-two-sorted-lists.java` · `0021-merge-two-sorted-lists.py`
 
 https://leetcode.com/problems/merge-two-sorted-lists/
 
