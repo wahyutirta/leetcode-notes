@@ -75,7 +75,17 @@ Other problems with two pointers on one list: 876 Middle of the Linked List, 141
 
 https://leetcode.com/problems/add-two-numbers/
 
-**Method:** The lists store the digits in **reverse** order: `342` is `2 → 4 → 3`. Thus, the head is the ones digit. Column addition also starts at the ones digit. Read the two lists from the head, and make the result during the walk.
+**Method:** The lists store the digits in **reverse** order: `342` is `2 → 4 → 3`. Thus, the head is the ones digit, and column addition also starts at the ones digit. Read the two lists from the head, add the two digits and the carry, and make the result during the walk.
+
+**Visualization:** `l1 = 2 → 4 → 3` (342), `l2 = 5 → 6 → 4` (465).
+
+```text
+step  l1  l2  carry in  sum  digit (sum % 10)  carry out (sum / 10)  result
+1     2   5   0         7    7                 0                     7
+2     4   6   0         10   0                 1                     7 → 0
+3     3   4   1         8    8                 0                     7 → 0 → 8
+end: l1 and l2 are null, and carry is 0. The result is 807.
+```
 
 **Complexity:** O(max(m, n)) time. The result list is the only extra memory.
 
@@ -100,7 +110,22 @@ https://leetcode.com/problems/remove-nth-node-from-end-of-list/
 
 **The meaning of `n`:** Count from the end. The last node is number 1. In `[1, 2, 3, 4, 5]` with `n = 2`, `5` is number 1 and `4` is number 2 from the end. The result is `[1, 2, 3, 5]`. From the front, the target is node number `length − n + 1`.
 
-**Method (my version, one pass with a counter):** `curr` and `nextNode` start at a dummy node. `nextNode` moves to the end. `gapToMove` counts the distance between the two pointers. When the gap becomes larger than `n + 1`, `curr` also moves. When `nextNode` is `null`, `curr` is immediately before the target: `curr.next = curr.next.next`.
+**Method (my version, one pass with a counter):** `curr` and `nextNode` start at a dummy node, and `nextNode` moves to the end. `gapToMove` counts the distance between the two pointers, and `curr` moves only when this gap becomes larger than `n + 1`. Thus, when `nextNode` is `null`, `curr` is immediately before the target: `curr.next = curr.next.next`.
+
+**Visualization:** `[1, 2, 3, 4, 5]`, `n = 2`. Each row is one pass of the loop.
+
+```text
+pass  nextNode  gapToMove  curr
+1     1         1          dummy
+2     2         2          dummy
+3     3         3          dummy
+4     4         4 → 3      1        (gap > n + 1: curr moves)
+5     5         4 → 3      2        (curr moves)
+6     null      4 → 3      3        (curr moves; nextNode is null)
+
+before:  dummy → 1 → 2 → 3 → 4 → 5 → null
+after:   dummy → 1 → 2 → 3 → 5 → null      (curr = 3, curr.next = curr.next.next)
+```
 
 **Complexity:** O(n) time in one pass, O(1) space. Another method counts the length first, and then moves through the list again. This method is also O(n), but it uses two passes.
 
@@ -120,7 +145,19 @@ https://leetcode.com/problems/remove-nth-node-from-end-of-list/
 
 https://leetcode.com/problems/merge-two-sorted-lists/
 
-**Method:** Select the smaller node. Connect it after the tail of the result. Then move the pointer of that list.
+**Method:** The two lists are sorted. Thus, the smaller of the two front nodes is always the next node of the result. Connect it after the tail of the result, then move the pointer of that list.
+
+**Visualization:** `list1 = 1 → 2 → 4`, `list2 = 1 → 3 → 4`. `a` and `b` show the list of each node.
+
+```text
+step  list1 front  list2 front  take        result
+1     1a           1b           1a (<=)     1a
+2     2a           1b           1b          1a → 1b
+3     2a           3b           2a          1a → 1b → 2a
+4     4a           3b           3b          1a → 1b → 2a → 3b
+5     4a           4b           4a (<=)     1a → 1b → 2a → 3b → 4a
+6     null         4b           4b          1a → 1b → 2a → 3b → 4a → 4b
+```
 
 **Complexity:** O(n + m) time, O(1) space. The method uses the nodes that exist again. It does not make new nodes.
 
@@ -137,7 +174,19 @@ https://leetcode.com/problems/merge-two-sorted-lists/
 
 https://leetcode.com/problems/reverse-linked-list/
 
-**Method:** Do the 4 steps above.
+**Method:** Do the 4 steps above. Turn each `next` pointer in the opposite direction, one node at a time. Save the bookmark first, because the turn breaks the only link to the remaining list.
+
+**Visualization:** `1 → 2 → 3`. The names are the names in my code (`current`, `nextHead`).
+
+```text
+         nextHead (bookmark)  turn          prev   current   reversed part     remaining list
+start    -                    -             null   1         null              1 → 2 → 3
+pass 1   2                    1.next = null 1      2         null ← 1          2 → 3
+pass 2   3                    2.next = 1    2      3         null ← 1 ← 2      3
+pass 3   null                 3.next = 2    3      null      null ← 1 ← 2 ← 3  (empty)
+
+current is null: return prev (3 → 2 → 1).
+```
 
 **Complexity:** O(n) time, O(1) space.
 

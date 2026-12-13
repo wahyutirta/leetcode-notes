@@ -64,7 +64,20 @@ The maximum input is 3999. Thus, the two methods are O(1) / O(length).
 
 https://leetcode.com/problems/zigzag-conversion/
 
-**Method:** Fill a `char[]` **one row at a time**. For each row `r`, read the full string. Copy each character that is in row `r` into the next empty position (`pos`).
+**Method:** The row of each character comes from `i % cycle` (see **Cycles** above). Fill a `char[]` **one row at a time**: for each row `r`, read the full string, and copy each character that is in row `r` into the next empty position (`pos`).
+
+**Visualization:** `s = "PAYPALISHIRING"`, `numRows = 3`. Thus, `cycle = 2 × 3 − 2 = 4`.
+
+```text
+i      0  1  2  3  4  5  6  7  8  9  10 11 12 13
+char   P  A  Y  P  A  L  I  S  H  I  R  I  N  G
+step   0  1  2  3  0  1  2  3  0  1  2  3  0  1      step = i % 4
+row    0  1  2  1  0  1  2  1  0  1  2  1  0  1      step < 3 ? step : 4 − step
+
+pass r = 0:  P A H N            → fullRes = "PAHN"
+pass r = 1:  A P L S I I G      → fullRes = "PAHNAPLSIIG"
+pass r = 2:  Y I R              → fullRes = "PAHNAPLSIIGYIR"
+```
 
 **Why one row at a time:** In one pass, you cannot know the position of a character in the result. The position depends on the number of characters in the rows **above** it. You know this number only at the end.
 
@@ -95,7 +108,19 @@ https://leetcode.com/problems/zigzag-conversion/
 
 https://leetcode.com/problems/palindrome-number/
 
-**Method:** Find `power` one time. In each step, compare the first and the last digit. Remove the two digits: `x = (x % power) / 10`. Then make `power` two digits shorter: `/ 100`. A negative number is never a palindrome.
+**Method:** Find `power` one time. In each step, compare the first digit (`x / power`) and the last digit (`x % 10`), then remove the two digits: `x = (x % power) / 10` and `power = power / 100`. A negative number is never a palindrome.
+
+**Visualization:** `x = 1221` gives `power = 1000`. The second example shows why `power` must stay in step with `x`.
+
+```text
+x       power   first (x / power)  last (x % 10)  next x = (x % power) / 10
+1221    1000    1                  1              221 / 10 = 22
+22      10      2                  2              2 / 10 = 0
+0       0       power is 0: stop. Result: true.
+
+10021   10000   1                  1              21 / 10 = 2
+2       100     0                  2              0 != 2: false
+```
 
 **Complexity:** O(number of digits) time, O(1) space.
 
@@ -114,7 +139,20 @@ https://leetcode.com/problems/palindrome-number/
 
 https://leetcode.com/problems/integer-to-roman/
 
-**Method:** Find each digit with `/`, and keep the part that remains with `%`. Then convert the digit with the digit pattern above.
+**Method:** Find each digit with `/`, and keep the part that remains with `%`. Then convert the digit with the digit pattern above, with the letters of its position.
+
+**Visualization:** `num = 3749`.
+
+```text
+position   digit  remainder  (one, five, ten)  branch in intToRoman(digit, ...)  letters
+thousands  3      749        (M, M, M)         digit < 5: one × 3                MMM
+hundreds   7      49         (C, D, M)         digit > 5: five + one × 2         DCC
+tens       4      9          (X, L, C)         digit % 5 == 4, digit 4: one+five XL
+ones       9      -          (I, V, X)         digit % 5 == 4, digit 9: one+ten  IX
+result: MMM + DCC + XL + IX = MMMDCCXLIX
+```
+
+**Complexity:** O(1) time and space. The input is a maximum of 3999. Thus, the result has a maximum of 15 letters.
 
 **Errors that I made:**
 - I used `/` and `%` in the wrong positions. `1994 / 1000 = 1` gives the digit. `1994 % 1000 = 994` keeps the part that remains.
@@ -133,6 +171,21 @@ https://leetcode.com/problems/integer-to-roman/
 https://leetcode.com/problems/roman-to-integer/
 
 **Method:** Compare each symbol with the next symbol. If it is smaller, it is a negative value. Always add the last symbol.
+
+**Visualization:** `s = "MCMXCIV"`.
+
+```text
+i  symbol  next  helper returns        num
+0  M       C     +1000                 1000
+1  C       M     -100   (C < M)        900
+2  M       X     +1000                 1900
+3  X       C     -10    (X < C)        1890
+4  C       I     +100                  1990
+5  I       V     -1     (I < V)        1989
+6  V       -     +5     (last symbol)  1994
+```
+
+**Complexity:** O(n) time, O(1) space. `n` is the length of `s`.
 
 **Errors that I made:**
 - Statements like `map.add(...)` cannot be directly in the class body. Also, `HashMap` has `put`, not `add`. I used `Map.of(...)`.

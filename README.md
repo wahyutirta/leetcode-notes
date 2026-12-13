@@ -15,11 +15,14 @@ Each `.java` file is one LeetCode submission (`class Solution`). You can paste e
 
 Each `.py` file has the same solution in Python 3, with the same steps. You can paste its `class Solution` into LeetCode. To run its tests, run the file: `python3 sums/0015-3sum.py`.
 
+**Test all files:** Run `./run_tests.sh`. The script runs the tests in all `.py` files. Then it compiles each `.java` file alone, because all files use the class name `Solution`. The script adds the `ListNode` class and the `java.util` imports, because LeetCode also adds them. If a test or a compilation fails, the script shows the error. At the end, it gives exit code 1.
+
 **Language:** The text in this repository follows the rules of ASD-STE100 Simplified Technical English (STE). Each sentence is short and has one instruction or one fact. Each word refers to one thing only. Java names, LeetCode names and code are technical names. They are not changed.
 
 **Sections in each family README:**
 - **General solution:** the method for all problems in the family.
-- **Method:** how my solution works.
+- **Method:** how my solution works, and why it works.
+- **Visualization:** my solution on one small example, step by step.
 - **Complexity:** time and space.
 - **Errors that I made:** the errors that I found during my work, and how to prevent them.
 - **Improvements** and **Next step:** what to do when I solve the problem again.
