@@ -6,10 +6,12 @@ Two indices move through the data. Each pointer has one function. Each pointer m
 
 | Type | How the pointers move | Problems |
 |---|---|---|
-| From the two ends | `l = 0` and `r = n − 1` move toward each other. The data must be sorted. | 3Sum, 3Sum Closest, 4Sum (in [sums](../sums/)), 11 Container With Most Water |
+| From the two ends | `l = 0` and `r = n − 1` move toward each other. | 11, and 3Sum, 3Sum Closest, 4Sum (in [sums](../sums/)) |
 | Read and write | `j` reads all values. `i` is the position for the next value that you keep. | 26, 27 |
 | Expand from the center | `left` and `right` start at a center and move out. | 5 |
 | Merge walk | One pointer for each sorted input. Take the smaller value. | 4, and 21 in [linked-list](../linked-list/) |
+
+**From the two ends** (11): Start with the widest range. In each step, move the pointer that cannot be part of a better answer. For sums, sort the data first. Then the sum tells which pointer to move (3Sum, in [sums](../sums/)). In 11, the data is not sorted. Move the pointer of the shorter line.
 
 **Read and write pointers** (26, 27), also known as fast and slow pointers:
 - `j` **reads** all elements.
@@ -129,6 +131,37 @@ private int expand(String s, int left, int right) {
 // in the main loop: len = max(odd, even); start = i - (len - 1) / 2; end = i + len / 2;
 ```
 This is O(n²) time and O(1) extra space. Manacher's algorithm is O(n), but interviews almost never ask for it.
+
+## 11. Container With Most Water (Medium) — `0011-container-with-most-water.java` · `0011-container-with-most-water.py`
+
+https://leetcode.com/problems/container-with-most-water/
+
+**Source:** This is **not** my solution. Claude wrote it, and I only read the proof. I must write it again myself (see "Problems to do again").
+
+**Method:** Start with the widest container: `left = 0`, `right = n − 1`. The water is `min(height[left], height[right]) × (right − left)`. Record the largest value. Then move the pointer of the **shorter** line one step to the center. Stop when the two pointers meet.
+
+**Why you can remove the shorter line:** Let `height[left] < height[right]`. Each other container with line `left` uses a line between `left` and `right`. That container is narrower, and its height is still not more than `height[left]`. Thus, it cannot hold more water than the current container. Line `left` cannot be part of a better answer. If the two lines have the same height, you can move either pointer.
+
+**Visualization:** `height = [1, 8, 6, 2, 5, 4, 8, 3, 7]`.
+
+```text
+left  right  heights  water          best  move
+0     8      1, 7     1 × 8 = 8      8     left (1 < 7)
+1     8      8, 7     7 × 7 = 49     49    right (7 < 8)
+1     7      8, 3     3 × 6 = 18     49    right
+1     6      8, 8     8 × 5 = 40     49    right (same height: either pointer)
+1     5      8, 4     4 × 4 = 16     49    right
+1     4      8, 5     5 × 3 = 15     49    right
+1     3      8, 2     2 × 2 = 4      49    right
+1     2      8, 6     6 × 1 = 6      49    right
+left = right: stop. Result: 49.
+```
+
+**Complexity:** O(n) time, O(1) space. Each step moves one pointer. Thus, the pointers meet after n − 1 steps.
+
+**My first idea:** Examine all pairs with two loops. This is O(n²). With n up to 10⁵, it is too slow.
+
+**Next step:** Write the solution again myself, from an empty editor. Then try 42 Trapping Rain Water. It also moves the pointer of the shorter side.
 
 ## 26. Remove Duplicates from Sorted Array (Easy) — `0026-remove-duplicates-from-sorted-array.java` · `0026-remove-duplicates-from-sorted-array.py`
 

@@ -32,13 +32,14 @@ Each `.py` file has the same solution in Python 3, with the same steps. You can 
 | Family | Technique | Problems |
 |---|---|---|
 | [sums](sums/) | sort, hold numbers, two pointers from the two ends | 1, 15, 16, 18 |
-| [two-pointers](two-pointers/) | read and write pointers, expand from the center, merge walk | 4, 5, 26, 27 |
+| [two-pointers](two-pointers/) | from the two ends, read and write pointers, expand from the center, merge walk | 4, 5, 11, 26, 27 |
 | [sliding-window](sliding-window/) | a window that moves forward on a subarray or a substring | 3, 28 |
 | [binary-search](binary-search/) | make the search range half as large in each step | 35 |
 | [linked-list](linked-list/) | order of pointer updates, dummy node, reverse, two pointers | 2, 19, 21, 206 |
 | [stack](stack/) | last in, first out | 20 |
 | [backtracking](backtracking/) | make each partial result one step longer, for all choices | 17, 22 |
-| [math-and-simulation](math-and-simulation/) | digits with `/` and `%`, carry, cycles, symbol rules | 6, 9, 12, 13 |
+| [math-and-simulation](math-and-simulation/) | digits with `/` and `%`, the `int` range, carry, cycles, symbol rules | 6, 7, 8, 9, 12, 13 |
+| [arrays-and-strings](arrays-and-strings/) | scan the input directly, and keep the answer so far | 14 |
 
 ## Problems
 
@@ -50,9 +51,13 @@ Each `.py` file has the same solution in Python 3, with the same steps. You can 
 | 4 | Median of Two Sorted Arrays | Hard | [two-pointers](two-pointers/) | merge walk, keep `prev` and `curr` |
 | 5 | Longest Palindromic Substring | Medium | [two-pointers](two-pointers/) | expand from each center (odd and even length) |
 | 6 | Zigzag Conversion | Medium | [math-and-simulation](math-and-simulation/) | row cycle of `2 × numRows − 2` |
+| 7 | Reverse Integer | Medium | [math-and-simulation](math-and-simulation/) | reverse the digits, read them as a `long`; outside the `int` range → 0 |
+| 8 | String to Integer (atoi) | Medium | [math-and-simulation](math-and-simulation/) | `c - '0'` and `result * 10 + digit`; clamp to the `int` range |
 | 9 | Palindrome Number | Easy | [math-and-simulation](math-and-simulation/) | compare the first and the last digit with `/` and `%` |
+| 11 | Container With Most Water | Medium | [two-pointers](two-pointers/) | two pointers from the two ends; move the shorter line (Claude's solution) |
 | 12 | Integer to Roman | Medium | [math-and-simulation](math-and-simulation/) | one digit at a time, with (one, five, ten) letters |
 | 13 | Roman to Integer | Easy | [math-and-simulation](math-and-simulation/) | if a symbol is smaller than the next symbol, subtract it |
+| 14 | Longest Common Prefix | Easy | [arrays-and-strings](arrays-and-strings/) | make the prefix shorter until each string starts with it |
 | 15 | 3Sum | Medium | [sums](sums/) | sort, hold 1 number, two pointers |
 | 16 | 3Sum Closest | Medium | [sums](sums/) | sort, hold 1 number, two pointers |
 | 17 | Letter Combinations of a Phone Number | Medium | [backtracking](backtracking/) | make the results one digit longer in each round |
@@ -109,6 +114,8 @@ Each `.py` file has the same solution in Python 3, with the same steps. You can 
 | linked list: k-th node from the end, middle, cycle | two pointers (a gap, or slow and fast) |
 | linked list: the head can change, or you can remove it | dummy node |
 | all combinations, generate all valid strings | rounds or backtracking; remove partial results that cannot become valid |
+| reverse the digits, convert a string to a number, 32-bit range | `result * 10 + digit`; check the `int` range after each digit |
+| common prefix of many strings | make the prefix shorter until each string starts with it |
 
 ## Java rules to remember
 
@@ -145,6 +152,11 @@ Each `.py` file has the same solution in Python 3, with the same steps. You can 
 - Start counters at their real value. If a gap counter starts at `1` for a gap of `0`, all comparisons are incorrect by one.
 - A method cannot be inside another method. Put each method directly in the class.
 - A method cannot use the local variables of another method. Use a field or a parameter.
+- `final` is a keyword. You cannot use it as a variable name.
+- A cast applies only to the next value: `(int) a * b` casts only `a`. Write `(int) (a * b)`.
+- `Integer.parseInt` throws `NumberFormatException` if the number does not fit in an `int`.
+- An `int` variable can never be larger than `Integer.MAX_VALUE`. To find an overflow, calculate in a `long`, or examine the value before the multiplication.
+- The `int` range is not symmetric: `-Integer.MIN_VALUE` is still `Integer.MIN_VALUE`.
 
 ## Java → Python notes
 
@@ -166,8 +178,8 @@ Each `.py` file does the same steps as its `.java` file. These are the differenc
 - [ ] 2 Add Two Numbers: use a dummy node and an `int carry`.
 - [ ] 3 Longest Substring: use a `boolean[128]`. Then write the version that moves `left` directly.
 - [ ] 5 Longest Palindromic Substring: record only the indices. Call `substring` one time at the end.
-- [ ] 11 Container With Most Water: write the solution myself. I only read the two-pointer proof.
-- [ ] 14 Longest Common Prefix: complete the solution.
+- [ ] 11 Container With Most Water: write the solution myself. The repo has Claude's version. I only read the two-pointer proof.
+- [ ] 14 Longest Common Prefix: write it without the `isMatch` flag, and start at `i = 1`. Then write the vertical version.
 - [ ] 4 Median: write the O(log(m + n)) binary search on the cut.
 - [ ] 6 Zigzag: write the O(n) version that jumps directly to each index.
 - [ ] 17 Letter Combinations: write the backtracking version with one `StringBuilder`.
@@ -177,6 +189,8 @@ Each `.py` file does the same steps as its `.java` file. These are the differenc
 - [ ] 35 Search Insert Position: write the `low` / `high` O(log n) version.
 - [ ] 206 Reverse Linked List: write the recursive version.
 - [ ] 22 Generate Parentheses: write the backtracking version with the counts as parameters.
+- [ ] 7 Reverse Integer: make the number with `result * 10 + digit`, without a string and without `long`.
+- [ ] 8 String to Integer: check before the multiplication, without `long` and without `strip()`.
 - [ ] Solve 3 problems again from an empty editor after some days (1 / 3: 206 Reverse Linked List ✓).
 
 ## How I practice
