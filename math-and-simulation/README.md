@@ -110,7 +110,7 @@ https://leetcode.com/problems/palindrome-number/
 
 **Method:** Find `power` one time. In each step, compare the first digit (`x / power`) and the last digit (`x % 10`), then remove the two digits: `x = (x % power) / 10` and `power = power / 100`. A negative number is never a palindrome.
 
-**Visualization:** `x = 1221` gives `power = 1000`. The second example shows why `power` must stay in step with `x`.
+**Visualization:** `x = 1221` gives `power = 1000`. The second example shows why you calculate `power` only one time.
 
 ```text
 x       power   first (x / power)  last (x % 10)  next x = (x % power) / 10

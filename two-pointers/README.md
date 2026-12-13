@@ -67,7 +67,7 @@ odd:   a b a          even:  a b b a
 
 https://leetcode.com/problems/median-of-two-sorted-arrays/
 
-**Method:** Do a merge walk, but do not store the merged array. Keep only the last two values that you took (`prev`, `curr`), and stop after `length / 2 + 1` steps. Then `curr` is the middle value, and `prev` is the value before it.
+**Method:** Do a merge walk, but do not store the merged array. Keep only the last two values that you took (`prev`, `curr`), and stop after `length / 2 + 1` steps. Then `curr` is the middle value (for an even length, the second middle value), and `prev` is the value before it.
 - Odd length: the result is `curr`.
 - Even length: the result is `(prev + curr) / 2.0`.
 
