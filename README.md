@@ -39,7 +39,7 @@ Each `.py` file has the same solution in Python 3, with the same steps. You can 
 | [stack](stack/) | last in, first out | 20 |
 | [backtracking](backtracking/) | make each partial result one step longer, for all choices | 17, 22 |
 | [math-and-simulation](math-and-simulation/) | digits with `/` and `%`, the `int` range, carry, cycles, symbol rules | 6, 7, 8, 9, 12, 13 |
-| [arrays-and-strings](arrays-and-strings/) | scan the input directly, and keep the answer so far | 14 |
+| [arrays-and-strings](arrays-and-strings/) | scan the input directly, keep the answer so far, count characters | 14, 242 |
 
 ## Problems
 
@@ -71,6 +71,7 @@ Each `.py` file has the same solution in Python 3, with the same steps. You can 
 | 28 | Find the Index of the First Occurrence in a String | Easy | [sliding-window](sliding-window/) | fixed-size window |
 | 35 | Search Insert Position | Easy | [binary-search](binary-search/) | recursive calls on half slices (next step: `low` / `high`, O(log n)) |
 | 206 | Reverse Linked List | Easy | [linked-list](linked-list/) | bookmark, turn, move `prev`, move `curr` |
+| 242 | Valid Anagram | Easy | [arrays-and-strings](arrays-and-strings/) | one count: +1 for `s`, −1 for `t`; all counts must be 0 |
 
 ## Pattern summary
 
@@ -116,6 +117,7 @@ Each `.py` file has the same solution in Python 3, with the same steps. You can 
 | all combinations, generate all valid strings | rounds or backtracking; remove partial results that cannot become valid |
 | reverse the digits, convert a string to a number, 32-bit range | `result * 10 + digit`; check the `int` range after each digit |
 | common prefix of many strings | make the prefix shorter until each string starts with it |
+| anagram, the same characters, count the characters | `int[26]` or a map; +1 for one string, −1 for the other |
 
 ## Java rules to remember
 
@@ -157,6 +159,10 @@ Each `.py` file has the same solution in Python 3, with the same steps. You can 
 - `Integer.parseInt` throws `NumberFormatException` if the number does not fit in an `int`.
 - An `int` variable can never be larger than `Integer.MAX_VALUE`. To find an overflow, calculate in a `long`, or examine the value before the multiplication.
 - The `int` range is not symmetric: `-Integer.MIN_VALUE` is still `Integer.MIN_VALUE`.
+- `c - 'a'` is already an `int`. You do not need `(int)` casts.
+- `map.getOrDefault(key, 0) + 1` counts without an `if` for `null`.
+- `Map.equals` compares all keys and values of two maps, in the two directions.
+- With `==`, two `Integer` values larger than 127 are different objects, also if the numbers are equal. Use `.equals`, or unbox to `int`.
 
 ## Java → Python notes
 
@@ -191,6 +197,7 @@ Each `.py` file does the same steps as its `.java` file. These are the differenc
 - [ ] 22 Generate Parentheses: write the backtracking version with the counts as parameters.
 - [ ] 7 Reverse Integer: make the number with `result * 10 + digit`, without a string and without `long`.
 - [ ] 8 String to Integer: check before the multiplication, without `long` and without `strip()`.
+- [ ] 242 Valid Anagram: write the one-array version (`int[26]`, `+1` and `-1`).
 - [ ] Solve 3 problems again from an empty editor after some days (1 / 3: 206 Reverse Linked List ✓).
 
 ## How I practice
