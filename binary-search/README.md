@@ -34,11 +34,21 @@ The same loop, with small changes, solves 704 Binary Search, 34 Find First and L
 
 https://leetcode.com/problems/search-insert-position/
 
-**Method (my version, recursive slices):** Compare `target` with `nums[middle - 1]`.
+**Method (my version, recursive slices):** Compare `target` with `nums[middle - 1]`, and remove the half that cannot contain the insert position. If `target` is larger, search the right slice, and add `middle` to the result, because the right slice starts at `middle`. If `target` is smaller, search the left slice.
 - If the two values are equal, the result is `middle - 1`.
-- If `target` is larger, call the method again on the right slice. Add `middle` to the result.
-- If `target` is smaller, call the method again on the left slice.
 - Base cases: For an empty slice, return `0`. For a slice with one number, return `0` if `target <= nums[0]`. Otherwise, return `1`.
+
+**Visualization:** `nums = [1, 3, 5, 6]`, `target = 7`. The result is the sum of the values in the last column.
+
+```text
+call  slice          middle  compare                   next step               adds
+1     [1, 3, 5, 6]   2       nums[1] = 3,  7 > 3       right slice [5, 6]      + 2
+2     [5, 6]         1       nums[0] = 5,  7 > 5       right slice [6]         + 1
+3     [6]            -       one number,   7 > 6       return 1                + 1
+                                                                       result:   4
+```
+
+With `target = 2`, call 1 compares `2 < 3`. The left slice is `[1]` (`nums[1] = 3` is not in it). Then `2 > 1` returns `1`, and nothing is added. The result is `1`.
 
 **Complexity:** O(n) time and O(n) space, because each level copies a slice. The problem asks for O(log n).
 

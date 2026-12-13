@@ -26,7 +26,18 @@ Other problems with this method: 78 Subsets, 46 Permutations, 39 Combination Sum
 
 https://leetcode.com/problems/letter-combinations-of-a-phone-number/
 
-**Method:** Make the results one digit longer in each round. Use 3 loops: the digits, then the strings from the last round, then the letters. Make a new list in each round. Do not add items to the list that the loop reads.
+**Method:** Make the results one digit longer in each round. In each round, each string from the last round gets each letter of the current digit. Make a new list in each round, because a loop must not add items to the list that it reads.
+
+**Visualization:** `digits = "23"`. Each round adds one level to the tree.
+
+```text
+                    ""                      start: [""]
+          ┌─────────┼─────────┐
+          a         b         c             round '2' (abc): [a, b, c]
+        ┌─┼─┐     ┌─┼─┐     ┌─┼─┐
+        d e f     d e f     d e f           round '3' (def)
+       ad ae af  bd be bf  cd ce cf         result: 9 strings
+```
 
 **Complexity:** O(4ⁿ × n) time and space. This is the size of the output.
 
@@ -47,18 +58,35 @@ https://leetcode.com/problems/generate-parentheses/
 
 **The meaning of `n`:** `n` is the number of pairs. Each result has `n` `(` and `n` `)`. Thus, its length is `2n`. For `n = 2`, the result is `["(())", "()()"]`.
 
-**Method (my version, one round per character):** Start with `[""]`. Do `2n` rounds. In each round, each string from the last round tries `(` and `)`. Keep a new string only if it can still become a valid string. The sum tells this: `(` is +1, and `)` is −1.
+**Method (my version, one round per character):** Start with `[""]`, and do `2n` rounds. In each round, each string from the last round tries `(` and `)`. Keep a new string only if it can still become valid: its sum (`(` is +1, `)` is −1) must be 0 or more, and not larger than the number of characters that remain.
+
+**The two rules:**
 - The sum must not be less than 0. A negative sum closes a `(` that was never opened.
 - The sum must not be larger than the number of characters that remain (`2n − length`). If it is larger, the remaining characters cannot close all open brackets.
 
 At the full length, no characters remain. Thus, the second rule makes the sum 0, and you do not have to examine the results at the end.
 
-```
-n = 2
+**Visualization:** `n = 2`. `limit` is the number of characters that remain (`2n − length`). ✗ means that the code removes the string.
+
+```text
 round 1:   "("    ")" ✗
 round 2:   "(("   "()"
 round 3:   "(((" ✗   "(()"   "()("   "())" ✗
 round 4:   "(()(" ✗   "(())"   "()((" ✗   "()()"
+
+round  string   sum  limit  result
+1      (         1    3     keep
+1      )        -1    3     ✗ (sum < 0)
+2      ((        2    2     keep
+2      ()        0    2     keep
+3      (((       3    1     ✗ (sum > limit)
+3      (()       1    1     keep
+3      ()(       1    1     keep
+3      ())      -1    1     ✗ (sum < 0)
+4      (()(      2    0     ✗ (sum > limit)
+4      (())      0    0     keep
+4      ()((      2    0     ✗ (sum > limit)
+4      ()()      0    0     keep
 ```
 
 **Complexity:** The output has 1, 2, 5, 14, …, 1430 strings for `n` = 1 … 8 (the Catalan numbers). The method makes only strings that can still become valid. For each new string, it counts the sum again, in O(n).

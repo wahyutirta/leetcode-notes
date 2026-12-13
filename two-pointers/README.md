@@ -67,9 +67,19 @@ odd:   a b a          even:  a b b a
 
 https://leetcode.com/problems/median-of-two-sorted-arrays/
 
-**Method:** Do a merge walk, but do not store the merged array. Keep only the last two values that you took (`prev`, `curr`). Do `length / 2 + 1` steps.
+**Method:** Do a merge walk, but do not store the merged array. Keep only the last two values that you took (`prev`, `curr`), and stop after `length / 2 + 1` steps. Then `curr` is the middle value, and `prev` is the value before it.
 - Odd length: the result is `curr`.
 - Even length: the result is `(prev + curr) / 2.0`.
+
+**Visualization:** `nums1 = [1, 3]`, `nums2 = [2, 4]`. The length is 4 (even). Thus, do `4 / 2 + 1 = 3` steps.
+
+```text
+step  nums1Pos  nums2Pos  compare                       take  prev  curr
+1     0         0         nums1[0] = 1 <= nums2[0] = 2  1     0     1
+2     1         0         nums1[1] = 3 >  nums2[0] = 2  2     1     2
+3     1         1         nums1[1] = 3 <= nums2[1] = 4  3     2     3
+result: (prev + curr) / 2.0 = (2 + 3) / 2.0 = 2.5
+```
 
 **Complexity:** O(m + n) time, O(1) space.
 
@@ -86,7 +96,18 @@ https://leetcode.com/problems/median-of-two-sorted-arrays/
 
 https://leetcode.com/problems/longest-palindromic-substring/
 
-**Method:** For each index `i`, expand from `(i, i)` and from `(i, i + 1)`. Keep the longest result.
+**Method:** Each palindrome has a center: a character (odd length) or the space between two characters (even length). For each index `i`, expand from `(i, i)` and from `(i, i + 1)` while the two sides are equal. Keep the longest result.
+
+**Visualization:** `s = "babad"`.
+
+```text
+i  odd center (i, i)           even center (i, i + 1)   longest
+0  b         → "b"             b|a  not equal → ""      "b"
+1  a → bab   → "bab"           a|b  not equal → ""      "bab"
+2  b → aba   → "aba"           b|a  not equal → ""      "bab"   (same length: no change)
+3  a → (b≠d) → "a"             a|d  not equal → ""      "bab"
+4  d         → "d"             d|-  end       → ""      "bab"
+```
 
 **Complexity:** O(n²) expansions. Each expansion step also calls `substring`, and `substring` copies characters. This copy makes the worst case (`"aaaa…a"`) almost O(n³).
 
@@ -113,7 +134,23 @@ This is O(n²) time and O(1) extra space. Manacher's algorithm is O(n), but inte
 
 https://leetcode.com/problems/remove-duplicates-from-sorted-array/
 
-**Method (my version, "move, then write"):** `i` is the index of the last unique value that you keep. The array is sorted, thus duplicates are adjacent. A value is new if it is not equal to `nums[i]`. Return `i + 1`.
+**Method (my version, "move, then write"):** `i` is the index of the last unique value that you keep. The array is sorted, thus duplicates are adjacent, and a value is new only if it is not equal to `nums[i]`. For a new value, move `i`, then write the value at `i`. At the end, return `i + 1`.
+
+**Visualization:** `nums = [0, 0, 1, 1, 2]`.
+
+```text
+i  j  nums[j] vs nums[i]  action                    nums
+0  0  0 == 0              same: j++                 [0, 0, 1, 1, 2]
+0  1  0 == 0              same: j++                 [0, 0, 1, 1, 2]
+0  2  1 != 0              new: i++, nums[1] = 1     [0, 1, 1, 1, 2]
+1  2  1 == 1              same: j++                 [0, 1, 1, 1, 2]
+1  3  1 == 1              same: j++                 [0, 1, 1, 1, 2]
+1  4  2 != 1              new: i++, nums[2] = 2     [0, 1, 2, 1, 2]
+2  4  2 == 2              same: j++                 [0, 1, 2, 1, 2]
+j == 5: stop. Return i + 1 = 3. The first 3 values are [0, 1, 2].
+```
+
+**Complexity:** O(n) time, O(1) space.
 
 **Errors that I made:**
 - I counted with a `HashSet`, but I did not write into `nums`.
@@ -126,7 +163,22 @@ https://leetcode.com/problems/remove-duplicates-from-sorted-array/
 
 https://leetcode.com/problems/remove-element/
 
-**Method (my version, swap):** `i` is the next position to fill. If `nums[i]` is `val`, `j` finds the next value that is not `val`. Then the code swaps that value into position `i`. Return `i`.
+**Method (my version, swap):** `i` is the next position to fill. If `nums[i]` is `val`, `j` finds the next value that is not `val`, and the code swaps that value into position `i`. At the end, `i` is the number of values that you keep.
+
+**Visualization:** `nums = [3, 2, 2, 3]`, `val = 3`.
+
+```text
+i  j  nums[i]  nums[j]  action                     nums
+0  0  3        3        nums[j] is val: j++        [3, 2, 2, 3]
+0  1  3        2        swap nums[0], nums[1]; i++ [2, 3, 2, 3]
+1  1  3        3        nums[j] is val: j++        [2, 3, 2, 3]
+1  2  3        2        swap nums[1], nums[2]; i++ [2, 2, 3, 3]
+2  2  3        3        nums[j] is val: j++        [2, 2, 3, 3]
+2  3  3        3        nums[j] is val: j++        [2, 2, 3, 3]
+j == 4: stop. Return i = 2. The first 2 values are [2, 2].
+```
+
+**Complexity:** O(n) time, O(1) space.
 
 **Errors that I made:**
 - My counter increased only on swaps. Thus, it did not count the values that were already in the correct position, for example the first `0, 1`. `i` is the correct count.

@@ -37,9 +37,20 @@ In real code, `haystack.indexOf(needle)` does this in one line.
 
 https://leetcode.com/problems/longest-substring-without-repeating-characters/
 
-**Method ("longest valid"):** Keep a set of the characters in the window.
-- New character: add it, and move `right`.
-- Duplicate: remove `s[left]`, move `left`, and examine the **same** `right` again.
+**Method ("longest valid"):** Keep the characters of the window in a set. If `s[right]` is new, add it and move `right`. If it is a duplicate, remove `s[left]`, move `left`, and examine the **same** `right` again.
+
+**Visualization:** `s = "abcbd"`. The window is `[left, right)`. `right` is the next character to examine.
+
+```text
+step  s[right]  action                    left  right  window       longest
+1     a         new: add, right++         0     1      [a]bcbd      1
+2     b         new: add, right++         0     2      [ab]cbd      2
+3     c         new: add, right++         0     3      [abc]bd      3
+4     b         duplicate: remove a       1     3      a[bc]bd      3
+5     b         duplicate: remove b       2     3      ab[c]bd      3
+6     b         new: add, right++         2     4      ab[cb]d      3
+7     d         new: add, right++         2     5      ab[cbd]      3
+```
 
 **Complexity:** The window moves in O(n) steps. But my `String.join` adds O(window size) in each step.
 
@@ -64,7 +75,18 @@ https://leetcode.com/problems/longest-substring-without-repeating-characters/
 
 https://leetcode.com/problems/find-the-index-of-the-first-occurrence-in-a-string/
 
-**Method:** The outer loop moves the start `i` while `i + needleLen <= haystackLen`. The inner loop moves `j`. If the inner loop gets to `j == needleLen`, all characters are equal. Return `i`.
+**Method:** Try each start `i` where the full needle fits (`i + needleLen <= haystackLen`). The inner loop compares one character at a time with `j`, and stops at the first difference. If `j` gets to `needleLen`, all characters are equal: return `i`.
+
+**Visualization:** `haystack = "hello"`, `needle = "ll"`.
+
+```text
+i = 0:  h e l l o
+        l l              j = 0: 'h' != 'l', stop
+i = 1:  h e l l o
+          l l            j = 0: 'e' != 'l', stop
+i = 2:  h e l l o
+            l l          j = 0: 'l' == 'l', j = 1: 'l' == 'l', j = 2 == needleLen: return 2
+```
 
 **Complexity:** O(n × m) in the worst case, O(1) space.
 

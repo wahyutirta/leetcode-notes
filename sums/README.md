@@ -37,6 +37,15 @@ https://leetcode.com/problems/two-sum/
 
 **Method (my version):** Examine all pairs with two nested loops. Stop at the first pair with the sum `target`.
 
+**Visualization:** `nums = [3, 2, 4]`, `target = 6`.
+
+```text
+i  j  nums[i] + nums[j]  result
+0  1  3 + 2 = 5          no
+0  2  3 + 4 = 7          no
+1  2  2 + 4 = 6          found: return [1, 2] (the indices)
+```
+
 **Complexity:** O(n²) time, O(1) space.
 
 **Errors that I made:**
@@ -62,7 +71,23 @@ Disadvantage: the map uses O(n) more memory. You can also remove the `found` fla
 
 https://leetcode.com/problems/3sum/
 
-**Method:** Hold `i`. Find the pairs `j`, `k` with the sum `-nums[i]`.
+**Method:** Sort the array, and hold `i`. Two pointers `j` and `k` find the pairs with the sum `-nums[i]`: if the sum is too small, move `j`, and if it is too large, move `k`. Skip a value of `i` that is equal to the value before it.
+
+**Visualization:** `nums = [-1, 0, 1, 2, -1, -4]`, sorted `[-4, -1, -1, 0, 1, 2]`.
+
+```text
+i  j  k  nums[i] + nums[j] + nums[k]  action
+0  1  5  -4 + -1 + 2 = -3             too small: j++
+0  2  5  -4 + -1 + 2 = -3             too small: j++
+0  3  5  -4 +  0 + 2 = -2             too small: j++
+0  4  5  -4 +  1 + 2 = -1             too small: j++   (j == k: next i)
+1  2  5  -1 + -1 + 2 =  0             save [-1, -1, 2], j++, k--
+1  3  4  -1 +  0 + 1 =  0             save [-1, 0, 1], j++, k--   (j > k: next i)
+2  -  -  nums[2] == nums[1]           skip duplicate i
+3  4  5   0 +  1 + 2 =  3             too large: k--   (j == k: end)
+```
+
+**Complexity:** O(n²) time. The sort uses O(log n) to O(n) extra space, and the output is not counted.
 
 **Errors that I made:**
 - 3 nested loops are O(n³). This is too slow, because n can be as large as 3,000.
@@ -76,6 +101,18 @@ https://leetcode.com/problems/3sum-closest/
 
 **Method:** Use the same loops as 3Sum. Keep the sum with the smallest `|target - sum|`. If a sum is equal to the target, return it immediately.
 
+**Visualization:** `nums = [-1, 2, 1, -4]`, `target = 1`, sorted `[-4, -1, 1, 2]`. The first `closest` is `-4 + -1 + 1 = -4`.
+
+```text
+i  j  k  sum           spread (target - sum)  closest  action
+0  1  3  -4 + -1 + 2 = -3   4                 -3       spread > 0: j++
+0  2  3  -4 +  1 + 2 = -1   2                 -1       spread > 0: j++   (j == k: next i)
+1  2  3  -1 +  1 + 2 =  2  -1                  2       spread < 0: k--   (j == k: end)
+return 2
+```
+
+**Complexity:** O(n²) time. The sort uses O(log n) to O(n) extra space.
+
 **Errors that I made:**
 - Return the **sum**, not the distance.
 - Do not set the first `closest` to `Integer.MAX_VALUE`. `target - Integer.MAX_VALUE` can cause an overflow, and `Math.abs(Integer.MIN_VALUE)` is a negative value. Start with a real sum: `nums[0] + nums[1] + nums[2]`.
@@ -85,7 +122,24 @@ https://leetcode.com/problems/3sum-closest/
 
 https://leetcode.com/problems/4sum/
 
-**Method:** Hold `i` and `j`. Use two pointers: `k` (after `j`) and `l` (at the end). Compare the full sum with `target`.
+**Method:** Hold `i` and `j`. Use two pointers: `k` (after `j`) and `l` (at the end). Compare the full sum, as a `long`, with `target`.
+
+**Visualization:** `nums = [1, 0, -1, 0, -2, 2]`, `target = 0`, sorted `[-2, -1, 0, 0, 1, 2]`.
+
+```text
+i  j  k  l  sum                  action
+0  1  2  5  -2 + -1 + 0 + 2 = -1  too small: k++
+0  1  3  5  -2 + -1 + 0 + 2 = -1  too small: k++
+0  1  4  5  -2 + -1 + 1 + 2 =  0  save [-2, -1, 1, 2], k++, l--
+0  2  3  5  -2 +  0 + 0 + 2 =  0  save [-2, 0, 0, 2], k++, l--
+0  3  -  -  nums[3] == nums[2]    skip duplicate j
+1  2  3  5  -1 +  0 + 0 + 2 =  1  too large: l--
+1  2  3  4  -1 +  0 + 0 + 1 =  0  save [-1, 0, 0, 1], k++, l--
+1  3  -  -  nums[3] == nums[2]    skip duplicate j
+2  3  4  5   0 +  0 + 1 + 2 =  3  too large: l--   (k == l: end)
+```
+
+**Complexity:** O(n³) time. The sort uses O(log n) to O(n) extra space.
 
 **Errors that I made:**
 - **Overflow:** the numbers can be as large as 10⁹. The sum of four of these numbers is too large for an `int`. Use `long`, and cast the **first** value: `(long) nums[i] + ...`. `long x = a + b + c + d;` also causes an overflow, because Java adds the values as `int` first.

@@ -21,7 +21,19 @@ Other problems with a stack: 155 Min Stack, 150 Evaluate Reverse Polish Notation
 
 https://leetcode.com/problems/valid-parentheses/
 
-**Method:** The keys of the map are the **closing** brackets. Thus, `!pairs.containsKey(c)` means that `c` is an opening bracket. The input contains only bracket characters. Thus, "not closing" is the same as "opening".
+**Method:** Push each opening bracket. For a closing bracket, the top of the stack must be its opening pair: pop it. The keys of the map are the **closing** brackets, and the input contains only brackets. Thus, `!pairs.containsKey(c)` means that `c` is an opening bracket.
+
+**Visualization:** The stack after each character. The top of the stack is on the right.
+
+```text
+s = "{[]}"                                  s = "([)]"
+c   action                 stack            c   action                    stack
+{   opening: push          {                (   opening: push             (
+[   opening: push          { [              [   opening: push             ( [
+]   top [ is the pair: pop {                )   top [ is not (: false     ( [
+}   top { is the pair: pop (empty)
+end: stack is empty: true
+```
 
 **Complexity:** O(n) time, O(n) space.
 
