@@ -4,7 +4,7 @@
 
 These problems need no special data structure. Do the steps of the problem exactly, with integer arithmetic. Most errors come from `/` and `%`, and from special cases.
 
-**Digits with `/` and `%`** (9, 12). You can read digits with arithmetic. You do not have to change the number into a `String`:
+**Digits with `/` and `%`** (7, 9, 12). You can read digits with arithmetic. You do not have to change the number into a `String`:
 
 - Last digit: `x % 10`
 - Remove the last digit: `x / 10`
@@ -14,6 +14,14 @@ These problems need no special data structure. Do the steps of the problem exact
 Digits are `int` values. Compare them with `==`.
 
 To compare the two ends of a number (9), compare the first and the last digit. Then remove the two digits, and continue to the center.
+
+**Make a number from digits** (7, 8). Add each new digit at the right end: `result = result * 10 + digit`. A `char` is a number code. Thus, `c - '0'` is the value of the digit `c`.
+
+**Stay in the `int` range** (7, 8). An `int` is from −2,147,483,648 to 2,147,483,647. The range is not symmetric: `-(-2147483648)` does not fit in an `int`. Two methods:
+- Calculate in a `long`, and compare the value with `Integer.MAX_VALUE` and `Integer.MIN_VALUE` after each digit. Stop as soon as the value is outside the range. Then the `long` itself cannot overflow.
+- Without `long`, examine the value **before** the multiplication. If `result > Integer.MAX_VALUE / 10`, then `result * 10` is too large. If `result == Integer.MAX_VALUE / 10`, the next digit must not be larger than 7. For negative values, use `Integer.MIN_VALUE / 10` and the digit 8.
+
+If the value is outside the range, 7 returns 0, and 8 returns the nearest limit (clamp).
 
 **One digit at a time, with a carry** (2, in [linked-list](../linked-list/)). Add the numbers **one digit at a time, with a carry**. This is the same as column addition on paper:
 
@@ -103,6 +111,89 @@ pass r = 2:  Y I R              → fullRes = "PAHNAPLSIIGYIR"
 - **One list for each row:** use `List<List<Character>>`, make the rows first, then `rows.get(row).add(c)`. Then join the rows. One pass, O(n).
 - **Jump directly, O(n) without lists:** for each row `r` and each cycle start `c`, row `r` gets index `c + r`. Middle rows also get `c + cycle − r`. The code reads each character one time.
 - `if (numRows >= s.length()) return s;` prevents empty passes.
+
+## 7. Reverse Integer (Medium) — `0007-reverse-integer.java` · `0007-reverse-integer.py`
+
+https://leetcode.com/problems/reverse-integer/
+
+**Method (my version, with a string):** Make `carry` positive. Take the last digit with `% 10`, remove it with `/ 10`, and add the digit to the end of a string. Put `-` in front for a negative `x`. Read the string as a `long`. If the value is outside the `int` range, return 0.
+
+**Visualization:** `x = -123`, then `x = 1534236469`.
+
+```text
+step   carry   remainder (carry % 10)   result (string)
+start  123     -                        ""            carry = -123 * -1
+1      12      3                        "3"
+2      1       2                        "32"
+3      0       1                        "321"
+x < 0: "-321" → Long.parseLong → -321. It is in the int range: return -321.
+
+x = 1534236469 → "9646324351" → 9,646,324,351 > 2,147,483,647: return 0.
+```
+
+**Complexity:** O(number of digits) time. The string uses O(number of digits) space.
+
+**Errors that I made:**
+- For a negative `x`, the loop condition `carry > 0` was false at the start. Thus, the result was the string `"-"`, and `Integer.parseInt("-")` throws `NumberFormatException`.
+- `Integer.parseInt` throws `NumberFormatException` if the number does not fit in an `int` (`1534236469` reversed is `9646324351`). Read the string as a `long` first, and then compare.
+- `final` is a Java keyword. You cannot use it as a variable name.
+- An `int` variable can never be larger than 2,147,483,647. Thus, `if (intValue > 2_147_483_647)` is always false. Use a larger type for the check.
+- `long` to `int` needs a cast: `(int) value`. Without it, Java gives the error "possible lossy conversion".
+- `-2147483648 * -1` does not fit in an `int`. The result stays `-2147483648`. Thus, `carry` must be a `long`.
+- My range check compared `x`, not the reversed number. Test: `-1563847412`.
+- `while (carry != 0)` on a negative `carry` gives negative digits. The string becomes `"-3-2-1"`, and `Long.parseLong` cannot read it.
+
+**Improvements:**
+- `x > upper` and `x < lower` can never be true, because `x` is an `int`. Keep only `x == 0`.
+- Use `Integer.MAX_VALUE` and `Integer.MIN_VALUE`, not the numbers.
+- Change the empty `if` blocks: `if (carry < 0) { carry = carry * -1; }`.
+- Do not read the string two times. After the check, return `(int) finalSolution`.
+- Declare `remainder` in the loop. (I removed the debug `printf` from this file. Remove it before you submit.)
+
+**Next step:** Make the number without a string: `result = result * 10 + digit`. `%` keeps the sign (`-123 % 10` is `-3`). Thus, a negative `x` gives negative digits, and the result stays negative. You do not need the sign code. The problem also says that you cannot store 64-bit numbers. Thus, use the check before the multiplication (see the general solution), not a `long`.
+
+## 8. String to Integer (atoi) (Medium) — `0008-string-to-integer-atoi.java` · `0008-string-to-integer-atoi.py`
+
+https://leetcode.com/problems/string-to-integer-atoi/
+
+**Method:** Remove the spaces at the start. If the first character is `+` or `-`, record the sign. Then read the digits until a character is not a digit: `result = result * 10 + (c - '0')`. After each digit, apply the sign and compare with the `int` range. If the value is outside the range, stop and return the nearest limit (clamp).
+
+**Visualization:** `s = "   -91283472332"`. After `strip()`: `"-91283472332"`.
+
+```text
+i   char  action           result        signed value   in the int range?
+0   '-'   sign = -1        0             0              -
+1   '9'   0 * 10 + 9       9             -9             yes
+2   '1'   9 * 10 + 1       91            -91            yes
+...
+9   '3'                    912834723     -912834723     yes
+10  '3'                    9128347233    -9128347233    no: return Integer.MIN_VALUE
+```
+
+The method stops at `i = 10`, and it does not read the last digit. Thus, `result` stays far below the `long` limit, also for a very long input.
+
+**Complexity:** O(n) time. `strip()` makes a copy: O(n) space.
+
+**Errors that I made:**
+- I did not know how to get a number from a character. A `char` is a number code: `c - '0'` gives the value of the digit.
+- `return int (result * sign);` is not a cast. Write `(int) (result * sign)`.
+- `(int) result * sign` casts only `result`. The product is a `long` again, and Java gives the error "possible lossy conversion". Put the full expression in parentheses.
+- The `MIN_VALUE` check used `>`. Thus, `"-42"` returned `Integer.MIN_VALUE`. Clamp only if the value is **less** than the minimum.
+- I clamped only after the loop. For `"9223372036854775808"`, the `long` overflows in the loop before the check. Do the check in the loop, after each digit.
+- In the loop, I compared `result` without the sign. Thus, `"-91283472332"` returned `Integer.MAX_VALUE`. Compare the signed value.
+- `-2147483648` is in the range, but `2147483648` is not. Apply the sign before the check.
+- I called the helper with one argument, but it has two parameters. Also, the helper returned a `long` as an `int`.
+- I compared `result` (no sign) with the result of the helper (with sign): `4 != -4` returned early for `"-42"`.
+- Here, `long` is permitted. 7 is different: it says that you cannot store 64-bit numbers.
+
+**Improvements:**
+- The cast in `return (int) numInBand(...)` is not necessary. The helper already returns an `int`.
+- `sign == 0` can never occur. `sign` is always 1 or -1. Thus, `input * sign` is sufficient.
+- The loop calls `numInBand` two times with the same arguments. Call it one time, and keep the value in a variable.
+- Do not use `strip()`. Move an index past the spaces in the original string. Then the method makes no copy.
+- Use `'0'` directly, or a `static final` constant, not an instance field.
+
+**Next step:** Solve it without `long`: use the check before the multiplication (see the general solution).
 
 ## 9. Palindrome Number (Easy) — `0009-palindrome-number.java` · `0009-palindrome-number.py`
 
