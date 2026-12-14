@@ -46,6 +46,8 @@ The other types of two pointers (read and write, expand from the center, merge w
 
 ## 1. Two Sum (Easy) — `0001-two-sum.java` · `0001-two-sum.py`
 
+**Takeaway:** The question asks for indices. Thus, do not sort. Look for `target - nums[i]` in a `HashMap`.
+
 https://leetcode.com/problems/two-sum/
 
 **Method (my version):** Examine all pairs with two nested loops. Stop at the first pair with the sum `target`.
@@ -82,6 +84,8 @@ Disadvantage: the map uses O(n) more memory. You can also remove the `found` fla
 
 ## 15. 3Sum (Medium) — `0015-3sum.java` · `0015-3sum.py`
 
+**Takeaway:** Sort, hold 1 number, and find the pairs with two pointers. Skip equal values to prevent duplicates.
+
 https://leetcode.com/problems/3sum/
 
 **Method:** Sort the array, and hold `i`. Two pointers `j` and `k` find the pairs with the sum `-nums[i]`: if the sum is too small, move `j`, and if it is too large, move `k`. Skip a value of `i` that is equal to the value before it.
@@ -110,6 +114,8 @@ i  j  k  nums[i] + nums[j] + nums[k]  action
 
 ## 16. 3Sum Closest (Medium) — `0016-3sum-closest.java` · `0016-3sum-closest.py`
 
+**Takeaway:** Use the loops of 3Sum. Keep the sum with the smallest distance to `target`.
+
 https://leetcode.com/problems/3sum-closest/
 
 **Method:** Use the same loops as 3Sum. Keep the sum with the smallest `|target - sum|`. If a sum is equal to the target, return it immediately.
@@ -132,6 +138,8 @@ return 2
 - Store one `int`, not the three numbers.
 
 ## 18. 4Sum (Medium) — `0018-4sum.java` · `0018-4sum.py`
+
+**Takeaway:** Hold 2 numbers, and find the pairs with two pointers. Calculate the sum as a `long`.
 
 https://leetcode.com/problems/4sum/
 

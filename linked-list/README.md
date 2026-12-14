@@ -84,6 +84,8 @@ Other problems with two pointers on one list: 876 Middle of the Linked List, 141
 
 ## 2. Add Two Numbers (Medium) — `0002-add-two-numbers.java` · `0002-add-two-numbers.py`
 
+**Takeaway:** Add one digit at a time, with a carry. Continue while one list has nodes or the carry is not 0.
+
 https://leetcode.com/problems/add-two-numbers/
 
 **Method:** The lists store the digits in **reverse** order: `342` is `2 → 4 → 3`. Thus, the head is the ones digit, and column addition also starts at the ones digit. Read the two lists from the head, add the two digits and the carry, and make the result during the walk.
@@ -116,6 +118,8 @@ end: l1 and l2 are null, and carry is 0. The result is 807.
 - On LeetCode, the difference between 1 ms and 2–3 ms is almost always random. The same code can give different times.
 
 ## 19. Remove Nth Node From End of List (Medium) — `0019-remove-nth-node-from-end-of-list.java` · `0019-remove-nth-node-from-end-of-list.py`
+
+**Takeaway:** Start two pointers at a dummy node, with a gap of `n + 1` between them.
 
 https://leetcode.com/problems/remove-nth-node-from-end-of-list/
 
@@ -154,6 +158,8 @@ after:   dummy → 1 → 2 → 3 → 5 → null      (curr = 3, curr.next = curr
 
 ## 21. Merge Two Sorted Lists (Easy) — `0021-merge-two-sorted-lists.java` · `0021-merge-two-sorted-lists.py`
 
+**Takeaway:** Connect the smaller node first. Then move the pointer of its list.
+
 https://leetcode.com/problems/merge-two-sorted-lists/
 
 **Method:** The two lists are sorted. Thus, the smaller of the two front nodes is always the next node of the result. Connect it after the tail of the result, then move the pointer of that list.
@@ -182,6 +188,8 @@ step  list1 front  list2 front  take        result
 - With these two changes, the method has approximately 10 lines.
 
 ## 206. Reverse Linked List (Easy) — `0206-reverse-linked-list.java` · `0206-reverse-linked-list.py`
+
+**Takeaway:** Bookmark `next`, turn `curr.next`, move `prev`, move `curr`. Return `prev`.
 
 https://leetcode.com/problems/reverse-linked-list/
 

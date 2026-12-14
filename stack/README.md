@@ -28,6 +28,8 @@ Other problems with a stack: 155 Min Stack, 150 Evaluate Reverse Polish Notation
 
 ## 20. Valid Parentheses (Easy) — `0020-valid-parentheses.java` · `0020-valid-parentheses.py`
 
+**Takeaway:** Push each opening bracket. Each closing bracket must match the top of the stack.
+
 https://leetcode.com/problems/valid-parentheses/
 
 **Method:** Push each opening bracket. For a closing bracket, the top of the stack must be its opening pair: pop it. The keys of the map are the **closing** brackets, and the input contains only brackets. Thus, `!pairs.containsKey(c)` means that `c` is an opening bracket.

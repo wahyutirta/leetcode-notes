@@ -37,6 +37,8 @@ Other problems with palindromes: 125 Valid Palindrome and 680 Valid Palindrome I
 
 ## 5. Longest Palindromic Substring (Medium) — `0005-longest-palindromic-substring.java` · `0005-longest-palindromic-substring.py`
 
+**Takeaway:** Each palindrome has a center. Expand from `(i, i)` and from `(i, i + 1)`.
+
 https://leetcode.com/problems/longest-palindromic-substring/
 
 **Method:** Each palindrome has a center: a character (odd length) or the space between two characters (even length). For each index `i`, expand from `(i, i)` and from `(i, i + 1)` while the two sides are equal. Keep the longest result.
@@ -74,6 +76,8 @@ private int expand(String s, int left, int right) {
 This is O(n²) time and O(1) extra space. Manacher's algorithm is O(n), but interviews almost never ask for it.
 
 ## 9. Palindrome Number (Easy) — `0009-palindrome-number.java` · `0009-palindrome-number.py`
+
+**Takeaway:** Compare the first digit (`x / power`) and the last digit (`x % 10`). Calculate `power` one time.
 
 https://leetcode.com/problems/palindrome-number/
 
