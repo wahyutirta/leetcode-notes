@@ -23,6 +23,8 @@ Each `.py` file has the same solution in Python 3, with the same steps. You can 
 
 **Errors by cause:** [ERRORS.md](ERRORS.md) groups the errors that I made in all families by their cause.
 
+**Syntax:** [SYNTAX.md](SYNTAX.md) has the Java syntax that I use most, the compile errors that I made, and the same syntax in Python with its errors.
+
 **Sections in each family README:**
 - **Tips:** the main idea that solves the problems of the family.
 - **General solution:** the method for all problems in the family.
