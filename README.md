@@ -19,7 +19,7 @@ Each `.py` file has the same solution in Python 3, with the same steps. You can 
 
 **Language:** The text in this repository follows the rules of ASD-STE100 Simplified Technical English (STE). Each sentence is short and has one instruction or one fact. Each word refers to one thing only. Java names, LeetCode names and code are technical names. They are not changed.
 
-**Review sheet:** [REVIEW.md](REVIEW.md) has the Tips of all families on one page.
+**Review sheet:** [REVIEW.md](REVIEW.md) has the Tips of all families and the takeaway of each problem on one page.
 
 **Errors by cause:** [ERRORS.md](ERRORS.md) groups the errors that I made in all families by their cause.
 

@@ -1,6 +1,6 @@
 # Review sheet
 
-The Tips of all families on one page. Read this page before you practice or before an interview. Each section gives the main idea of a family, and what to do for each type of question. For the full method and my notes, open the family.
+The Tips of all families and the takeaway of each problem, on one page. Read this page before you practice or before an interview. Each section gives the main idea of a family, what to do for each type of question, and one sentence for each problem. For the full method and my notes, open the family.
 
 ## Sums (Two Sum, 3Sum, 3Sum Closest, 4Sum)
 
@@ -17,6 +17,12 @@ Problems: 1, 15, 16, 18. Family: [sums](sums/).
 
 - If a held number is equal to the number before it, go to the next number. Then the results have no duplicates.
 
+**Takeaways:**
+- **1. Two Sum:** The question asks for indices. Thus, do not sort. Look for `target - nums[i]` in a `HashMap`.
+- **15. 3Sum:** Sort, hold 1 number, and find the pairs with two pointers. Skip equal values to prevent duplicates.
+- **16. 3Sum Closest:** Use the loops of 3Sum. Keep the sum with the smallest distance to `target`.
+- **18. 4Sum:** Hold 2 numbers, and find the pairs with two pointers. Calculate the sum as a `long`.
+
 ## Two pointers
 
 Problems: 4, 11, 26, 27. Family: [two-pointers](two-pointers/).
@@ -28,6 +34,12 @@ Problems: 4, 11, 26, 27. Family: [two-pointers](two-pointers/).
 | Find a pair, or the widest range (11, and 15, 16, 18 in sums) | Start the pointers at the two ends. Move the pointer that cannot be part of a better result. In 11, move the pointer of the shorter line. |
 | Remove values in place (26, 27) | `j` reads all values. `i` is the position for the next value that you keep. "Write, then move" returns `i`. "Move, then write" returns `i + 1`. |
 | Use two sorted inputs together (4) | Use one pointer for each input. Take the smaller value, and move only that pointer. |
+
+**Takeaways:**
+- **4. Median of Two Sorted Arrays:** Do the merge walk to the middle. Keep only the last two values: `prev` and `curr`.
+- **11. Container With Most Water:** Start with the widest container. Then move the pointer of the shorter line.
+- **26. Remove Duplicates from Sorted Array:** `i` is the last value that you keep. Write a value only if it is not equal to `nums[i]`.
+- **27. Remove Element:** `i` is the next position to fill. Put each value that is not `val` into position `i`.
 
 ## Sliding window
 
@@ -43,6 +55,10 @@ Problems: 3, 28. Family: [sliding-window](sliding-window/).
 
 - For sums with negative numbers, a sliding window does not work. Use prefix sum + hashmap.
 
+**Takeaways:**
+- **3. Longest Substring Without Repeating Characters:** Move `right` to add a character. While the window has a duplicate, move `left`.
+- **28. Find the Index of the First Occurrence in a String:** Try each start position where the needle fits. Stop the comparison at the first difference.
+
 ## Binary search
 
 Problems: 35. Family: [binary-search](binary-search/).
@@ -52,6 +68,9 @@ Problems: 35. Family: [binary-search](binary-search/).
 - Move the indices `low` and `high`. Do not use slices.
 - Calculate `mid = low + (high - low) / 2`. This calculation cannot overflow.
 - If the array does not contain the target, `low` is the insert position (35).
+
+**Takeaways:**
+- **35. Search Insert Position:** Remove the half that cannot contain the target. If the target is not there, `low` is the insert position.
 
 ## Linked list
 
@@ -66,6 +85,12 @@ Problems: 2, 19, 21, 206. Family: [linked-list](linked-list/).
 | Merge or add two lists (21, 2) | Use one pointer for each list. Continue while one list has nodes. In 2, also continue while the carry is not 0. |
 | Find the middle or a cycle | `slow` moves 1 step, and `fast` moves 2 steps. |
 
+**Takeaways:**
+- **2. Add Two Numbers:** Add one digit at a time, with a carry. Continue while one list has nodes or the carry is not 0.
+- **19. Remove Nth Node From End of List:** Start two pointers at a dummy node, with a gap of `n + 1` between them.
+- **21. Merge Two Sorted Lists:** Connect the smaller node first. Then move the pointer of its list.
+- **206. Reverse Linked List:** Bookmark `next`, turn `curr.next`, move `prev`, move `curr`. Return `prev`.
+
 ## Stack
 
 Problems: 20. Family: [stack](stack/).
@@ -76,6 +101,9 @@ Problems: 20. Family: [stack](stack/).
 - For a closing bracket, the top of the stack must be the opening bracket of the same type. If the stack is empty or the top is incorrect, return `false`.
 - At the end, the stack must be empty.
 - A string with an odd length is never valid (20).
+
+**Takeaways:**
+- **20. Valid Parentheses:** Push each opening bracket. Each closing bracket must match the top of the stack.
 
 ## Backtracking
 
@@ -89,6 +117,10 @@ Problems: 17, 22. Family: [backtracking](backtracking/).
 | Find all valid strings (22) | In each round, add `(` and `)` to each string. Keep a string only if its sum is not less than 0 and not larger than the number of characters that remain. |
 
 - Backtracking is the recursive form of the same method: add a choice, go one level down, then remove the choice.
+
+**Takeaways:**
+- **17. Letter Combinations of a Phone Number:** Make the results one digit longer in each round.
+- **22. Generate Parentheses:** Add `(` or `)` in each round. Keep a string only if its sum is between 0 and the number of characters that remain.
 
 ## Math and simulation
 
@@ -106,6 +138,13 @@ Problems: 6, 7, 8, 12, 13. Family: [math-and-simulation](math-and-simulation/).
 - To add with a carry, `sum % 10` is the digit, and `sum / 10` is the carry. Continue while the carry is not 0 (2, in linked-list).
 - Test the special cases: `numRows = 1`, negative numbers, and the limits of `int`.
 
+**Takeaways:**
+- **6. Zigzag Conversion:** The rows repeat in cycles of `2 × numRows − 2`. Find the row of each character with `i % cycle`.
+- **7. Reverse Integer:** Take the digits with `% 10` and `/ 10`. Then examine if the result is in the `int` range.
+- **8. String to Integer (atoi):** Read the digits one at a time with `c - '0'`. Examine the range after each digit, with the sign.
+- **12. Integer to Roman:** Convert one digit at a time, with the (one, five, ten) letters of its position.
+- **13. Roman to Integer:** Add each symbol. If a symbol is smaller than the next symbol, subtract it.
+
 ## Arrays and strings
 
 Problems: 14. Family: [arrays-and-strings](arrays-and-strings/).
@@ -113,6 +152,9 @@ Problems: 14. Family: [arrays-and-strings](arrays-and-strings/).
 **Scan the input one time. Keep only the result so far, and make it correct for each next item.**
 
 - Common prefix (14): the first string is the first prefix. For each next string, remove the last character of the prefix until the string starts with the prefix.
+
+**Takeaways:**
+- **14. Longest Common Prefix:** The first string is the first prefix. Make the prefix shorter until each string starts with it.
 
 ## Palindrome
 
@@ -124,6 +166,10 @@ Problems: 5, 9. Family: [palindrome](palindrome/).
 |---|---|
 | Is it a palindrome? (9) | Compare the first and the last item. Then remove the two items, and continue to the center. |
 | Find the longest palindrome in a string (5) | Expand from each center: `(i, i)` for an odd length, and `(i, i + 1)` for an even length. |
+
+**Takeaways:**
+- **5. Longest Palindromic Substring:** Each palindrome has a center. Expand from `(i, i)` and from `(i, i + 1)`.
+- **9. Palindrome Number:** Compare the first digit (`x / power`) and the last digit (`x % 10`). Calculate `power` one time.
 
 ## Anagram
 
@@ -140,3 +186,7 @@ Problems: 49, 242. Family: [anagram](anagram/).
 | Are two strings anagrams? (242) | Compare the two keys: `getKeyAnagram(s).equals(getKeyAnagram(t))`. |
 | Put the anagrams in groups (49) | Put each word in a `Map` under its key: `map.computeIfAbsent(getKeyAnagram(w), k -> new ArrayList<>()).add(w);` |
 | Find the anagrams of a pattern in a text (438, 567) | Compare the key of each window with the key of the pattern (the counts in a sliding window of fixed size). |
+
+**Takeaways:**
+- **49. Group Anagrams:** Make a key from each word: the sorted letters. The map puts the words with the same key in one group.
+- **242. Valid Anagram:** Two strings are anagrams if their anagram keys are equal.
