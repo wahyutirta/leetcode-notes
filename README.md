@@ -41,7 +41,7 @@ Each `.py` file has the same solution in Python 3, with the same steps. You can 
 | [math-and-simulation](math-and-simulation/) | digits with `/` and `%`, the `int` range, carry, cycles, symbol rules | 6, 7, 8, 12, 13 |
 | [arrays-and-strings](arrays-and-strings/) | scan the input directly, and keep the answer so far | 14 |
 | [palindrome](palindrome/) | topic: compare the two ends, or expand from the center | 5, 9 |
-| [anagram](anagram/) | topic: compare the character counts; a key from each word | 49, 242 |
+| [anagram](anagram/) | topic: get the anagram key, then compare or group by the key | 49, 242 |
 
 ## Problems
 
@@ -108,6 +108,12 @@ Each `.py` file has the same solution in Python 3, with the same steps. You can 
 - k-th node from the end: Move the front pointer forward first. Then move the two pointers until the front pointer is `null`.
 - Middle or cycle: `slow` moves 1 step, and `fast` moves 2 steps.
 
+**Anagram key** (the same letters in any order):
+- Get the anagram key. Anagrams give the same key, and other strings give different keys.
+- Key 1: sort the letters. `char[] c = s.toCharArray(); Arrays.sort(c); key = new String(c);`
+- Key 2: count the letters in an `int[26]`. Then `key = Arrays.toString(count);`
+- Two strings: compare the keys with `.equals`. Many strings: `map.computeIfAbsent(key, k -> new ArrayList<>()).add(word);`
+
 | If the problem contains these words | Use |
 |---|---|
 | substring, subarray, longest, shortest, at most K | sliding window |
@@ -120,8 +126,7 @@ Each `.py` file has the same solution in Python 3, with the same steps. You can 
 | all combinations, generate all valid strings | rounds or backtracking; remove partial results that cannot become valid |
 | reverse the digits, convert a string to a number, 32-bit range | `result * 10 + digit`; check the `int` range after each digit |
 | common prefix of many strings | make the prefix shorter until each string starts with it |
-| anagram, the same characters, count the characters | `int[26]` or a map; +1 for one string, −1 for the other |
-| group the words that have the same letters | a key from each word (the sorted letters, or the counts) in a `Map<String, List<String>>` |
+| anagram, the same letters in any order, group the words | get the anagram key; compare the keys, or group the words by the key in a `Map` |
 
 ## Java rules to remember
 
@@ -190,6 +195,7 @@ Each `.py` file does the same steps as its `.java` file. These are the differenc
 - Python has no method overloading. Thus, the helper `intToRoman` with 4 arguments (12) has the name `digit_to_roman` in Python.
 - `for i in range(n)` replaces `for (int i = 0; i < n; i++)`. A `while` loop with `continue` has the same problem as in Java: the loop does not increase the counter.
 - After the loop `for (j = 0; j < n; j++)`, the Java `j` is `n`. After `for j in range(n)`, the Python `j` is `n - 1`. If `n == 0`, Python does not set `j`. If the code examines `j == n` after the loop (28), use a `while` loop in Python.
+- A Java array cannot be a map key, because Java compares arrays as objects. In Python, a `tuple` can be a `dict` key: `tuple(count)`. A `list` cannot.
 
 ## Problems to do again
 
