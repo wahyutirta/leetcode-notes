@@ -20,6 +20,7 @@ Each `.py` file has the same solution in Python 3, with the same steps. You can 
 **Language:** The text in this repository follows the rules of ASD-STE100 Simplified Technical English (STE). Each sentence is short and has one instruction or one fact. Each word refers to one thing only. Java names, LeetCode names and code are technical names. They are not changed.
 
 **Sections in each family README:**
+- **Tips:** the main idea that solves the problems of the family. Only some families have this section.
 - **General solution:** the method for all problems in the family.
 - **Method:** how my solution works, and why it works.
 - **Visualization:** my solution on one small example, step by step.
