@@ -84,6 +84,8 @@ The maximum input is 3999. Thus, the two methods are O(1) / O(length).
 
 ## 6. Zigzag Conversion (Medium) — `0006-zigzag-conversion.java` · `0006-zigzag-conversion.py`
 
+**Takeaway:** The rows repeat in cycles of `2 × numRows − 2`. Find the row of each character with `i % cycle`.
+
 https://leetcode.com/problems/zigzag-conversion/
 
 **Method:** The row of each character comes from `i % cycle` (see **Cycles** above). Fill a `char[]` **one row at a time**: for each row `r`, read the full string, and copy each character that is in row `r` into the next empty position (`pos`).
@@ -128,6 +130,8 @@ pass r = 2:  Y I R              → fullRes = "PAHNAPLSIIGYIR"
 
 ## 7. Reverse Integer (Medium) — `0007-reverse-integer.java` · `0007-reverse-integer.py`
 
+**Takeaway:** Take the digits with `% 10` and `/ 10`. Then examine if the result is in the `int` range.
+
 https://leetcode.com/problems/reverse-integer/
 
 **Method (my version, with a string):** Make `carry` positive. Take the last digit with `% 10`, remove it with `/ 10`, and add the digit to the end of a string. Put `-` in front for a negative `x`. Read the string as a `long`. If the value is outside the `int` range, return 0.
@@ -167,6 +171,8 @@ x = 1534236469 → "9646324351" → 9,646,324,351 > 2,147,483,647: return 0.
 **Next step:** Make the number without a string: `result = result * 10 + digit`. `%` keeps the sign (`-123 % 10` is `-3`). Thus, a negative `x` gives negative digits, and the result stays negative. You do not need the sign code. The problem also says that you cannot store 64-bit numbers. Thus, use the check before the multiplication (see the general solution), not a `long`.
 
 ## 8. String to Integer (atoi) (Medium) — `0008-string-to-integer-atoi.java` · `0008-string-to-integer-atoi.py`
+
+**Takeaway:** Read the digits one at a time with `c - '0'`. Examine the range after each digit, with the sign.
 
 https://leetcode.com/problems/string-to-integer-atoi/
 
@@ -211,6 +217,8 @@ The method stops at `i = 10`, and it does not read the last digit. Thus, `result
 
 ## 12. Integer to Roman (Medium) — `0012-integer-to-roman.java` · `0012-integer-to-roman.py`
 
+**Takeaway:** Convert one digit at a time, with the (one, five, ten) letters of its position.
+
 https://leetcode.com/problems/integer-to-roman/
 
 **Method:** Find each digit with `/`, and keep the part that remains with `%`. Then convert the digit with the digit pattern above, with the letters of its position.
@@ -241,6 +249,8 @@ result: MMM + DCC + XL + IX = MMMDCCXLIX
 - Other method: use a list of 13 value/symbol pairs (1000 `M`, 900 `CM`, 500 `D`, ... 1 `I`). Always take the largest value that is not larger than the number that remains.
 
 ## 13. Roman to Integer (Easy) — `0013-roman-to-integer.java` · `0013-roman-to-integer.py`
+
+**Takeaway:** Add each symbol. If a symbol is smaller than the next symbol, subtract it.
 
 https://leetcode.com/problems/roman-to-integer/
 

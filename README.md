@@ -26,6 +26,7 @@ Each `.py` file has the same solution in Python 3, with the same steps. You can 
 **Sections in each family README:**
 - **Tips:** the main idea that solves the problems of the family.
 - **General solution:** the method for all problems in the family.
+- **Takeaway:** one sentence under each problem heading: the main idea to remember.
 - **Method:** how my solution works, and why it works.
 - **Visualization:** my solution on one small example, step by step.
 - **Complexity:** time and space.

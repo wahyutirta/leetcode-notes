@@ -47,6 +47,8 @@ In real code, `haystack.indexOf(needle)` does this in one line.
 
 ## 3. Longest Substring Without Repeating Characters (Medium) — `0003-longest-substring-without-repeating-characters.java` · `0003-longest-substring-without-repeating-characters.py`
 
+**Takeaway:** Move `right` to add a character. While the window has a duplicate, move `left`.
+
 https://leetcode.com/problems/longest-substring-without-repeating-characters/
 
 **Method ("longest valid"):** Keep the characters of the window in a set. If `s[right]` is new, add it and move `right`. If it is a duplicate, remove `s[left]`, move `left`, and examine the **same** `right` again.
@@ -84,6 +86,8 @@ step  s[right]  action                    left  right  window       longest
 4. **Move `left` directly:** store `lastSeen[c] = index + 1` in an `int[128]`. If a character repeats, set `left = Math.max(left, lastSeen[c])`. `Math.max` prevents a move of `left` to the back (`"abba"`).
 
 ## 28. Find the Index of the First Occurrence in a String (Easy) — `0028-find-the-index-of-the-first-occurrence.java` · `0028-find-the-index-of-the-first-occurrence.py`
+
+**Takeaway:** Try each start position where the needle fits. Stop the comparison at the first difference.
 
 https://leetcode.com/problems/find-the-index-of-the-first-occurrence-in-a-string/
 

@@ -23,6 +23,8 @@ Other problems in this family: 58 Length of Last Word, 151 Reverse Words in a St
 
 ## 14. Longest Common Prefix (Easy) — `0014-longest-common-prefix.java` · `0014-longest-common-prefix.py`
 
+**Takeaway:** The first string is the first prefix. Make the prefix shorter until each string starts with it.
+
 https://leetcode.com/problems/longest-common-prefix/
 
 **Method (horizontal):** The first word is the first prefix. For each next word, ask: "Does **the word** start with **my prefix**?" If not, remove the last character of the prefix, and ask again. The prefix keeps its shorter value for the next words.

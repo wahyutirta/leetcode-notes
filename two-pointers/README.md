@@ -71,6 +71,8 @@ This is O(n) time and O(1) space. The same template works for 283 Move Zeroes an
 
 ## 4. Median of Two Sorted Arrays (Hard) — `0004-median-of-two-sorted-arrays.java` · `0004-median-of-two-sorted-arrays.py`
 
+**Takeaway:** Do the merge walk to the middle. Keep only the last two values: `prev` and `curr`.
+
 https://leetcode.com/problems/median-of-two-sorted-arrays/
 
 **Method:** Do a merge walk, but do not store the merged array. Keep only the last two values that you took (`prev`, `curr`), and stop after `length / 2 + 1` steps. Then `curr` is the middle value (for an even length, the second middle value), and `prev` is the value before it.
@@ -99,6 +101,8 @@ result: (prev + curr) / 2.0 = (2 + 3) / 2.0 = 2.5
 **Next step:** LeetCode asks for O(log(m + n)). Use a binary search to find a **cut** in the shorter array. The two left parts must hold half of all the numbers. The cut is correct when `L1 ≤ R2` and `L2 ≤ R1`. If one side of a cut is empty, use `Integer.MIN_VALUE` or `Integer.MAX_VALUE`. For an odd total, the result is `max(L1, L2)`. For an even total, the result is `(max(L1, L2) + min(R1, R2)) / 2.0`.
 
 ## 11. Container With Most Water (Medium) — `0011-container-with-most-water.java` · `0011-container-with-most-water.py`
+
+**Takeaway:** Start with the widest container. Then move the pointer of the shorter line.
 
 https://leetcode.com/problems/container-with-most-water/
 
@@ -131,6 +135,8 @@ left = right: stop. Result: 49.
 
 ## 26. Remove Duplicates from Sorted Array (Easy) — `0026-remove-duplicates-from-sorted-array.java` · `0026-remove-duplicates-from-sorted-array.py`
 
+**Takeaway:** `i` is the last value that you keep. Write a value only if it is not equal to `nums[i]`.
+
 https://leetcode.com/problems/remove-duplicates-from-sorted-array/
 
 **Method (my version, "move, then write"):** `i` is the index of the last unique value that you keep. The array is sorted, thus duplicates are adjacent, and a value is new only if it is not equal to `nums[i]`. For a new value, move `i`, then write the value at `i`. At the end, return `i + 1`.
@@ -159,6 +165,8 @@ j == 5: stop. Return i + 1 = 3. The first 3 values are [0, 1, 2].
 - If there are no duplicates, `nums[i] = nums[j]` copies a value onto itself (`i == j`). This is correct.
 
 ## 27. Remove Element (Easy) — `0027-remove-element.java` · `0027-remove-element.py`
+
+**Takeaway:** `i` is the next position to fill. Put each value that is not `val` into position `i`.
 
 https://leetcode.com/problems/remove-element/
 

@@ -35,6 +35,8 @@ Other problems with this method: 78 Subsets, 46 Permutations, 39 Combination Sum
 
 ## 17. Letter Combinations of a Phone Number (Medium) — `0017-letter-combinations-of-a-phone-number.java` · `0017-letter-combinations-of-a-phone-number.py`
 
+**Takeaway:** Make the results one digit longer in each round.
+
 https://leetcode.com/problems/letter-combinations-of-a-phone-number/
 
 **Method:** Make the results one digit longer in each round. In each round, each string from the last round gets each letter of the current digit. Make a new list in each round, because a loop must not add items to the list that it reads.
@@ -64,6 +66,8 @@ https://leetcode.com/problems/letter-combinations-of-a-phone-number/
 **Next step:** Write the backtracking version with one `StringBuilder`. Append a letter, call the method again, then use `deleteCharAt`. This version makes a `String` only when a combination is complete.
 
 ## 22. Generate Parentheses (Medium) — `0022-generate-parentheses.java` · `0022-generate-parentheses.py`
+
+**Takeaway:** Add `(` or `)` in each round. Keep a string only if its sum is between 0 and the number of characters that remain.
 
 https://leetcode.com/problems/generate-parentheses/
 

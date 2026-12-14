@@ -40,6 +40,8 @@ The same loop, with small changes, solves 704 Binary Search, 34 Find First and L
 
 ## 35. Search Insert Position (Easy) — `0035-search-insert-position.java` · `0035-search-insert-position.py`
 
+**Takeaway:** Remove the half that cannot contain the target. If the target is not there, `low` is the insert position.
+
 https://leetcode.com/problems/search-insert-position/
 
 **Method (my version, recursive slices):** Compare `target` with `nums[middle - 1]`, and remove the half that cannot contain the insert position. If `target` is larger, search the right slice, and add `middle` to the result, because the right slice starts at `middle`. If `target` is smaller, search the left slice.

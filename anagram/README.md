@@ -71,6 +71,8 @@ Other problems with anagrams: 438 Find All Anagrams in a String and 567 Permutat
 
 ## 49. Group Anagrams (Medium) — `0049-group-anagrams.java` · `0049-group-anagrams.py`
 
+**Takeaway:** Make a key from each word: the sorted letters. The map puts the words with the same key in one group.
+
 https://leetcode.com/problems/group-anagrams/
 
 **Method (a key from each word):** Sort the letters of each word. All anagrams give the same sorted string. Use this string as the key of a `Map<String, List<String>>`. If the key is new, make a new list with the word. If not, add the word to the list of the key. At the end, return the lists of the map.
@@ -105,6 +107,8 @@ result: [[eat, tea, ate], [tan, nat], [bat]] (LeetCode accepts any order)
 **Next step:** Use the counting key: an `int[26]` and `Arrays.toString(count)`, as in 242. Then each word costs O(k), not O(k log k).
 
 ## 242. Valid Anagram (Easy) — `0242-valid-anagram.java` · `0242-valid-anagram.py`
+
+**Takeaway:** Two strings are anagrams if their anagram keys are equal.
 
 https://leetcode.com/problems/valid-anagram/
 
