@@ -1,6 +1,6 @@
 # LeetCode Notes
 
-My LeetCode practice in Java (with a Python version of every solution). The problems are in groups. Each group is a **problem family**. All problems in a family use the same technique.
+My LeetCode practice in Java (with a Python version of every solution). The problems are in groups. Each group is a **problem family**. Most families group the problems by technique. Two families group the problems by topic: `palindrome/` and `anagram/`.
 
 ```
 problem-family/
@@ -32,14 +32,16 @@ Each `.py` file has the same solution in Python 3, with the same steps. You can 
 | Family | Technique | Problems |
 |---|---|---|
 | [sums](sums/) | sort, hold numbers, two pointers from the two ends | 1, 15, 16, 18 |
-| [two-pointers](two-pointers/) | from the two ends, read and write pointers, expand from the center, merge walk | 4, 5, 11, 26, 27 |
+| [two-pointers](two-pointers/) | from the two ends, read and write pointers, expand from the center, merge walk | 4, 11, 26, 27 |
 | [sliding-window](sliding-window/) | a window that moves forward on a subarray or a substring | 3, 28 |
 | [binary-search](binary-search/) | make the search range half as large in each step | 35 |
 | [linked-list](linked-list/) | order of pointer updates, dummy node, reverse, two pointers | 2, 19, 21, 206 |
 | [stack](stack/) | last in, first out | 20 |
 | [backtracking](backtracking/) | make each partial result one step longer, for all choices | 17, 22 |
-| [math-and-simulation](math-and-simulation/) | digits with `/` and `%`, the `int` range, carry, cycles, symbol rules | 6, 7, 8, 9, 12, 13 |
-| [arrays-and-strings](arrays-and-strings/) | scan the input directly, keep the answer so far, count characters | 14, 242 |
+| [math-and-simulation](math-and-simulation/) | digits with `/` and `%`, the `int` range, carry, cycles, symbol rules | 6, 7, 8, 12, 13 |
+| [arrays-and-strings](arrays-and-strings/) | scan the input directly, and keep the answer so far | 14 |
+| [palindrome](palindrome/) | topic: compare the two ends, or expand from the center | 5, 9 |
+| [anagram](anagram/) | topic: compare the character counts; a key from each word | 49, 242 |
 
 ## Problems
 
@@ -49,11 +51,11 @@ Each `.py` file has the same solution in Python 3, with the same steps. You can 
 | 2 | Add Two Numbers | Medium | [linked-list](linked-list/) | add one digit at a time, with a carry |
 | 3 | Longest Substring Without Repeating Characters | Medium | [sliding-window](sliding-window/) | move `right` forward; if a character repeats, move `left` forward |
 | 4 | Median of Two Sorted Arrays | Hard | [two-pointers](two-pointers/) | merge walk, keep `prev` and `curr` |
-| 5 | Longest Palindromic Substring | Medium | [two-pointers](two-pointers/) | expand from each center (odd and even length) |
+| 5 | Longest Palindromic Substring | Medium | [palindrome](palindrome/) | expand from each center (odd and even length) |
 | 6 | Zigzag Conversion | Medium | [math-and-simulation](math-and-simulation/) | row cycle of `2 × numRows − 2` |
 | 7 | Reverse Integer | Medium | [math-and-simulation](math-and-simulation/) | reverse the digits, read them as a `long`; outside the `int` range → 0 |
 | 8 | String to Integer (atoi) | Medium | [math-and-simulation](math-and-simulation/) | `c - '0'` and `result * 10 + digit`; clamp to the `int` range |
-| 9 | Palindrome Number | Easy | [math-and-simulation](math-and-simulation/) | compare the first and the last digit with `/` and `%` |
+| 9 | Palindrome Number | Easy | [palindrome](palindrome/) | compare the first and the last digit with `/` and `%` |
 | 11 | Container With Most Water | Medium | [two-pointers](two-pointers/) | two pointers from the two ends; move the shorter line (Claude's solution) |
 | 12 | Integer to Roman | Medium | [math-and-simulation](math-and-simulation/) | one digit at a time, with (one, five, ten) letters |
 | 13 | Roman to Integer | Easy | [math-and-simulation](math-and-simulation/) | if a symbol is smaller than the next symbol, subtract it |
@@ -70,8 +72,9 @@ Each `.py` file has the same solution in Python 3, with the same steps. You can 
 | 27 | Remove Element | Easy | [two-pointers](two-pointers/) | read and write pointers |
 | 28 | Find the Index of the First Occurrence in a String | Easy | [sliding-window](sliding-window/) | fixed-size window |
 | 35 | Search Insert Position | Easy | [binary-search](binary-search/) | recursive calls on half slices (next step: `low` / `high`, O(log n)) |
+| 49 | Group Anagrams | Medium | [anagram](anagram/) | a key from each word (the sorted letters) in a `Map<String, List<String>>` |
 | 206 | Reverse Linked List | Easy | [linked-list](linked-list/) | bookmark, turn, move `prev`, move `curr` |
-| 242 | Valid Anagram | Easy | [arrays-and-strings](arrays-and-strings/) | one count: +1 for `s`, −1 for `t`; all counts must be 0 |
+| 242 | Valid Anagram | Easy | [anagram](anagram/) | equal keys: the letter counts as text (`Arrays.toString`) |
 
 ## Pattern summary
 
@@ -118,6 +121,7 @@ Each `.py` file has the same solution in Python 3, with the same steps. You can 
 | reverse the digits, convert a string to a number, 32-bit range | `result * 10 + digit`; check the `int` range after each digit |
 | common prefix of many strings | make the prefix shorter until each string starts with it |
 | anagram, the same characters, count the characters | `int[26]` or a map; +1 for one string, −1 for the other |
+| group the words that have the same letters | a key from each word (the sorted letters, or the counts) in a `Map<String, List<String>>` |
 
 ## Java rules to remember
 
@@ -163,6 +167,15 @@ Each `.py` file has the same solution in Python 3, with the same steps. You can 
 - `map.getOrDefault(key, 0) + 1` counts without an `if` for `null`.
 - `Map.equals` compares all keys and values of two maps, in the two directions.
 - With `==`, two `Integer` values larger than 127 are different objects, also if the numbers are equal. Use `.equals`, or unbox to `int`.
+- `char + int` is an `int`. On a `char[]`, `a[i] = a[i] + 1` gives "possible lossy conversion". `++` and `+=` include the cast.
+- A `char` holds 0 to 65,535. A larger count in a `char` starts again at 0.
+- A `char` count is stored as a character code. Codes 0 to 31 are invisible when you print them.
+- `Arrays.toString(array)` gives the contents as text. `array.toString()` gives the object id (for example `[I@1b6d3586`).
+- `Arrays.toString` on a `char[]` shows characters, not numbers. To see numbers, use an `int[]`.
+- An array as a map key compares as an object. Two arrays with the same numbers are two different keys. Use a `String` key.
+- `new ArrayList<>(List.of(x))` makes a list with one item that you can change. A list from `List.of(x)` alone cannot change.
+- `list.add(x)` returns a `boolean`, not the list.
+- To sort the letters of a word: `char[] c = s.toCharArray(); Arrays.sort(c); String sorted = new String(c);`.
 
 ## Java → Python notes
 
@@ -198,6 +211,7 @@ Each `.py` file does the same steps as its `.java` file. These are the differenc
 - [ ] 7 Reverse Integer: make the number with `result * 10 + digit`, without a string and without `long`.
 - [ ] 8 String to Integer: check before the multiplication, without `long` and without `strip()`.
 - [ ] 242 Valid Anagram: write the one-array version (`int[26]`, `+1` and `-1`).
+- [ ] 49 Group Anagrams: write the counting key (`int[26]` and `Arrays.toString`).
 - [ ] Solve 3 problems again from an empty editor after some days (1 / 3: 206 Reverse Linked List ✓).
 
 ## How I practice

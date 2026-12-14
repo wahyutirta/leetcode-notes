@@ -8,7 +8,7 @@ Two indices move through the data. Each pointer has one function. Each pointer m
 |---|---|---|
 | From the two ends | `l = 0` and `r = n − 1` move toward each other. | 11, and 3Sum, 3Sum Closest, 4Sum (in [sums](../sums/)) |
 | Read and write | `j` reads all values. `i` is the position for the next value that you keep. | 26, 27 |
-| Expand from the center | `left` and `right` start at a center and move out. | 5 |
+| Expand from the center | `left` and `right` start at a center and move out. | 5 (in [palindrome](../palindrome/)) |
 | Merge walk | One pointer for each sorted input. Take the smaller value. | 4, and 21 in [linked-list](../linked-list/) |
 
 **From the two ends** (11): Start with the widest range. In each step, move the pointer that cannot be part of a better answer. For sums, sort the data first. Then the sum tells which pointer to move (3Sum, in [sums](../sums/)). In 11, the data is not sorted. Move the pointer of the shorter line.
@@ -53,13 +53,7 @@ return i;
 
 This is O(n) time and O(1) space. The same template works for 283 Move Zeroes and 80 Remove Duplicates II.
 
-**Expand from the center** (5): Use this method to find the longest palindrome in a string. Start at the center, and move out. Each palindrome has a center. For an odd length (`"aba"`), the center is a character. For an even length (`"abba"`), the center is the space between two characters. For each center, expand while the two sides are equal.
-
-```
-odd:   a b a          even:  a b b a
-         ↑                     ↑ ↑
-       (i, i)                (i, i+1)
-```
+**Expand from the center:** `left` and `right` start at a center, and they move out while the two sides are equal. 5 Longest Palindromic Substring uses this method. It is in [palindrome](../palindrome/).
 
 **Merge walk** (4): Use one pointer for each of the two sorted inputs. At each step, take the **smaller** front value, and move only that pointer. When one input is empty, take all the other values from the other input. This gives all values in sorted order in O(n + m). 21 Merge Two Sorted Lists does the same walk on two linked lists. It is in [linked-list](../linked-list/).
 
@@ -93,44 +87,6 @@ result: (prev + curr) / 2.0 = (2 + 3) / 2.0 = 2.5
 - For an odd length, do not calculate the average.
 
 **Next step:** LeetCode asks for O(log(m + n)). Use a binary search to find a **cut** in the shorter array. The two left parts must hold half of all the numbers. The cut is correct when `L1 ≤ R2` and `L2 ≤ R1`. If one side of a cut is empty, use `Integer.MIN_VALUE` or `Integer.MAX_VALUE`. For an odd total, the result is `max(L1, L2)`. For an even total, the result is `(max(L1, L2) + min(R1, R2)) / 2.0`.
-
-## 5. Longest Palindromic Substring (Medium) — `0005-longest-palindromic-substring.java` · `0005-longest-palindromic-substring.py`
-
-https://leetcode.com/problems/longest-palindromic-substring/
-
-**Method:** Each palindrome has a center: a character (odd length) or the space between two characters (even length). For each index `i`, expand from `(i, i)` and from `(i, i + 1)` while the two sides are equal. Keep the longest result.
-
-**Visualization:** `s = "babad"`.
-
-```text
-i  odd center (i, i)           even center (i, i + 1)   longest
-0  b         → "b"             b|a  not equal → ""      "b"
-1  a → bab   → "bab"           a|b  not equal → ""      "bab"
-2  b → aba   → "aba"           b|a  not equal → ""      "bab"   (same length: no change)
-3  a → (b≠d) → "a"             a|d  not equal → ""      "bab"
-4  d         → "d"             d|-  end       → ""      "bab"
-```
-
-**Complexity:** O(n²) expansions. Each expansion step also calls `substring`, and `substring` copies characters. This copy makes the worst case (`"aaaa…a"`) almost O(n³).
-
-**Errors that I made:**
-- **The order in `&&`:** `s.charAt(right)` ran **before** the check `right < s.length()`. The result was a crash at the last even center. Put the bounds checks first. `&&` stops at the first `false`.
-- **`substring(begin, end)` does not include `end`.** The palindrome is from `left` to `right`. Use `substring(left, right + 1)`. `right - 1` makes it shorter. Because `end` is not included, `end - begin` is the length.
-- `longest = (odd or even)` replaced the best result in each loop. Also compare with `longest`.
-- I returned `s`, not `longest`.
-
-**Improvement:** In the loop, record only the indices. Call `substring` **one time** at the end:
-```java
-private int expand(String s, int left, int right) {
-    while (left >= 0 && right < s.length() && s.charAt(left) == s.charAt(right)) {
-        left--;
-        right++;
-    }
-    return right - left - 1;   // the loop stops one step past each side
-}
-// in the main loop: len = max(odd, even); start = i - (len - 1) / 2; end = i + len / 2;
-```
-This is O(n²) time and O(1) extra space. Manacher's algorithm is O(n), but interviews almost never ask for it.
 
 ## 11. Container With Most Water (Medium) — `0011-container-with-most-water.java` · `0011-container-with-most-water.py`
 
