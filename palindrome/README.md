@@ -1,5 +1,14 @@
 # Palindrome
 
+## Tips
+
+**Compare the two sides: from the two ends to the center, or from a center to the two ends.**
+
+| The question | Do this |
+|---|---|
+| Is it a palindrome? (9) | Compare the first and the last item. Then remove the two items, and continue to the center. |
+| Find the longest palindrome in a string (5) | Expand from each center: `(i, i)` for an odd length, and `(i, i + 1)` for an even length. |
+
 ## General solution
 
 A palindrome reads the same from the left and from the right. All palindrome problems compare the two sides. But the problems in this family use different techniques for the comparison. Thus, this family groups the problems by topic, not by technique.

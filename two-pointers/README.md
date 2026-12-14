@@ -1,5 +1,15 @@
 # Two pointers
 
+## Tips
+
+**Give each pointer one function. Move each pointer in one direction only. Then each pointer passes each element one time, and the time is O(n).**
+
+| The question | Do this |
+|---|---|
+| Find a pair, or the widest range (11, and 15, 16, 18 in sums) | Start the pointers at the two ends. Move the pointer that cannot be part of a better result. In 11, move the pointer of the shorter line. |
+| Remove values in place (26, 27) | `j` reads all values. `i` is the position for the next value that you keep. "Write, then move" returns `i`. "Move, then write" returns `i + 1`. |
+| Use two sorted inputs together (4) | Use one pointer for each input. Take the smaller value, and move only that pointer. |
+
 ## General solution
 
 Two indices move through the data. Each pointer has one function. Each pointer moves in one direction only. Thus, each pointer passes each element only one time. The time is O(n), or O(n + m) for two inputs.

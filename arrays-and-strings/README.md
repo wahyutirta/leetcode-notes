@@ -1,5 +1,11 @@
 # Arrays and strings
 
+## Tips
+
+**Scan the input one time. Keep only the result so far, and make it correct for each next item.**
+
+- Common prefix (14): the first string is the first prefix. For each next string, remove the last character of the prefix until the string starts with the prefix.
+
 ## General solution
 
 These problems need no special technique. Scan the input directly, and keep only the answer so far. Then make the answer correct for each next item.

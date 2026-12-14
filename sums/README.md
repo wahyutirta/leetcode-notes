@@ -1,5 +1,18 @@
 # Sums (Two Sum, 3Sum, 3Sum Closest, 4Sum)
 
+## Tips
+
+**Sort the array. Hold some numbers with loops. Then find the last two numbers with two pointers from the two ends.**
+
+| The question | Do this |
+|---|---|
+| Find the indices of two numbers with the sum `target` (1) | Do not sort, because a sort moves the indices. Use a `HashMap`. For each number, examine if you already found `target - nums[i]`. |
+| Find all sets of 3 numbers with the sum 0 (15) | Sort. Hold 1 number. Use two pointers on the numbers after it. |
+| Find the sum of 3 numbers that is nearest to `target` (16) | Use the same loops as 15. Keep the sum with the smallest distance to `target`. |
+| Find all sets of 4 numbers with the sum `target` (18) | Sort. Hold 2 numbers. Use two pointers. Calculate the sum as a `long`. |
+
+- If a held number is equal to the number before it, go to the next number. Then the results have no duplicates.
+
 ## General solution
 
 **Two Sum is different:** it asks for **indices**. Thus, you cannot sort the array, because a sort moves the numbers. Use a `HashMap`. For each number, examine if you already found `target - nums[i]`. This is O(n).

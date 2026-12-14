@@ -1,5 +1,13 @@
 # Binary search
 
+## Tips
+
+**On sorted data, look at the middle value. Then remove the half that cannot contain the result.**
+
+- Move the indices `low` and `high`. Do not use slices.
+- Calculate `mid = low + (high - low) / 2`. This calculation cannot overflow.
+- If the array does not contain the target, `low` is the insert position (35).
+
 ## General solution
 
 Use this method on sorted data. Look at the middle value. Then remove the half that cannot contain the result. Each step makes the range half as large. Thus, the time is O(log n).
