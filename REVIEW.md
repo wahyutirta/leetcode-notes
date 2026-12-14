@@ -1,6 +1,6 @@
 # Review sheet
 
-The Tips of all families and the takeaway of each problem, on one page. Read this page before you practice or before an interview. Each section gives the main idea of a family, what to do for each type of question, and one sentence for each problem. For the full method and my notes, open the family.
+The Tips of all families, the takeaway of each problem, and the syntax checklist, on one page. Read this page before you practice or before an interview. Each section gives the main idea of a family, what to do for each type of question, and one sentence for each problem. For the full method and my notes, open the family.
 
 ## Sums (Two Sum, 3Sum, 3Sum Closest, 4Sum)
 
@@ -190,3 +190,26 @@ Problems: 49, 242. Family: [anagram](anagram/).
 **Takeaways:**
 - **49. Group Anagrams:** Make a key from each word: the sorted letters. The map puts the words with the same key in one group.
 - **242. Valid Anagram:** Two strings are anagrams if their anagram keys are equal.
+
+## Syntax
+
+Full tables: [SYNTAX.md](SYNTAX.md) (the Java syntax that I use most, my compile errors, and the same syntax in Python).
+
+**The most important difference:** Java finds a compile error before the code runs. Python finds most errors only when it runs the line. A typo such as `lenght(x)` in a branch that your test does not run gives no error. Thus, in Python, make tests that run each branch.
+
+**Python checklist:**
+
+Before you run or submit the Python version, examine these items:
+
+1. `:` at the end of each `if`, `for`, `while`, `def` and `class` line. The body is indented.
+2. `self.` before each helper method and each field.
+3. `True`, `False`, `None` with a capital letter. `and`, `or`, `not`, not `&&`, `||`, `!`.
+4. `i += 1`, not `i++`.
+5. `//` for integer division. Be careful with `//` and `%` on negative numbers.
+6. No overflow: for 7 and 8, compare with `2**31 - 1` and `-2**31` yourself.
+7. `d.get(k)` or `k in d` before `d[k]`.
+8. `nums.sort()` returns `None`. `lst.append(x)` returns `None`.
+9. A list of lists: `[[] for _ in range(n)]`, not `[[]] * n`.
+10. A `dict` key cannot be a `list`. Use a `str` or a `tuple`.
+11. Each method returns a value on each path. A missing `return` gives `None`, not an error.
+12. Run tests that use each branch. Python finds a typo or a wrong argument count only when it runs the line.
