@@ -1,5 +1,16 @@
 # Linked list
 
+## Tips
+
+**Save the next node before you change a link. Put a dummy node in front of the head.**
+
+| The question | Do this |
+|---|---|
+| Reverse the list (206) | Bookmark `next`. Turn `curr.next = prev`. Move `prev`. Move `curr`. Return `prev`. |
+| Remove the n-th node from the end (19) | Start two pointers at a dummy node. Keep a gap of `n + 1` between them. |
+| Merge or add two lists (21, 2) | Use one pointer for each list. Continue while one list has nodes. In 2, also continue while the carry is not 0. |
+| Find the middle or a cycle | `slow` moves 1 step, and `fast` moves 2 steps. |
+
 ## General solution
 
 A linked list gives you only `head`. You do not get the length or an index, and you cannot go back. The problems in this family use the same five rules.

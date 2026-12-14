@@ -1,5 +1,17 @@
 # Sliding window
 
+## Tips
+
+**For a contiguous subarray or substring, `right` adds an element to the window, and `left` removes an element. The two pointers never move back.**
+
+| The question | Do this |
+|---|---|
+| Find the longest valid window (3) | Add `s[right]`. While the window is not valid, remove `s[left]` and move `left`. |
+| Find the shortest valid window | Add `nums[right]`. While the window is valid, record the result, remove `nums[left]` and move `left`. |
+| Use a window of fixed size `k` (28) | Add the new element. Then remove the element at `right - k`. |
+
+- For sums with negative numbers, a sliding window does not work. Use prefix sum + hashmap.
+
 ## General solution
 
 Use this method for a **contiguous** part of an array or string (a subarray or a substring). The problem usually asks for the "longest", the "shortest", or "how many".

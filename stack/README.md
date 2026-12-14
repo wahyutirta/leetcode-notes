@@ -1,5 +1,14 @@
 # Stack
 
+## Tips
+
+**Use a stack when the newest open item must close first.**
+
+- Push each opening bracket.
+- For a closing bracket, the top of the stack must be the opening bracket of the same type. If the stack is empty or the top is incorrect, return `false`.
+- At the end, the stack must be empty.
+- A string with an odd length is never valid (20).
+
 ## General solution
 
 A stack gives back the item that you added last: last in, first out. Use a stack when the newest open item must close first. Also use a stack when you must compare each item with the items before it.

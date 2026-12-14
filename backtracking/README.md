@@ -1,5 +1,16 @@
 # Backtracking
 
+## Tips
+
+**If you do not know the number of nested loops, make each partial result one step longer in each round. Remove a partial result immediately when it cannot become a correct result.**
+
+| The question | Do this |
+|---|---|
+| Find all letter combinations (17) | In each round, add each letter of the next digit to each string. |
+| Find all valid strings (22) | In each round, add `(` and `)` to each string. Keep a string only if its sum is not less than 0 and not larger than the number of characters that remain. |
+
+- Backtracking is the recursive form of the same method: add a choice, go one level down, then remove the choice.
+
 ## General solution
 
 Sometimes you do not know **how many** nested loops are necessary. For example, you need one loop for each digit or one loop for each position. Use one of these two methods:

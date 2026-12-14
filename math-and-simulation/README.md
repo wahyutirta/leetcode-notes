@@ -1,5 +1,19 @@
 # Math and simulation
 
+## Tips
+
+**Do the steps of the problem exactly, with integer arithmetic. `% 10` gives the last digit, and `/ 10` removes it.**
+
+| The question | Do this |
+|---|---|
+| Read or reverse the digits of a number (7, 12) | Use `% 10` and `/ 10`. Do not change the number into a `String`. |
+| Keep the result in the `int` range (7, 8) | Examine the value before the multiplication, or calculate in a `long` and compare after each digit. |
+| Follow a pattern that repeats (6) | Use `i % cycle` to find the position in the cycle. |
+| Convert Roman numerals (12, 13) | Convert one digit at a time with the (one, five, ten) letters. If a symbol is smaller than the next symbol, subtract it. |
+
+- To add with a carry, `sum % 10` is the digit, and `sum / 10` is the carry. Continue while the carry is not 0 (2, in linked-list).
+- Test the special cases: `numRows = 1`, negative numbers, and the limits of `int`.
+
 ## General solution
 
 These problems need no special data structure. Do the steps of the problem exactly, with integer arithmetic. Most errors come from `/` and `%`, and from special cases.
