@@ -4,7 +4,7 @@
 
 These problems need no special data structure. Do the steps of the problem exactly, with integer arithmetic. Most errors come from `/` and `%`, and from special cases.
 
-**Digits with `/` and `%`** (7, 9, 12). You can read digits with arithmetic. You do not have to change the number into a `String`:
+**Digits with `/` and `%`** (7, 12). You can read digits with arithmetic. You do not have to change the number into a `String`:
 
 - Last digit: `x % 10`
 - Remove the last digit: `x / 10`
@@ -13,7 +13,7 @@ These problems need no special data structure. Do the steps of the problem exact
 
 Digits are `int` values. Compare them with `==`.
 
-To compare the two ends of a number (9), compare the first and the last digit. Then remove the two digits, and continue to the center.
+9 Palindrome Number also uses these digit rules. It is in [palindrome](../palindrome/).
 
 **Make a number from digits** (7, 8). Add each new digit at the right end: `result = result * 10 + digit`. A `char` is a number code. Thus, `c - '0'` is the value of the digit `c`.
 
@@ -194,37 +194,6 @@ The method stops at `i = 10`, and it does not read the last digit. Thus, `result
 - Use `'0'` directly, or a `static final` constant, not an instance field.
 
 **Next step:** Solve it without `long`: use the check before the multiplication (see the general solution).
-
-## 9. Palindrome Number (Easy) — `0009-palindrome-number.java` · `0009-palindrome-number.py`
-
-https://leetcode.com/problems/palindrome-number/
-
-**Method:** Find `power` one time. In each step, compare the first digit (`x / power`) and the last digit (`x % 10`), then remove the two digits: `x = (x % power) / 10` and `power = power / 100`. A negative number is never a palindrome.
-
-**Visualization:** `x = 1221` gives `power = 1000`. The second example shows why you calculate `power` only one time.
-
-```text
-x       power   first (x / power)  last (x % 10)  next x = (x % power) / 10
-1221    1000    1                  1              221 / 10 = 22
-22      10      2                  2              2 / 10 = 0
-0       0       power is 0: stop. Result: true.
-
-10021   10000   1                  1              21 / 10 = 2
-2       100     0                  2              0 != 2: false
-```
-
-**Complexity:** O(number of digits) time, O(1) space.
-
-**Errors that I made:**
-- `x % 11 == 0` works only for numbers with 2 digits. `131` is a palindrome, but 11 does not divide it. 11 divides `132`, but `132` is not a palindrome.
-- **Calculate the power one time.** If you calculate it again from the shorter `x`, the zeros in the middle are lost. For example, `10021` becomes `2`, and `2` looks like a palindrome.
-- If you stop when `x < 10`, you get the same problem. Stop when `power` is 0.
-- Each step removes two digits. Use `power / 100`, not `/ 10`.
-- `>` or `>=` in the power loop: `101 / 10 = 10`, and `10 > 10` is false. The loop stopped one step too early.
-- `result` started as `false`, and the code never set it to `true`.
-- If you increase `power` with `power * 10 <= x`, the multiplication can cause an overflow. Use `power <= x / 10`.
-
-**Other method (more frequent in interviews):** Reverse only **half** of the number. Make `rev` from the last digits until `rev >= x`. Then compare `x == rev` for an even length, or `x == rev / 10` for an odd length. For an odd length, the middle digit is not important. If a number ends in `0`, return `false` immediately. The exception is `0`, which is a palindrome.
 
 ## 12. Integer to Roman (Medium) — `0012-integer-to-roman.java` · `0012-integer-to-roman.py`
 
