@@ -1,18 +1,20 @@
 # Anagram
 
-## General solution
+## Tips
 
-**The point of every anagram problem: get the anagram key.** Two strings are anagrams if they have the same characters, the same number of times, in any order. Make a **key** that keeps this information and removes the order:
-- Anagrams give the same key.
-- Strings that are not anagrams give different keys.
+**To solve an anagram problem, find the anagram key. Then use the key as the question needs.**
 
-Then each anagram problem becomes a simple problem on keys. This family groups the problems by this idea.
+- Two strings are anagrams if they have the same characters, the same number of times, in any order. The key keeps this information and removes the order.
+- Anagrams give the same key. Strings that are not anagrams give different keys.
+- Key 1, the sorted letters: `"eat"` gives `"aet"`. Key 2, the letter counts: `"eat"` gives `"[1, 0, 0, 0, 1, …]"`. The code for the two keys is in the general solution.
 
-| Problem | With the key |
+| The question | Use the key like this |
 |---|---|
-| 242 Valid Anagram: are two strings anagrams? | Compare the two keys. |
-| 49 Group Anagrams: put many strings in groups | Put each word in a `Map` under its key. |
-| 438, 567: find the anagrams of a pattern in a text | Compare the key of each window with the key of the pattern (counts in a sliding window of fixed size). |
+| Are two strings anagrams? (242) | Compare the two keys: `getKeyAnagram(s).equals(getKeyAnagram(t))`. |
+| Put the anagrams in groups (49) | Put each word in a `Map` under its key: `map.computeIfAbsent(getKeyAnagram(w), k -> new ArrayList<>()).add(w);` |
+| Find the anagrams of a pattern in a text (438, 567) | Compare the key of each window with the key of the pattern (the counts in a sliding window of fixed size). |
+
+## General solution
 
 **Two keys.** Use one of them:
 
