@@ -1,0 +1,253 @@
+# Errors by cause
+
+This page groups the errors from the "Errors that I made" lists of all families by their cause. It has 138 errors from 27 problems. The number in front of each error is the problem. For the full text, open the problem in its family.
+
+Use this page to find the errors that come back. Before you submit, examine your code for the causes at the top of the table.
+
+## Summary
+
+| Cause | Errors | Problems | How to prevent it |
+|---|---|---|---|
+| [Wrong rule in the method](#wrong-rule-in-the-method) | 25 | 2, 3, 4, 6, 7, 9, 12, 13, 14, 15, 17, 18, 22, 28, 206 | Before you write code, write the rule in one sentence. Trace it on paper with a small example and with an unusual example. |
+| [Wrong value kept or returned](#wrong-value-kept-or-returned) | 16 | 1, 2, 4, 5, 8, 9, 14, 16, 26, 27, 28, 206 | Before you write the loop, write what the method returns. At the end, examine that the `return` uses that variable. |
+| [Java syntax and library](#java-syntax-and-library) | 16 | 2, 3, 6, 7, 8, 13, 17, 22, 28, 49 | Keep the Java rules in the main README near you. Compile often, with small steps. |
+| [Off by one: indices, limits and counts](#off-by-one-indices-limits-and-counts) | 14 | 1, 5, 6, 9, 18, 19, 22, 26, 35, 49, 206 | Write what each index means ("the next empty position", "the node before the target"). Test the smallest input and the last index. |
+| [Empty, null and edge inputs](#empty-null-and-edge-inputs) | 12 | 2, 3, 6, 7, 17, 19, 20, 35 | Test these inputs each time: empty, one item, two items, the first item removed, negative numbers. |
+| [The int range and overflow](#the-int-range-and-overflow) | 11 | 7, 8, 9, 16, 18, 242 | Find the largest possible value. Examine the range before the multiplication, or calculate in a `long`. Cast the first value. |
+| [Wrong order of steps](#wrong-order-of-steps) | 10 | 4, 5, 21, 22, 26, 28, 206 | Write the steps of one pass as a numbered list. Ask for each step: "Which value does the next step need?" |
+| [Types and casts](#types-and-casts) | 10 | 1, 7, 8, 17, 242 | Know the type of each expression. `char + int` is an `int`. A cast applies only to the value immediately after it. |
+| [Objects, not values](#objects-not-values) | 8 | 3, 6, 20, 22, 28, 49 | Use `.equals()` for `String` and `Integer`. Use `Arrays.toString` and `Arrays.equals` for arrays. |
+| [Arithmetic with / and %](#arithmetic-with--and-) | 6 | 2, 4, 7, 9, 12 | `% 10` gives the last digit. `/ 10` removes it. `int / int` removes the fraction. `%` on a negative number is negative. |
+| [Loops that do not stop or do not start](#loops-that-do-not-stop-or-do-not-start) | 6 | 3, 6, 12, 14, 18 | For each loop, find the line that moves it to the end. In a `while` loop, `continue` skips the update at the bottom. |
+| [Too slow](#too-slow) | 4 | 3, 15, 49 | Calculate the number of steps for the largest input before you write the code. |
+
+## Check before you submit
+
+1. Trace the rule on paper with a small example and with an unusual example.
+2. Examine the `return`: does it use the variable that the question asks for?
+3. Test: empty, one item, two items, the first item, the last index, negative numbers, the largest values.
+4. For each loop, find the line that moves it to the end.
+5. For each calculation, find the largest possible value.
+6. For `String`, `Integer` and arrays, do not use `==`.
+
+## Wrong rule in the method
+
+The code did what I wrote, but the rule was not correct. This is the most frequent cause.
+
+**How to prevent it:** Before you write code, write the rule in one sentence. Trace it on paper with a small example and with an unusual example.
+
+- **2:** I made the number as a string. It was in reverse order, and 100 digits do not fit in a number type.
+- **3:** For a duplicate, I removed the duplicate. Remove the left character.
+- **4:** I moved the pointer of the larger value. Move the pointer of the smaller value.
+- **6:** Up direction: `step − numRows` is not correct. Use `cycle − step`.
+- **6:** `i % numRows` only counts up. Use `% cycle`.
+- **6:** I used `s.length()` as the cycle. The cycle is one trip down and up again.
+- **7:** My range check examined `x`, not the reversed number.
+- **9:** `x % 11 == 0` works only for numbers with 2 digits.
+- **9:** I calculated `power` again from the shorter `x`, and the zeros in the middle were lost. Calculate it one time.
+- **9:** I stopped when `x < 10`. Stop when `power` is 0.
+- **12:** I forgot the digits 6, 7 and 8.
+- **13:** For `IV`, I returned `next - current`, and `V` counted two times. Each step returns only its own symbol.
+- **14:** I asked the question in the wrong direction. Ask: "Does the current word start with the prefix?"
+- **14:** I made the word shorter, not the prefix.
+- **15:** The second copy of a value found the same triplets again. If a held value is equal to the value before it, go to the next value.
+- **15:** After a match, `j` stopped on the same value again. Move `j` past all equal values.
+- **17:** Two fixed loops worked only for exactly 2 digits.
+- **18:** I stopped early, as in 3Sum (`nums[i] > 0`). Negative numbers can still make the sum equal to the target.
+- **18:** After a match, only one pointer moved. Move the two pointers.
+- **22:** A rule that used only the last character lost `"(())"`. The rule must use the full string: the sum.
+- **22:** "The sum is 0 at each even length" removed `"(("`. The sum must be 0 only at the end.
+- **22:** `sum > n` was not sufficient. The limit is the number of characters that remain.
+- **28:** I compared only with the start of the haystack. Try all start positions.
+- **28:** I read `ch` from `needle`, not from `haystack`.
+- **206:** A dummy node in front was turned like a real node. `prev = null` already does its function.
+
+## Wrong value kept or returned
+
+The loop was correct, but the code kept or returned the wrong variable.
+
+**How to prevent it:** Before you write the loop, write what the method returns. At the end, examine that the `return` uses that variable.
+
+- **1:** I returned the values, not the indices.
+- **2:** I returned the last node, not the first node. Keep a different `head` variable.
+- **4:** I read the two middle values at the end. Save them during the walk.
+- **5:** I returned `s`, not `longest`.
+- **5:** `longest = (odd or even)` replaced the best result in each loop. Also compare with `longest`.
+- **8:** I compared `result` without the sign with the helper result with the sign.
+- **9:** `result` started as `false`, and the code never set it to `true`.
+- **14:** `tmpPrefix` was `""`. No line put a real value in it.
+- **14:** `lPrefix` did not change after `i = 0`. Keep the new, shorter prefix.
+- **16:** I returned the distance, not the sum.
+- **16:** I stored the three numbers. Store one `int`: the sum.
+- **26:** I compared with the empty position. Compare with the last value that you kept.
+- **26:** I counted with a `HashSet`, but I did not write into `nums`.
+- **27:** My counter increased only on swaps. `i` is the correct count.
+- **28:** I returned `i` after each inner loop, also when there was no match.
+- **206:** I returned `curr`, not `prev`. At the end, `curr` is always `null`.
+
+## Java syntax and library
+
+The code did not compile, or a library method did not do what I expected.
+
+**How to prevent it:** Keep the Java rules in the main README near you. Compile often, with small steps.
+
+- **2:** `System.out.println` does not accept format arguments. Use `printf`.
+- **2:** A method that returns `ListNode` had no `return` statement.
+- **3:** `String(...)` is not Java. Use `String.valueOf(...)`.
+- **3:** I wrote `lenght()`, not `length()`.
+- **6:** `String` has no `append` method. Arrays have no `join()` method.
+- **6:** `[]String` is not correct. Write `String[]`.
+- **7:** `final` is a keyword. You cannot use it as a variable name.
+- **8:** I called the helper with one argument, but it has two parameters.
+- **13:** `map.add(...)` cannot be in the class body, and `HashMap` has `put`, not `add`.
+- **13:** Do not put a comma after the last argument of `Map.of(...)`.
+- **17:** `new List<>()`: `List` is an interface. Use `new ArrayList<>()`.
+- **17:** For-each does not work on a `String`. Use `toCharArray()`. (Again in 22.)
+- **17:** `Map.of` takes a maximum of 10 pairs, and you cannot change it.
+- **22:** A method cannot be inside another method, and it cannot use the local variables of another method.
+- **28:** If you declare `j` in the inner `for`, you cannot examine it after the loop.
+- **49:** `new ArrayList<>({x})` is not Java. Use `new ArrayList<>(List.of(x))`.
+
+## Off by one: indices, limits and counts
+
+An index, a loop limit or a count was one step too large or too small.
+
+**How to prevent it:** Write what each index means ("the next empty position", "the node before the target"). Test the smallest input and the last index.
+
+- **1:** `j <= nums.length` reads after the end. The last index is `length - 1`.
+- **5:** `substring(begin, end)` does not include `end`. Use `right + 1`.
+- **6:** `i % cycle` gives positions up to `cycle − 1`, but the rows go only to `numRows − 1`.
+- **6:** `listResult.add(row)` adds at the end, not at index `row`.
+- **9:** `>` in the power loop stopped one step too early. Use `>=`.
+- **18:** With `i < n - 4`, the loop did not start for `[0, 0, 0, 0]`. Use `i <= n - 4`.
+- **19:** The gap was `n`, and `curr` removed the wrong node. The gap is `n + 1`.
+- **19:** The counter started at 1 for a gap of 0. Start counters at the real value.
+- **22:** Each round adds one character. Use `2n` rounds, not `n`.
+- **26:** `i` is an index. The count is `i + 1`.
+- **35:** An index in a slice starts at the start of the slice. Add `middle` only for the right slice.
+- **35:** The code examines `nums[middle - 1]`. Thus, the index is `middle - 1`, not `middle`.
+- **49:** `new char[(int) 'a']` made 97 slots, not 26.
+- **206:** `while (next.next != null)` stopped two nodes too early. Do the loop while `curr != null`.
+
+## Empty, null and edge inputs
+
+The method worked for normal input, but not for an empty input, one item, the head, or a negative number.
+
+**How to prevent it:** Test these inputs each time: empty, one item, two items, the first item removed, negative numbers.
+
+- **2:** The pointers started at `null`, not at `l1` and `l2`.
+- **3:** The end of the string also ends a window. Compare the last window with `longest`.
+- **3:** If Java unboxes an `Integer` that is `null`, it throws `NullPointerException`.
+- **6:** `ArrayList.get(i)` on an empty list throws an exception. Make all rows first.
+- **6:** `String` rows that you do not fill are `null`, and `String.join` writes `"null"`.
+- **7:** For a negative `x`, the loop did not run, and the result was `"-"`.
+- **17:** For an empty input, return `[]`, not `[""]`.
+- **19:** Removal of the head crashed or removed the wrong node. Use a dummy node.
+- **20:** For a closing bracket and an empty stack, return `false` immediately.
+- **20:** If opening brackets remain at the end, the string is not valid.
+- **35:** The left slice of `[1, 3]` with target `0` is empty, and `nums[-1]` crashed. An empty slice means "insert at 0".
+- **35:** With one number, `middle - 1` was `-1`. Only `0` and `1` are possible results.
+
+## The int range and overflow
+
+A value was too large for its type, or a calculation crossed the limit before the check.
+
+**How to prevent it:** Find the largest possible value. Examine the range before the multiplication, or calculate in a `long`. Cast the first value.
+
+- **7:** `-2147483648 * -1` stays `-2147483648`. `carry` must be a `long`.
+- **7:** An `int` is never larger than 2,147,483,647. My check on an `int` was always false.
+- **7:** `Integer.parseInt` throws an exception for a number that does not fit. Read it as a `long` first.
+- **8:** I clamped only after the loop, and the `long` overflowed in the loop. Examine after each digit.
+- **8:** I compared the value without the sign. Compare the signed value.
+- **8:** `-2147483648` is in the range, but `2147483648` is not. Apply the sign before the check.
+- **8:** The `MIN_VALUE` check used `>`. Clamp only if the value is less than the minimum.
+- **9:** `power * 10 <= x` can overflow. Use `power <= x / 10`.
+- **16:** `closest = Integer.MAX_VALUE` caused an overflow. Start with a real sum.
+- **18:** The sum of four numbers up to 10⁹ is too large for an `int`. Cast the first value: `(long) nums[i] + ...`.
+- **242:** A `char` can count only to 65,535. An `int` count does not have this limit.
+
+## Wrong order of steps
+
+Each step was correct, but the steps ran in the wrong order.
+
+**How to prevent it:** Write the steps of one pass as a numbered list. Ask for each step: "Which value does the next step need?"
+
+- **4:** Two `if` blocks both ran, and one loop did two steps. Exactly one pointer moves in each step.
+- **5:** `s.charAt(right)` ran before the bounds check. Put the bounds checks first in `&&`.
+- **21:** I moved the list pointer before I connected the node. Connect first, then move.
+- **22:** `for (char c ...)` was outside `for (String item ...)`. All strings got the same character.
+- **22:** `resultList = tempResults;` was inside the loop. Put it after the loop.
+- **26:** I wrote at `i` before I moved `i`. This wrote over a value that I had to keep.
+- **28:** `&&` runs before `||`. `(a && b) || i != -1` caused an infinite loop.
+- **206:** The bookmark was at the bottom of the loop. Do the bookmark first.
+- **206:** `curr` started at `dummy.next` before I set `dummy.next`.
+- **206:** `curr` and `next` started on the same node. The first turn removed the only link to node 2.
+
+## Types and casts
+
+Java changed a type in a way that I did not expect, or a cast was missing or incomplete.
+
+**How to prevent it:** Know the type of each expression. `char + int` is an `int`. A cast applies only to the value immediately after it.
+
+- **1:** `var int[] x` does not compile. `var` replaces the type.
+- **7:** `long` to `int` needs a cast: `(int) value`.
+- **8:** `int (result * sign)` is not a cast. Write `(int) (result * sign)`.
+- **8:** `(int) result * sign` casts only `result`. Put the full expression in parentheses.
+- **8:** A `char` is a number code. `c - '0'` gives the value of a digit.
+- **17:** Generic types need objects. Use `Map<Character, ...>`, not `Map<char, ...>`.
+- **17:** A `char[]` is not a `List<Character>`. Java does not change one into the other.
+- **242:** `chars[i] = chars[i] + 1` on a `char[]` gives "possible lossy conversion". Use `chars[i]++`.
+- **242:** A `char` count is a character code. Codes 0 to 31 are invisible when you print them.
+- **242:** `Arrays.toString` on a `char[]` shows characters, not numbers. Use an `int[]`.
+
+## Objects, not values
+
+`==` or a method worked on the object, not on its contents.
+
+**How to prevent it:** Use `.equals()` for `String` and `Integer`. Use `Arrays.toString` and `Arrays.equals` for arrays.
+
+- **3:** `HashMap<Object, Object>.get` returns an `Object`, not an `int`.
+- **6:** `Arrays.fill(rows, new StringBuilder())` puts one shared builder in all rows.
+- **20:** `==` and `!=` on `String` values compare objects. Use `.equals()` or `char`.
+- **20:** A `Map<String, String>` never finds a `char` key. The key types must be the same.
+- **22:** `item == ""` compares objects. Use `item.isEmpty()`.
+- **28:** `subHaystack == needle` compares objects. Use `.equals()`.
+- **49:** `chars.toString()` on an array gives the object id. Use `new String(chars)`.
+- **49:** `add` returns a `boolean`, not the list. The list in the map is the same object as `val`.
+
+## Arithmetic with / and %
+
+`/` and `%` were in the wrong positions, or they gave a result that I did not expect.
+
+**How to prevent it:** `% 10` gives the last digit. `/ 10` removes it. `int / int` removes the fraction. `%` on a negative number is negative.
+
+- **2:** I used `/` and `%` in the wrong positions. The carry never became 0, and the loop did not stop.
+- **4:** `(a + b) / 2` with `int` values removes the `.5`. Divide as `double`.
+- **7:** `%` on a negative number gave negative digits: `"-3-2-1"`.
+- **9:** Each step removes two digits. Use `power / 100`, not `/ 10`.
+- **12:** I used `/` and `%` in the wrong positions. `1994 / 1000` gives the digit. `1994 % 1000` keeps the remaining part.
+- **12:** `x % 1` is always 0.
+
+## Loops that do not stop or do not start
+
+The loop condition or the loop update was not correct.
+
+**How to prevent it:** For each loop, find the line that moves it to the end. In a `while` loop, `continue` skips the update at the bottom.
+
+- **3:** `while (true)` without `break` makes the code after it "unreachable".
+- **6:** An inner loop on `j` did nothing, and each character was added `numRows` times.
+- **12:** `f(n--)` sends the old value of `n`. The recursion did not stop. Use `n - 1`.
+- **14:** `while (true)` had no `break` for `i = 0`.
+- **14:** `isMatch = false` and then `while (isMatch)`: the loop never ran.
+- **18:** `continue` in a `while` loop skipped `j = j + 1`. Use a `for` loop.
+
+## Too slow
+
+The result was correct, but the method did too much work.
+
+**How to prevent it:** Calculate the number of steps for the largest input before you write the code.
+
+- **3:** I started the window again from the start. Keep the set, and remove from the left.
+- **3:** `s.contains(c)` examines all of the input, not only the window.
+- **15:** 3 nested loops are O(n³). This is too slow for n = 3,000.
+- **49:** I compared each word with each group key: 50 million comparisons. Make a key from each word, and let the map find it.

@@ -21,6 +21,8 @@ Each `.py` file has the same solution in Python 3, with the same steps. You can 
 
 **Review sheet:** [REVIEW.md](REVIEW.md) has the Tips of all families on one page.
 
+**Errors by cause:** [ERRORS.md](ERRORS.md) groups the errors that I made in all families by their cause.
+
 **Sections in each family README:**
 - **Tips:** the main idea that solves the problems of the family.
 - **General solution:** the method for all problems in the family.
