@@ -2,24 +2,68 @@
 
 ## General solution
 
-Two strings are anagrams if they have the same characters, the same number of times. The order is not important. Thus, all anagram problems compare the **counts** of the characters. This family groups the problems by topic.
+**The point of every anagram problem: get the anagram key.** Two strings are anagrams if they have the same characters, the same number of times, in any order. Make a **key** that keeps this information and removes the order:
+- Anagrams give the same key.
+- Strings that are not anagrams give different keys.
 
-**Compare two strings** (242). Count the characters. For `'a'` to `'z'`, use an `int[26]` with the index `c - 'a'`. For other characters, use a `Map`. There are three forms:
-- Two counts. Then compare them: `Arrays.equals(countS, countT)`.
-- One count. Add 1 for the first string, and subtract 1 for the second string. Then examine if all counts are 0.
-- A key for each string (see below). Then compare the two keys with `.equals`.
+Then each anagram problem becomes a simple problem on keys. This family groups the problems by this idea.
 
-**Group many strings** (49). Make a **key** from each word alone. All anagrams of a word must give the same key, and other words must give a different key. Then a `Map<String, List<String>>` puts each word in its group in O(1). You do not compare the words with each other.
+| Problem | With the key |
+|---|---|
+| 242 Valid Anagram: are two strings anagrams? | Compare the two keys. |
+| 49 Group Anagrams: put many strings in groups | Put each word in a `Map` under its key. |
+| 438, 567: find the anagrams of a pattern in a text | Compare the key of each window with the key of the pattern (counts in a sliding window of fixed size). |
 
-| Key | Key for `"eat"` | Time for one word | Can you read it? |
-|---|---|---|---|
-| Sorted letters: `Arrays.sort` on a `char[]`, then `new String(chars)` | `"aet"` | O(k log k) | yes |
-| Counts as text: an `int[26]`, then `Arrays.toString(count)` | `"[1, 0, 0, 0, 1, …]"` | O(k) | yes |
-| Counts as characters: a `char[26]`, then `new String(count)` | 26 control characters | O(k) | no |
+**Two keys.** Use one of them:
 
-The key must be a `String`, not an array. Java compares arrays as objects (like `==`). Two arrays with the same numbers are two different keys. If you join the counts yourself, put a separator between them: without it, the counts 1, 11 and the counts 11, 1 both give `"111"`.
+```java
+// Key 1: the sorted letters. O(k log k). It works for all char values.
+public String getKeyAnagram(String s) {
+    char[] chars = s.toCharArray();
+    Arrays.sort(chars);
+    return new String(chars);            // "eat" → "aet"
+}
+```
 
-Other problems with anagrams: 438 Find All Anagrams in a String and 567 Permutation in String (the counts in a sliding window of fixed size), 383 Ransom Note.
+```java
+// Key 2: the letter counts as text. O(k). Only for 'a' to 'z'.
+public String getKeyAnagram(String s) {
+    int[] count = new int[26];
+    for (char c : s.toCharArray()) {
+        count[c - 'a']++;
+    }
+    return Arrays.toString(count);       // "eat" → "[1, 0, 0, 0, 1, …]"
+}
+```
+
+If you are not sure, use key 1. It is short, and it works for all `char` values. Key 2 is faster for long words of `'a'` to `'z'`.
+
+**Use the key:**
+
+```java
+// 242: two strings
+return getKeyAnagram(s).equals(getKeyAnagram(t));
+
+// 49: many strings
+Map<String, List<String>> groups = new HashMap<>();
+for (String w : strs) {
+    groups.computeIfAbsent(getKeyAnagram(w), k -> new ArrayList<>()).add(w);
+}
+return new ArrayList<>(groups.values());
+```
+
+You do not compare the strings with each other. You compare their keys, or the map finds the key in O(1).
+
+**Rules for the key:**
+- The key must be a `String`, not an array. Java compares arrays as objects (like `==`). Two arrays with the same numbers are two different keys.
+- Compare two keys with `.equals`, not `==`.
+- If you join the counts yourself, put a separator between them. Without it, the counts 1, 11 and the counts 11, 1 both give `"111"`. `Arrays.toString` puts `", "` between them.
+- A key from a `char[26]` and `new String(count)` also works, but you cannot read it. The counts are invisible control characters.
+- For 242 alone, you can also compare the counts without a `String`: `Arrays.equals(countS, countT)`, or one count with `+1` and `-1`. This is the same idea.
+
+**In Python:** key 1 is `"".join(sorted(s))`. For key 2, use `tuple(count)`. In Python, a `tuple` can be a `dict` key. A `list` cannot.
+
+Other problems with anagrams: 438 Find All Anagrams in a String and 567 Permutation in String (the key of each window, in a sliding window of fixed size), 383 Ransom Note.
 
 ---
 
