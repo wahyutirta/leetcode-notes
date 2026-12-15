@@ -1,6 +1,6 @@
 # Errors by cause
 
-This page groups the errors from the "Errors that I made" lists of all families by their cause. It has 138 errors from 27 problems. The number in front of each error is the problem. For the full text, open the problem in its family.
+This page groups the errors from the "Errors that I made" lists of all families by their cause. It has 149 errors from 28 problems. The number in front of each error is the problem. For the full text, open the problem in its family.
 
 Use this page to find the errors that come back. Before you submit, examine your code for the causes at the top of the table.
 
@@ -8,14 +8,14 @@ Use this page to find the errors that come back. Before you submit, examine your
 
 | Cause | Errors | Problems | How to prevent it |
 |---|---|---|---|
-| [Wrong rule in the method](#wrong-rule-in-the-method) | 25 | 2, 3, 4, 6, 7, 9, 12, 13, 14, 15, 17, 18, 22, 28, 206 | Before you write code, write the rule in one sentence. Trace it on paper with a small example and with an unusual example. |
+| [Wrong rule in the method](#wrong-rule-in-the-method) | 27 | 2, 3, 4, 6, 7, 9, 12, 13, 14, 15, 17, 18, 22, 28, 206, 347 | Before you write code, write the rule in one sentence. Trace it on paper with a small example and with an unusual example. |
 | [Wrong value kept or returned](#wrong-value-kept-or-returned) | 16 | 1, 2, 4, 5, 8, 9, 14, 16, 26, 27, 28, 206 | Before you write the loop, write what the method returns. At the end, examine that the `return` uses that variable. |
-| [Java syntax and library](#java-syntax-and-library) | 16 | 2, 3, 6, 7, 8, 13, 17, 22, 28, 49 | Keep the Java rules in the main README near you. Compile often, with small steps. |
-| [Off by one: indices, limits and counts](#off-by-one-indices-limits-and-counts) | 14 | 1, 5, 6, 9, 18, 19, 22, 26, 35, 49, 206 | Write what each index means ("the next empty position", "the node before the target"). Test the smallest input and the last index. |
-| [Empty, null and edge inputs](#empty-null-and-edge-inputs) | 12 | 2, 3, 6, 7, 17, 19, 20, 35 | Test these inputs each time: empty, one item, two items, the first item removed, negative numbers. |
+| [Java syntax and library](#java-syntax-and-library) | 21 | 2, 3, 6, 7, 8, 13, 17, 22, 28, 49, 347 | Keep the Java rules in the main README near you. Compile often, with small steps. |
+| [Off by one: indices, limits and counts](#off-by-one-indices-limits-and-counts) | 15 | 1, 5, 6, 9, 18, 19, 22, 26, 35, 49, 206, 347 | Write what each index means ("the next empty position", "the node before the target"). Test the smallest input and the last index. |
+| [Empty, null and edge inputs](#empty-null-and-edge-inputs) | 13 | 2, 3, 6, 7, 17, 19, 20, 35, 347 | Test these inputs each time: empty, one item, two items, the first item removed, negative numbers. |
 | [The int range and overflow](#the-int-range-and-overflow) | 11 | 7, 8, 9, 16, 18, 242 | Find the largest possible value. Examine the range before the multiplication, or calculate in a `long`. Cast the first value. |
 | [Wrong order of steps](#wrong-order-of-steps) | 10 | 4, 5, 21, 22, 26, 28, 206 | Write the steps of one pass as a numbered list. Ask for each step: "Which value does the next step need?" |
-| [Types and casts](#types-and-casts) | 10 | 1, 7, 8, 17, 242 | Know the type of each expression. `char + int` is an `int`. A cast applies only to the value immediately after it. |
+| [Types and casts](#types-and-casts) | 12 | 1, 7, 8, 17, 242, 347 | Know the type of each expression. `char + int` is an `int`. A cast applies only to the value immediately after it. |
 | [Objects, not values](#objects-not-values) | 8 | 3, 6, 20, 22, 28, 49 | Use `.equals()` for `String` and `Integer`. Use `Arrays.toString` and `Arrays.equals` for arrays. |
 | [Arithmetic with / and %](#arithmetic-with--and-) | 6 | 2, 4, 7, 9, 12 | `% 10` gives the last digit. `/ 10` removes it. `int / int` removes the fraction. `%` on a negative number is negative. |
 | [Loops that do not stop or do not start](#loops-that-do-not-stop-or-do-not-start) | 6 | 3, 6, 12, 14, 18 | For each loop, find the line that moves it to the end. In a `while` loop, `continue` skips the update at the bottom. |
@@ -61,6 +61,8 @@ The code did what I wrote, but the rule was not correct. This is the most freque
 - **28:** I compared only with the start of the haystack. Try all start positions.
 - **28:** I read `ch` from `needle`, not from `haystack`.
 - **206:** A dummy node in front was turned like a real node. `prev = null` already does its function.
+- **347:** A max-heap with `if (size() > k) poll()`: `poll()` removed the most frequent number. The heap type and the size limit must agree.
+- **347:** Bucket sort with an `int[]`: two numbers with the same count wrote to the same position. A bucket must be a list.
 
 ## Wrong value kept or returned
 
@@ -107,6 +109,11 @@ The code did not compile, or a library method did not do what I expected.
 - **22:** A method cannot be inside another method, and it cannot use the local variables of another method.
 - **28:** If you declare `j` in the inner `for`, you cannot examine it after the loop.
 - **49:** `new ArrayList<>({x})` is not Java. Use `new ArrayList<>(List.of(x))`.
+- **347:** The `;` was inside the parentheses of `new PriorityQueue<>(...)`, and the `;` after `)` was missing.
+- **347:** `heap.size` without `()`. `size()` is a method.
+- **347:** `heap.pool()` is not a method. The name is `poll()`.
+- **347:** `peek()` does not remove the top. All positions of the result got the same number.
+- **347:** `for (int i; ...)`: a local variable needs a start value.
 
 ## Off by one: indices, limits and counts
 
@@ -128,6 +135,7 @@ An index, a loop limit or a count was one step too large or too small.
 - **35:** The code examines `nums[middle - 1]`. Thus, the index is `middle - 1`, not `middle`.
 - **49:** `new char[(int) 'a']` made 97 slots, not 26.
 - **206:** `while (next.next != null)` stopped two nodes too early. Do the loop while `curr != null`.
+- **347:** `size() > k + 1` kept k + 1 numbers in the heap. Use `size() > k`.
 
 ## Empty, null and edge inputs
 
@@ -147,6 +155,7 @@ The method worked for normal input, but not for an empty input, one item, the he
 - **20:** If opening brackets remain at the end, the string is not valid.
 - **35:** The left slice of `[1, 3]` with target `0` is empty, and `nums[-1]` crashed. An empty slice means "insert at 0".
 - **35:** With one number, `middle - 1` was `-1`. Only `0` and `1` are possible results.
+- **347:** I removed the loop with the `add`. The heap was empty, and `poll()` gave `null`.
 
 ## The int range and overflow
 
@@ -199,6 +208,8 @@ Java changed a type in a way that I did not expect, or a cast was missing or inc
 - **242:** `chars[i] = chars[i] + 1` on a `char[]` gives "possible lossy conversion". Use `chars[i]++`.
 - **242:** A `char` count is a character code. Codes 0 to 31 are invisible when you print them.
 - **242:** `Arrays.toString` on a `char[]` shows characters, not numbers. Use an `int[]`.
+- **347:** `int count = map.get(i)`: an `int` cannot be `null`. For a new key, Java throws `NullPointerException`. Use `Integer`.
+- **347:** `heap.toArray()` gives an `Object[]`, not an `int[]`. Copy the values with `poll()` in a loop.
 
 ## Objects, not values
 
