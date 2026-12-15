@@ -83,6 +83,15 @@ The numbers in the tables are the problems that use the syntax. The column "Pyth
 | `ListNode dummy = new ListNode(0);` | `dummy = ListNode(0)` | 19 | No `new`. |
 | `stack.push(c)`, `stack.pop()`, `stack.peek()` | `stack.append(c)`, `stack.pop()`, `stack[-1]` | 20 | `pop()` on an empty list is an `IndexError`. Examine `if not stack` first. |
 
+### Heap
+
+| Java | Python | Problems | Python trap |
+|---|---|---|---|
+| `new PriorityQueue<>((a, b) -> Integer.compare(c.get(a), c.get(b)))` | `heap = []`, then `heapq.heappush(heap, (c[x], x))` | 347 | `heapq` has no comparator. Push a tuple: Python compares the first item first. |
+| `heap.add(x)`, `heap.poll()`, `heap.peek()`, `heap.size()` | `heapq.heappush(heap, x)`, `heapq.heappop(heap)`, `heap[0]`, `len(heap)` | 347 | `heapq.heappop` on an empty list is an `IndexError`. In Java, `poll()` returns `null`. |
+| a max-heap: `Integer.compare(c.get(b), c.get(a))` | push `(-c[x], x)` | 347 | Python 3.14 also has `heappush_max` and `heappop_max`. An older Python does not have them. |
+| `new ArrayList<>()` for each bucket | `[[] for _ in range(n + 1)]` | 347 | `[[]] * (n + 1)` puts one shared list in all buckets. |
+
 ### Classes and methods
 
 | Java | Python | Problems | Python trap |
@@ -125,6 +134,12 @@ The numbers in the tables are the problems that use the syntax. The column "Pyth
 | 28 | `j` declared in the inner `for`, then used after the loop | declare `j` before the loop | `j = 0` and a `while` loop | After `for j in range(n)`, `j` is `n - 1` (28). |
 | 49 | `new ArrayList<>({inputS})` | `new ArrayList<>(List.of(inputS))` | `[input_s]` | `{input_s}` is a `set`, not a list. |
 | 242 | `chars[i] = chars[i] + 1` on a `char[]` | `chars[i]++` | `count[i] += 1` on a list of `int` | — |
+| 347 | `new PriorityQueue<>((a, b) -> ...;)` | `new PriorityQueue<>((a, b) -> ...);` | `heap = []` | — |
+| 347 | `heap.size` | `heap.size()` | `len(heap)` | — |
+| 347 | `heap.pool()` | `heap.poll()` | `heapq.heappop(heap)` | A wrong name is an `AttributeError`, but only when the line runs. |
+| 347 | `return heap.toArray();` for an `int[]` | an `int[]`, filled with `poll()` in a loop | a list, filled with `heapq.heappop` in a loop | — |
+| 347 | `for (int i; i < n; i++)` | `for (int i = 0; i < n; i++)` | `for i in range(n):` | — |
+| 347 | `int count = map.get(i);`, then `count == null` | `Integer count = map.get(i);` | `count = d.get(i)`, then `if count is None:` | — |
 
 ## 3. Python checklist
 
@@ -142,3 +157,4 @@ Before you run or submit the Python version, examine these items:
 10. A `dict` key cannot be a `list`. Use a `str` or a `tuple`.
 11. Each method returns a value on each path. A missing `return` gives `None`, not an error.
 12. Run tests that use each branch. Python finds a typo or a wrong argument count only when it runs the line.
+13. `heapq` is a min-heap, and it has no comparator. Push a tuple `(count, num)`. For a max-heap, push `(-count, num)`.

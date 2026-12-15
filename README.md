@@ -50,6 +50,7 @@ Each `.py` file has the same solution in Python 3, with the same steps. You can 
 | [arrays-and-strings](arrays-and-strings/) | scan the input directly, and keep the answer so far | 14 |
 | [palindrome](palindrome/) | topic: compare the two ends, or expand from the center | 5, 9 |
 | [anagram](anagram/) | topic: get the anagram key, then compare or group by the key | 49, 242 |
+| [top-k](top-k/) | topic: the k most frequent or largest items: a min-heap of size k, or buckets by count | 347 |
 
 ## Problems
 
@@ -83,6 +84,7 @@ Each `.py` file has the same solution in Python 3, with the same steps. You can 
 | 49 | Group Anagrams | Medium | [anagram](anagram/) | a key from each word (the sorted letters) in a `Map<String, List<String>>` |
 | 206 | Reverse Linked List | Easy | [linked-list](linked-list/) | bookmark, turn, move `prev`, move `curr` |
 | 242 | Valid Anagram | Easy | [anagram](anagram/) | equal keys: the letter counts as text (`Arrays.toString`) |
+| 347 | Top K Frequent Elements | Medium | [top-k](top-k/) | count, then buckets by count (the count is the index); read from the highest bucket |
 
 ## Pattern summary
 
@@ -122,6 +124,11 @@ Each `.py` file has the same solution in Python 3, with the same steps. You can 
 - Key 2: count the letters in an `int[26]`. Then `key = Arrays.toString(count);`
 - Two strings: compare the keys with `.equals`. Many strings: `map.computeIfAbsent(key, k -> new ArrayList<>()).add(word);`
 
+**Top k** (the k most frequent items, the k largest items):
+- Min-heap with a maximum of k items: add each item. If the size is k + 1, do `poll()`. At the end, the heap has the top k. O(n log k).
+- Java: `new PriorityQueue<>((a, b) -> Integer.compare(count.get(a), count.get(b)))` is a min-heap by count. Change the order of `a` and `b` for a max-heap.
+- Buckets: if the key is a count from 1 to n, use the count as the index of a list. Read from the highest index. O(n).
+
 | If the problem contains these words | Use |
 |---|---|
 | substring, subarray, longest, shortest, at most K | sliding window |
@@ -135,6 +142,7 @@ Each `.py` file has the same solution in Python 3, with the same steps. You can 
 | reverse the digits, convert a string to a number, 32-bit range | `result * 10 + digit`; check the `int` range after each digit |
 | common prefix of many strings | make the prefix shorter until each string starts with it |
 | anagram, the same letters in any order, group the words | get the anagram key; compare the keys, or group the words by the key in a `Map` |
+| top k, the k most frequent, the k largest, the k-th largest | a min-heap with a maximum of k items, or buckets by count |
 
 ## Java rules to remember
 
@@ -189,6 +197,13 @@ Each `.py` file has the same solution in Python 3, with the same steps. You can 
 - `new ArrayList<>(List.of(x))` makes a list with one item that you can change. A list from `List.of(x)` alone cannot change.
 - `list.add(x)` returns a `boolean`, not the list.
 - To sort the letters of a word: `char[] c = s.toCharArray(); Arrays.sort(c); String sorted = new String(c);`.
+- `PriorityQueue` is a min-heap. For another order, give a comparator: `(a, b) -> Integer.compare(x(a), x(b))`. Change the order of `a` and `b` for a max-heap.
+- `Integer.compare(x, y)` returns a negative number, 0 or a positive number, not a `boolean`. Use only its sign. In a comparator, a negative result puts `a` first.
+- `poll()` removes the top of a heap and returns it. `peek()` only returns it. On an empty heap, the two methods return `null`.
+- A heap is not sorted. A for-each loop over a heap does not give the items in order.
+- Do not change the priority of an item after you add it to a heap. The heap does not see the change.
+- `new List<Integer>[n]` is not permitted. Use a `List<List<Integer>>`, or `new List[n]` (with a warning).
+- A local variable has no start value. `for (int i; ...)` does not compile. Write `for (int i = 0; ...)`.
 
 ## Java → Python notes
 
@@ -204,6 +219,7 @@ Each `.py` file does the same steps as its `.java` file. These are the differenc
 - `for i in range(n)` replaces `for (int i = 0; i < n; i++)`. A `while` loop with `continue` has the same problem as in Java: the loop does not increase the counter.
 - After the loop `for (j = 0; j < n; j++)`, the Java `j` is `n`. After `for j in range(n)`, the Python `j` is `n - 1`. If `n == 0`, Python does not set `j`. If the code examines `j == n` after the loop (28), use a `while` loop in Python.
 - A Java array cannot be a map key, because Java compares arrays as objects. In Python, a `tuple` can be a `dict` key: `tuple(count)`. A `list` cannot.
+- `PriorityQueue` is `heapq`: functions on a normal `list`. It is a min-heap, and it has no comparator. Push a tuple `(count, num)`. For a max-heap, push `(-count, num)`. Python 3.14 also has `heappush_max` and `heappop_max`.
 
 ## Problems to do again
 
@@ -226,6 +242,7 @@ Each `.py` file does the same steps as its `.java` file. These are the differenc
 - [ ] 8 String to Integer: check before the multiplication, without `long` and without `strip()`.
 - [ ] 242 Valid Anagram: write the one-array version (`int[26]`, `+1` and `-1`).
 - [ ] 49 Group Anagrams: write the counting key (`int[26]` and `Arrays.toString`).
+- [ ] 347 Top K Frequent Elements: write the min-heap with a maximum of `k` numbers (O(n log k)).
 - [ ] Solve 3 problems again from an empty editor after some days (1 / 3: 206 Reverse Linked List ✓).
 
 ## How I practice

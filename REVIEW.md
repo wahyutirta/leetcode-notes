@@ -191,6 +191,24 @@ Problems: 49, 242. Family: [anagram](anagram/).
 - **49. Group Anagrams:** Make a key from each word: the sorted letters. The map puts the words with the same key in one group.
 - **242. Valid Anagram:** Two strings are anagrams if their anagram keys are equal.
 
+## Top k
+
+Problems: 347. Family: [top-k](top-k/).
+
+**To find the top k items, keep only k candidates in a min-heap, or put the items in buckets by their count.**
+
+- A min-heap with a maximum of k items keeps the k best items. If the heap has k + 1 items, `poll()` removes the worst item. That item cannot be in the top k.
+- If the key is a count, the count is between 1 and n. Then use the count as an index. You do not have to sort or compare.
+
+| The question | Do this |
+|---|---|
+| The k most frequent numbers (347) | Count each number. Then use buckets (O(n)), or a min-heap with a maximum of k numbers (O(n log k)). |
+| The k largest items, or the k-th largest item (215) | A min-heap with a maximum of k items. The top of the heap is the k-th largest item. |
+| The k closest points (973) | A max-heap of the distances with a maximum of k items. `poll()` removes the point that is farthest. |
+
+**Takeaways:**
+- **347. Top K Frequent Elements:** A count is between 1 and n. Use the count as the index of a bucket, and read the buckets from the highest count.
+
 ## Syntax
 
 Full tables: [SYNTAX.md](SYNTAX.md) (the Java syntax that I use most, my compile errors, and the same syntax in Python).
@@ -213,3 +231,4 @@ Before you run or submit the Python version, examine these items:
 10. A `dict` key cannot be a `list`. Use a `str` or a `tuple`.
 11. Each method returns a value on each path. A missing `return` gives `None`, not an error.
 12. Run tests that use each branch. Python finds a typo or a wrong argument count only when it runs the line.
+13. `heapq` is a min-heap, and it has no comparator. Push a tuple `(count, num)`. For a max-heap, push `(-count, num)`.
