@@ -10,7 +10,7 @@
 | Find the shortest valid window | Add `nums[right]`. While the window is valid, record the result, remove `nums[left]` and move `left`. |
 | Use a window of fixed size `k` (28) | Add the new element. Then remove the element at `right - k`. |
 
-- For sums with negative numbers, a sliding window does not work. Use prefix sum + hashmap.
+- For sums with negative numbers, a sliding window does not work. Use prefix sum + hashmap ([prefix-sum](../prefix-sum/)).
 
 ## General solution
 
@@ -33,7 +33,7 @@ shortest valid:    add nums[r]
                    while (window is valid) { best = min(best, r - l + 1); remove nums[l]; l++; }
 ```
 
-**Rule:** this method works only if each addition or removal changes the condition in one known direction. For sums with negative numbers, use prefix sum + hashmap.
+**Rule:** this method works only if each addition or removal changes the condition in one known direction. For sums with negative numbers, use prefix sum + hashmap ([prefix-sum](../prefix-sum/)).
 
 **Fixed-size window on a string** (28): The window always has the same length as the pattern. Try each start position where the full pattern fits. Compare one character at a time, and stop at the first difference. This simple version compares all of the window again at each position. Thus, it is O(n × m).
 

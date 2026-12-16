@@ -140,6 +140,10 @@ The numbers in the tables are the problems that use the syntax. The column "Pyth
 | 347 | `return heap.toArray();` for an `int[]` | an `int[]`, filled with `poll()` in a loop | a list, filled with `heapq.heappop` in a loop | — |
 | 347 | `for (int i; i < n; i++)` | `for (int i = 0; i < n; i++)` | `for i in range(n):` | — |
 | 347 | `int count = map.get(i);`, then `count == null` | `Integer count = map.get(i);` | `count = d.get(i)`, then `if count is None:` | — |
+| 560 | `List<...> keyRow = mapSum.get(keyRow);` | `mapSum.get(key)` | `key_row = map_sum.get(key)` | Python finds the wrong name only when the line runs (`NameError`). |
+| 560 | `if (val)` with an `Integer` | `if (val != null)` | `if val is not None:` | `if val:` is also false for `0`. |
+| 560 | `mapSum.put(key, )` | `mapSum.put(key, mapSum.getOrDefault(key, 0) + 1)` | `d[key] = d.get(key, 0) + 1` | — |
+| 560 | `mapSum.put(key, row.add(x))` | `row.add(x);`, then `mapSum.put(key, row);` | `row.append(x)`, then `d[key] = row` | `append` returns `None`. |
 
 ## 3. Python checklist
 
@@ -158,3 +162,4 @@ Before you run or submit the Python version, examine these items:
 11. Each method returns a value on each path. A missing `return` gives `None`, not an error.
 12. Run tests that use each branch. Python finds a typo or a wrong argument count only when it runs the line.
 13. `heapq` is a min-heap, and it has no comparator. Push a tuple `(count, num)`. For a max-heap, push `(-count, num)`.
+14. `if val:` is false for `None` and also for `0`. To test for a missing key, use `if val is not None:`.
