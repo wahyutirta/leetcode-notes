@@ -1,6 +1,6 @@
 # Errors by cause
 
-This page groups the errors from the "Errors that I made" lists of all families by their cause. It has 149 errors from 28 problems. The number in front of each error is the problem. For the full text, open the problem in its family.
+This page groups the errors from the "Errors that I made" lists of all families by their cause. It has 166 errors from 29 problems. The number in front of each error is the problem. For the full text, open the problem in its family.
 
 Use this page to find the errors that come back. Before you submit, examine your code for the causes at the top of the table.
 
@@ -8,18 +8,18 @@ Use this page to find the errors that come back. Before you submit, examine your
 
 | Cause | Errors | Problems | How to prevent it |
 |---|---|---|---|
-| [Wrong rule in the method](#wrong-rule-in-the-method) | 27 | 2, 3, 4, 6, 7, 9, 12, 13, 14, 15, 17, 18, 22, 28, 206, 347 | Before you write code, write the rule in one sentence. Trace it on paper with a small example and with an unusual example. |
-| [Wrong value kept or returned](#wrong-value-kept-or-returned) | 16 | 1, 2, 4, 5, 8, 9, 14, 16, 26, 27, 28, 206 | Before you write the loop, write what the method returns. At the end, examine that the `return` uses that variable. |
-| [Java syntax and library](#java-syntax-and-library) | 21 | 2, 3, 6, 7, 8, 13, 17, 22, 28, 49, 347 | Keep the Java rules in the main README near you. Compile often, with small steps. |
-| [Off by one: indices, limits and counts](#off-by-one-indices-limits-and-counts) | 15 | 1, 5, 6, 9, 18, 19, 22, 26, 35, 49, 206, 347 | Write what each index means ("the next empty position", "the node before the target"). Test the smallest input and the last index. |
-| [Empty, null and edge inputs](#empty-null-and-edge-inputs) | 13 | 2, 3, 6, 7, 17, 19, 20, 35, 347 | Test these inputs each time: empty, one item, two items, the first item removed, negative numbers. |
+| [Wrong rule in the method](#wrong-rule-in-the-method) | 32 | 2, 3, 4, 6, 7, 9, 12, 13, 14, 15, 17, 18, 22, 28, 206, 347, 560 | Before you write code, write the rule in one sentence. Trace it on paper with a small example and with an unusual example. |
+| [Wrong value kept or returned](#wrong-value-kept-or-returned) | 17 | 1, 2, 4, 5, 8, 9, 14, 16, 26, 27, 28, 206, 560 | Before you write the loop, write what the method returns. At the end, examine that the `return` uses that variable. |
+| [Java syntax and library](#java-syntax-and-library) | 25 | 2, 3, 6, 7, 8, 13, 17, 22, 28, 49, 347, 560 | Keep the Java rules in the main README near you. Compile often, with small steps. |
+| [Off by one: indices, limits and counts](#off-by-one-indices-limits-and-counts) | 16 | 1, 5, 6, 9, 18, 19, 22, 26, 35, 49, 206, 347, 560 | Write what each index means ("the next empty position", "the node before the target"). Test the smallest input and the last index. |
+| [Empty, null and edge inputs](#empty-null-and-edge-inputs) | 15 | 2, 3, 6, 7, 17, 19, 20, 35, 347, 560 | Test these inputs each time: empty, one item, two items, the first item removed, negative numbers. |
 | [The int range and overflow](#the-int-range-and-overflow) | 11 | 7, 8, 9, 16, 18, 242 | Find the largest possible value. Examine the range before the multiplication, or calculate in a `long`. Cast the first value. |
-| [Wrong order of steps](#wrong-order-of-steps) | 10 | 4, 5, 21, 22, 26, 28, 206 | Write the steps of one pass as a numbered list. Ask for each step: "Which value does the next step need?" |
+| [Wrong order of steps](#wrong-order-of-steps) | 11 | 4, 5, 21, 22, 26, 28, 206, 560 | Write the steps of one pass as a numbered list. Ask for each step: "Which value does the next step need?" |
 | [Types and casts](#types-and-casts) | 12 | 1, 7, 8, 17, 242, 347 | Know the type of each expression. `char + int` is an `int`. A cast applies only to the value immediately after it. |
-| [Objects, not values](#objects-not-values) | 8 | 3, 6, 20, 22, 28, 49 | Use `.equals()` for `String` and `Integer`. Use `Arrays.toString` and `Arrays.equals` for arrays. |
+| [Objects, not values](#objects-not-values) | 9 | 3, 6, 20, 22, 28, 49, 560 | Use `.equals()` for `String` and `Integer`. Use `Arrays.toString` and `Arrays.equals` for arrays. |
 | [Arithmetic with / and %](#arithmetic-with--and-) | 6 | 2, 4, 7, 9, 12 | `% 10` gives the last digit. `/ 10` removes it. `int / int` removes the fraction. `%` on a negative number is negative. |
 | [Loops that do not stop or do not start](#loops-that-do-not-stop-or-do-not-start) | 6 | 3, 6, 12, 14, 18 | For each loop, find the line that moves it to the end. In a `while` loop, `continue` skips the update at the bottom. |
-| [Too slow](#too-slow) | 4 | 3, 15, 49 | Calculate the number of steps for the largest input before you write the code. |
+| [Too slow](#too-slow) | 6 | 3, 15, 49, 560 | Calculate the number of steps for the largest input before you write the code. |
 
 ## Check before you submit
 
@@ -63,6 +63,11 @@ The code did what I wrote, but the rule was not correct. This is the most freque
 - **206:** A dummy node in front was turned like a real node. `prev = null` already does its function.
 - **347:** A max-heap with `if (size() > k) poll()`: `poll()` removed the most frequent number. The heap type and the size limit must agree.
 - **347:** Bucket sort with an `int[]`: two numbers with the same count wrote to the same position. A bucket must be a list.
+- **560:** I sorted the array, then used two pointers from the two ends. Sorting changes the order, and two pointers find pairs, not subarrays.
+- **560:** A sliding window does not work with negative numbers. A new number can make the sum smaller.
+- **560:** A map of prefixes counted only the subarrays that start at index 0. Look for `key - k` at each index.
+- **560:** `if (key > k) break;` with negative numbers: a later number can make the sum smaller again.
+- **560:** `if (val == null)` was the wrong condition. Add only when the map found `key - k`.
 
 ## Wrong value kept or returned
 
@@ -86,6 +91,7 @@ The loop was correct, but the code kept or returned the wrong variable.
 - **27:** My counter increased only on swaps. `i` is the correct count.
 - **28:** I returned `i` after each inner loop, also when there was no match.
 - **206:** I returned `curr`, not `prev`. At the end, `curr` is always `null`.
+- **560:** `count = count + key` added the sum, not the number of subarrays. Use `count + val`.
 
 ## Java syntax and library
 
@@ -114,6 +120,10 @@ The code did not compile, or a library method did not do what I expected.
 - **347:** `heap.pool()` is not a method. The name is `poll()`.
 - **347:** `peek()` does not remove the top. All positions of the result got the same number.
 - **347:** `for (int i; ...)`: a local variable needs a start value.
+- **560:** `mapSum.get(keyRow)` used `keyRow` in its own declaration.
+- **560:** `if (val)` does not compile. A condition must be a `boolean`.
+- **560:** `mapSum.put(key, )` had no value.
+- **560:** I read `val != null` as "not found". `val != null` means that the map found the key.
 
 ## Off by one: indices, limits and counts
 
@@ -136,6 +146,7 @@ An index, a loop limit or a count was one step too large or too small.
 - **49:** `new char[(int) 'a']` made 97 slots, not 26.
 - **206:** `while (next.next != null)` stopped two nodes too early. Do the loop while `curr != null`.
 - **347:** `size() > k + 1` kept k + 1 numbers in the heap. Use `size() > k`.
+- **560:** The outer loop `i < nums.length - 1` did not start a subarray at the last index.
 
 ## Empty, null and edge inputs
 
@@ -156,6 +167,8 @@ The method worked for normal input, but not for an empty input, one item, the he
 - **35:** The left slice of `[1, 3]` with target `0` is empty, and `nums[-1]` crashed. An empty slice means "insert at 0".
 - **35:** With one number, `middle - 1` was `-1`. Only `0` and `1` are possible results.
 - **347:** I removed the loop with the `add`. The heap was empty, and `poll()` gave `null`.
+- **560:** `mapSum.get(k).size()` threw `NullPointerException` when no subarray had the sum `k`.
+- **560:** The map did not start with `0 → 1`. A subarray that starts at index 0 was lost.
 
 ## The int range and overflow
 
@@ -191,6 +204,7 @@ Each step was correct, but the steps ran in the wrong order.
 - **206:** The bookmark was at the bottom of the loop. Do the bookmark first.
 - **206:** `curr` started at `dummy.next` before I set `dummy.next`.
 - **206:** `curr` and `next` started on the same node. The first turn removed the only link to node 2.
+- **560:** I stored `key` only in the `if`. Store `key` at each index, after the look-up.
 
 ## Types and casts
 
@@ -225,6 +239,7 @@ Java changed a type in a way that I did not expect, or a cast was missing or inc
 - **28:** `subHaystack == needle` compares objects. Use `.equals()`.
 - **49:** `chars.toString()` on an array gives the object id. Use `new String(chars)`.
 - **49:** `add` returns a `boolean`, not the list. The list in the map is the same object as `val`.
+- **560:** `mapSum.put(key, row.add(x))`: `add` returns a `boolean`, not the list.
 
 ## Arithmetic with / and %
 
@@ -262,3 +277,5 @@ The result was correct, but the method did too much work.
 - **3:** `s.contains(c)` examines all of the input, not only the window.
 - **15:** 3 nested loops are O(n³). This is too slow for n = 3,000.
 - **49:** I compared each word with each group key: 50 million comparisons. Make a key from each word, and let the map find it.
+- **560:** I stored each prefix as a copied list: O(n²) or more. The problem asks only for the number.
+- **560:** A map of the sums of all subarrays: n² / 2 map operations. One `count` for the sum `k` is sufficient.

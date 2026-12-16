@@ -53,7 +53,7 @@ Problems: 3, 28. Family: [sliding-window](sliding-window/).
 | Find the shortest valid window | Add `nums[right]`. While the window is valid, record the result, remove `nums[left]` and move `left`. |
 | Use a window of fixed size `k` (28) | Add the new element. Then remove the element at `right - k`. |
 
-- For sums with negative numbers, a sliding window does not work. Use prefix sum + hashmap.
+- For sums with negative numbers, a sliding window does not work. Use prefix sum + hashmap ([prefix-sum](prefix-sum/)).
 
 **Takeaways:**
 - **3. Longest Substring Without Repeating Characters:** Move `right` to add a character. While the window has a duplicate, move `left`.
@@ -209,6 +209,25 @@ Problems: 347. Family: [top-k](top-k/).
 **Takeaways:**
 - **347. Top K Frequent Elements:** A count is between 1 and n. Use the count as the index of a bucket, and read the buckets from the highest count.
 
+## Prefix sum
+
+Problems: 560. Family: [prefix-sum](prefix-sum/).
+
+**For the sum of a subarray, store each balance (prefix sum). At each index, look for `key - k`.**
+
+- The balance is the sum from index 0 to this index. The sum of a subarray is the difference of two balances: the later balance − the earlier balance.
+- You want the difference `k`. Thus, at each index, look for the earlier balance `key - k`. Each earlier balance with this value starts one subarray.
+- This method works with negative numbers. A sliding window does not.
+
+| The question | Do this |
+|---|---|
+| The number of subarrays with the sum k (560) | A map: balance → how many times. At each index, add the value of `key - k` to the count. Then store `key`. |
+| The sum of many ranges `[i, j]` (303) | An array of balances. The sum is `prefix[j + 1] - prefix[i]`. |
+| Subarrays with a sum that is divisible by k (974) | Store the remainder `balance % k`. Two equal remainders give a sum that is divisible by k. |
+
+**Takeaways:**
+- **560. Subarray Sum Equals K:** Store each balance. At each index, look for `key - k`: each earlier balance with this value starts one subarray with the sum k.
+
 ## Syntax
 
 Full tables: [SYNTAX.md](SYNTAX.md) (the Java syntax that I use most, my compile errors, and the same syntax in Python).
@@ -232,3 +251,4 @@ Before you run or submit the Python version, examine these items:
 11. Each method returns a value on each path. A missing `return` gives `None`, not an error.
 12. Run tests that use each branch. Python finds a typo or a wrong argument count only when it runs the line.
 13. `heapq` is a min-heap, and it has no comparator. Push a tuple `(count, num)`. For a max-heap, push `(-count, num)`.
+14. `if val:` is false for `None` and also for `0`. To test for a missing key, use `if val is not None:`.

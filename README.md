@@ -51,6 +51,7 @@ Each `.py` file has the same solution in Python 3, with the same steps. You can 
 | [palindrome](palindrome/) | topic: compare the two ends, or expand from the center | 5, 9 |
 | [anagram](anagram/) | topic: get the anagram key, then compare or group by the key | 49, 242 |
 | [top-k](top-k/) | topic: the k most frequent or largest items: a min-heap of size k, or buckets by count | 347 |
+| [prefix-sum](prefix-sum/) | store each balance (prefix sum); look for `key - k` | 560 |
 
 ## Problems
 
@@ -85,6 +86,7 @@ Each `.py` file has the same solution in Python 3, with the same steps. You can 
 | 206 | Reverse Linked List | Easy | [linked-list](linked-list/) | bookmark, turn, move `prev`, move `curr` |
 | 242 | Valid Anagram | Easy | [anagram](anagram/) | equal keys: the letter counts as text (`Arrays.toString`) |
 | 347 | Top K Frequent Elements | Medium | [top-k](top-k/) | count, then buckets by count (the count is the index); read from the highest bucket |
+| 560 | Subarray Sum Equals K | Medium | [prefix-sum](prefix-sum/) | store each balance; at each index, look for `key - k` |
 
 ## Pattern summary
 
@@ -103,7 +105,7 @@ Each `.py` file has the same solution in Python 3, with the same steps. You can 
 - Fixed size `k`: add the new element. Then remove `nums[r − k]`.
 - Longest valid window: increase `r`. **While the window is not valid**, increase `l`.
 - Shortest valid window: increase `r`. **While the window is valid**, record the result, then increase `l`.
-- Sums with negative numbers: a sliding window does not work. Use prefix sum + hashmap.
+- Sums with negative numbers: a sliding window does not work. Use prefix sum + hashmap. See [prefix-sum](prefix-sum/).
 
 **Binary search** (sorted data, find a position or an insert position, O(log n)):
 - Set `low = 0` and `high = n − 1`. Do the loop `while (low <= high)`.
@@ -129,12 +131,17 @@ Each `.py` file has the same solution in Python 3, with the same steps. You can 
 - Java: `new PriorityQueue<>((a, b) -> Integer.compare(count.get(a), count.get(b)))` is a min-heap by count. Change the order of `a` and `b` for a max-heap.
 - Buckets: if the key is a count from 1 to n, use the count as the index of a list. Read from the highest index. O(n).
 
+**Prefix sum + map** (the number of subarrays with the sum k, also with negative numbers):
+- Before the loop: `mapSum.put(0, 1)`.
+- At each index: `key = key + nums[i]`. Look for `key - k`, and add its value to `count`. Then store `key`.
+- Today's balance − earlier balance = `k`. Thus, look for the earlier balance `key - k`.
+
 | If the problem contains these words | Use |
 |---|---|
 | substring, subarray, longest, shortest, at most K | sliding window |
 | sorted, pair, palindrome, two lines | two pointers from the two ends |
 | in place, O(1) extra space | read and write pointers |
-| subarray sum with negative numbers | prefix sum + hashmap |
+| subarray sum, the number of subarrays with the sum k, negative numbers | prefix sum + map: store each balance; look for `key - k` |
 | sorted, find a position or an insert position, O(log n) | binary search with `low` / `high` |
 | linked list: k-th node from the end, middle, cycle | two pointers (a gap, or slow and fast) |
 | linked list: the head can change, or you can remove it | dummy node |
@@ -204,6 +211,9 @@ Each `.py` file has the same solution in Python 3, with the same steps. You can 
 - Do not change the priority of an item after you add it to a heap. The heap does not see the change.
 - `new List<Integer>[n]` is not permitted. Use a `List<List<Integer>>`, or `new List[n]` (with a warning).
 - A local variable has no start value. `for (int i; ...)` does not compile. Write `for (int i = 0; ...)`.
+- A condition must be a `boolean`. `if (val)` does not compile for an `Integer`. Write `if (val != null)`.
+- `val != null` means that `val` has a value (the map found the key). `val == null` means "not found".
+- A variable cannot be in its own declaration: `List<Integer> x = map.get(x);` does not compile.
 
 ## Java → Python notes
 
@@ -220,6 +230,7 @@ Each `.py` file does the same steps as its `.java` file. These are the differenc
 - After the loop `for (j = 0; j < n; j++)`, the Java `j` is `n`. After `for j in range(n)`, the Python `j` is `n - 1`. If `n == 0`, Python does not set `j`. If the code examines `j == n` after the loop (28), use a `while` loop in Python.
 - A Java array cannot be a map key, because Java compares arrays as objects. In Python, a `tuple` can be a `dict` key: `tuple(count)`. A `list` cannot.
 - `PriorityQueue` is `heapq`: functions on a normal `list`. It is a min-heap, and it has no comparator. Push a tuple `(count, num)`. For a max-heap, push `(-count, num)`. Python 3.14 also has `heappush_max` and `heappop_max`.
+- `if val:` in Python is false for `None` and also for `0`. To test for a missing key, use `if val is not None:`.
 
 ## Problems to do again
 
@@ -243,6 +254,7 @@ Each `.py` file does the same steps as its `.java` file. These are the differenc
 - [ ] 242 Valid Anagram: write the one-array version (`int[26]`, `+1` and `-1`).
 - [ ] 49 Group Anagrams: write the counting key (`int[26]` and `Arrays.toString`).
 - [ ] 347 Top K Frequent Elements: write the min-heap with a maximum of `k` numbers (O(n log k)).
+- [ ] 560 Subarray Sum Equals K: solve it again from an empty editor. Explain why the code looks for `key - k`.
 - [ ] Solve 3 problems again from an empty editor after some days (1 / 3: 206 Reverse Linked List ✓).
 
 ## How I practice
