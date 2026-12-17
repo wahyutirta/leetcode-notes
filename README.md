@@ -52,6 +52,7 @@ Each `.py` file has the same solution in Python 3, with the same steps. You can 
 | [anagram](anagram/) | topic: get the anagram key, then compare or group by the key | 49, 242 |
 | [top-k](top-k/) | topic: the k most frequent or largest items: a min-heap of size k, or buckets by count | 347 |
 | [prefix-sum](prefix-sum/) | store each balance (prefix sum); look for `key - k` | 560 |
+| [running-count](running-count/) | keep one count for the full array; a query changes only the pairs next to its position | 2672 |
 
 ## Problems
 
@@ -87,6 +88,7 @@ Each `.py` file has the same solution in Python 3, with the same steps. You can 
 | 242 | Valid Anagram | Easy | [anagram](anagram/) | equal keys: the letter counts as text (`Arrays.toString`) |
 | 347 | Top K Frequent Elements | Medium | [top-k](top-k/) | count, then buckets by count (the count is the index); read from the highest bucket |
 | 560 | Subarray Sum Equals K | Medium | [prefix-sum](prefix-sum/) | store each balance; at each index, look for `key - k` |
+| 2672 | Number of Adjacent Elements With the Same Color | Medium | [running-count](running-count/) | keep one count; take away the old pairs, paint, then add the new pairs |
 
 ## Pattern summary
 
@@ -136,6 +138,10 @@ Each `.py` file has the same solution in Python 3, with the same steps. You can 
 - At each index: `key = key + nums[i]`. Look for `key - k`, and add its value to `count`. Then store `key`.
 - Today's balance − earlier balance = `k`. Thus, look for the earlier balance `key - k`.
 
+**Running count** (queries that change one position, then a count for the full array):
+- Declare the count before the loop. Do not walk the full array for each query.
+- For each query: take away the old pairs next to the position, change the value, then add the new pairs. O(1) for each query.
+
 | If the problem contains these words | Use |
 |---|---|
 | substring, subarray, longest, shortest, at most K | sliding window |
@@ -150,6 +156,7 @@ Each `.py` file has the same solution in Python 3, with the same steps. You can 
 | common prefix of many strings | make the prefix shorter until each string starts with it |
 | anagram, the same letters in any order, group the words | get the anagram key; compare the keys, or group the words by the key in a `Map` |
 | top k, the k most frequent, the k largest, the k-th largest | a min-heap with a maximum of k items, or buckets by count |
+| queries that change one position, then a count for the full array | running count: change only the pairs next to the position |
 
 ## Java rules to remember
 
@@ -214,6 +221,7 @@ Each `.py` file has the same solution in Python 3, with the same steps. You can 
 - A condition must be a `boolean`. `if (val)` does not compile for an `Integer`. Write `if (val != null)`.
 - `val != null` means that `val` has a value (the map found the key). `val == null` means "not found".
 - A variable cannot be in its own declaration: `List<Integer> x = map.get(x);` does not compile.
+- `continue` skips all the lines after it in the loop. If each item needs a result, write the result before `continue`.
 
 ## Java → Python notes
 
@@ -255,6 +263,7 @@ Each `.py` file does the same steps as its `.java` file. These are the differenc
 - [ ] 49 Group Anagrams: write the counting key (`int[26]` and `Arrays.toString`).
 - [ ] 347 Top K Frequent Elements: write the min-heap with a maximum of `k` numbers (O(n log k)).
 - [ ] 560 Subarray Sum Equals K: solve it again from an empty editor. Explain why the code looks for `key - k`.
+- [ ] 2672 Number of Adjacent Elements With the Same Color: solve it again from an empty editor. Test a query that paints the same color again.
 - [ ] Solve 3 problems again from an empty editor after some days (1 / 3: 206 Reverse Linked List ✓).
 
 ## How I practice

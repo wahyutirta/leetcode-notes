@@ -228,6 +228,24 @@ Problems: 560. Family: [prefix-sum](prefix-sum/).
 **Takeaways:**
 - **560. Subarray Sum Equals K:** Store each balance. At each index, look for `key - k`: each earlier balance with this value starts one subarray with the sum k.
 
+## Running count
+
+Problems: 2672. Family: [running-count](running-count/).
+
+**Keep one count for the full array. A query changes one position, and only the two pairs next to it can change: take away the old pairs, paint, then add the new pairs.**
+
+- Declare the count before the loop. It stays between the queries.
+- Do not walk the full array for each query: that is O(n · q). Look only at the left and the right neighbor: O(1).
+- If the new value is the same as the old value, no pair changes.
+
+| The question | Do this |
+|---|---|
+| Paint one position, then count the neighbor pairs with the same color (2672) | Before the paint, take away the old pairs of the position. After the paint, add the new pairs. |
+| Change one value, then give a total for the full array | Keep the total. Take away the part of the old value, change the value, then add the part of the new value. |
+
+**Takeaways:**
+- **2672. Number of Adjacent Elements With the Same Color:** Keep one count for the full array. Each query changes only the two pairs next to its position: take away the old pairs, paint, then add the new pairs.
+
 ## Syntax
 
 Full tables: [SYNTAX.md](SYNTAX.md) (the Java syntax that I use most, my compile errors, and the same syntax in Python).

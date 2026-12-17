@@ -1,6 +1,6 @@
 # Errors by cause
 
-This page groups the errors from the "Errors that I made" lists of all families by their cause. It has 166 errors from 29 problems. The number in front of each error is the problem. For the full text, open the problem in its family.
+This page groups the errors from the "Errors that I made" lists of all families by their cause. It has 177 errors from 30 problems. The number in front of each error is the problem. For the full text, open the problem in its family.
 
 Use this page to find the errors that come back. Before you submit, examine your code for the causes at the top of the table.
 
@@ -8,18 +8,18 @@ Use this page to find the errors that come back. Before you submit, examine your
 
 | Cause | Errors | Problems | How to prevent it |
 |---|---|---|---|
-| [Wrong rule in the method](#wrong-rule-in-the-method) | 32 | 2, 3, 4, 6, 7, 9, 12, 13, 14, 15, 17, 18, 22, 28, 206, 347, 560 | Before you write code, write the rule in one sentence. Trace it on paper with a small example and with an unusual example. |
-| [Wrong value kept or returned](#wrong-value-kept-or-returned) | 17 | 1, 2, 4, 5, 8, 9, 14, 16, 26, 27, 28, 206, 560 | Before you write the loop, write what the method returns. At the end, examine that the `return` uses that variable. |
+| [Wrong rule in the method](#wrong-rule-in-the-method) | 36 | 2, 3, 4, 6, 7, 9, 12, 13, 14, 15, 17, 18, 22, 28, 206, 347, 560, 2672 | Before you write code, write the rule in one sentence. Trace it on paper with a small example and with an unusual example. |
+| [Wrong value kept or returned](#wrong-value-kept-or-returned) | 20 | 1, 2, 4, 5, 8, 9, 14, 16, 26, 27, 28, 206, 560, 2672 | Before you write the loop, write what the method returns. At the end, examine that the `return` uses that variable. |
 | [Java syntax and library](#java-syntax-and-library) | 25 | 2, 3, 6, 7, 8, 13, 17, 22, 28, 49, 347, 560 | Keep the Java rules in the main README near you. Compile often, with small steps. |
-| [Off by one: indices, limits and counts](#off-by-one-indices-limits-and-counts) | 16 | 1, 5, 6, 9, 18, 19, 22, 26, 35, 49, 206, 347, 560 | Write what each index means ("the next empty position", "the node before the target"). Test the smallest input and the last index. |
-| [Empty, null and edge inputs](#empty-null-and-edge-inputs) | 15 | 2, 3, 6, 7, 17, 19, 20, 35, 347, 560 | Test these inputs each time: empty, one item, two items, the first item removed, negative numbers. |
+| [Off by one: indices, limits and counts](#off-by-one-indices-limits-and-counts) | 17 | 1, 5, 6, 9, 18, 19, 22, 26, 35, 49, 206, 347, 560, 2672 | Write what each index means ("the next empty position", "the node before the target"). Test the smallest input and the last index. |
+| [Empty, null and edge inputs](#empty-null-and-edge-inputs) | 16 | 2, 3, 6, 7, 17, 19, 20, 35, 347, 560, 2672 | Test these inputs each time: empty, one item, two items, the first item removed, negative numbers. |
 | [The int range and overflow](#the-int-range-and-overflow) | 11 | 7, 8, 9, 16, 18, 242 | Find the largest possible value. Examine the range before the multiplication, or calculate in a `long`. Cast the first value. |
 | [Wrong order of steps](#wrong-order-of-steps) | 11 | 4, 5, 21, 22, 26, 28, 206, 560 | Write the steps of one pass as a numbered list. Ask for each step: "Which value does the next step need?" |
 | [Types and casts](#types-and-casts) | 12 | 1, 7, 8, 17, 242, 347 | Know the type of each expression. `char + int` is an `int`. A cast applies only to the value immediately after it. |
 | [Objects, not values](#objects-not-values) | 9 | 3, 6, 20, 22, 28, 49, 560 | Use `.equals()` for `String` and `Integer`. Use `Arrays.toString` and `Arrays.equals` for arrays. |
 | [Arithmetic with / and %](#arithmetic-with--and-) | 6 | 2, 4, 7, 9, 12 | `% 10` gives the last digit. `/ 10` removes it. `int / int` removes the fraction. `%` on a negative number is negative. |
 | [Loops that do not stop or do not start](#loops-that-do-not-stop-or-do-not-start) | 6 | 3, 6, 12, 14, 18 | For each loop, find the line that moves it to the end. In a `while` loop, `continue` skips the update at the bottom. |
-| [Too slow](#too-slow) | 6 | 3, 15, 49, 560 | Calculate the number of steps for the largest input before you write the code. |
+| [Too slow](#too-slow) | 8 | 3, 15, 49, 560, 2672 | Calculate the number of steps for the largest input before you write the code. |
 
 ## Check before you submit
 
@@ -68,6 +68,10 @@ The code did what I wrote, but the rule was not correct. This is the most freque
 - **560:** A map of prefixes counted only the subarrays that start at index 0. Look for `key - k` at each index.
 - **560:** `if (key > k) break;` with negative numbers: a later number can make the sum smaller again.
 - **560:** `if (val == null)` was the wrong condition. Add only when the map found `key - k`.
+- **2672:** I thought that a second paint on the same position resets the count. A paint changes only the pairs next to the position.
+- **2672:** I counted only the pairs of the new color. The answer counts the pairs of all colors.
+- **2672:** I did not take away the old pairs before the paint.
+- **2672:** `numOfBrokenColor` compared the neighbor with the new color, not with the old color. It took away pairs that did not exist.
 
 ## Wrong value kept or returned
 
@@ -92,6 +96,9 @@ The loop was correct, but the code kept or returned the wrong variable.
 - **28:** I returned `i` after each inner loop, also when there was no match.
 - **206:** I returned `curr`, not `prev`. At the end, `curr` is always `null`.
 - **560:** `count = count + key` added the sum, not the number of subarrays. Use `count + val`.
+- **2672:** `pairs` started at 0 for each query and forgot the earlier pairs. Declare it before the loop.
+- **2672:** `if (pairs < 0) pairs = 0;` hid an error. The count is never below 0.
+- **2672:** `continue` skipped `resArray[i] = pairs`. The answer stayed 0.
 
 ## Java syntax and library
 
@@ -147,6 +154,7 @@ An index, a loop limit or a count was one step too large or too small.
 - **206:** `while (next.next != null)` stopped two nodes too early. Do the loop while `curr != null`.
 - **347:** `size() > k + 1` kept k + 1 numbers in the heap. Use `size() > k`.
 - **560:** The outer loop `i < nums.length - 1` did not start a subarray at the last index.
+- **2672:** I used `i` (the query number) as the position. The position is `query[0]`.
 
 ## Empty, null and edge inputs
 
@@ -169,6 +177,7 @@ The method worked for normal input, but not for an empty input, one item, the he
 - **347:** I removed the loop with the `add`. The heap was empty, and `poll()` gave `null`.
 - **560:** `mapSum.get(k).size()` threw `NullPointerException` when no subarray had the sum `k`.
 - **560:** The map did not start with `0 → 1`. A subarray that starts at index 0 was lost.
+- **2672:** A query that paints the same color again: the code took away nothing and added the pairs again.
 
 ## The int range and overflow
 
@@ -279,3 +288,5 @@ The result was correct, but the method did too much work.
 - **49:** I compared each word with each group key: 50 million comparisons. Make a key from each word, and let the map find it.
 - **560:** I stored each prefix as a copied list: O(n²) or more. The problem asks only for the number.
 - **560:** A map of the sums of all subarrays: n² / 2 map operations. One `count` for the sum `k` is sufficient.
+- **2672:** I asked if I must walk to the ends of the array for each query: O(n · q). Only the two neighbors can change.
+- **2672:** `printf` for each query in the submission. Remove the debug output before you submit.
