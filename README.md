@@ -11,11 +11,11 @@ problem-family/
 └── README.md             ← the general solution for the family + notes per problem
 ```
 
-Each `.java` file is one LeetCode submission (`class Solution`). You can paste each file directly into LeetCode. All files use the same class name. Compile them one at a time.
+Each `.java` file is one LeetCode submission. Most files use the class `Solution`. A design problem uses the class of the problem (155: `MinStack`). You can paste each file directly into LeetCode. Compile the files one at a time.
 
-Each `.py` file has the same solution in Python 3, with the same steps. You can paste its `class Solution` into LeetCode. To run its tests, run the file: `python3 sums/0015-3sum.py`.
+Each `.py` file has the same solution in Python 3, with the same steps. You can paste its class into LeetCode. To run its tests, run the file: `python3 sums/0015-3sum.py`.
 
-**Test all files:** Run `./run_tests.sh`. The script runs the tests in all `.py` files. Then it compiles each `.java` file alone, because all files use the class name `Solution`. The script adds the `ListNode` class and the `java.util` imports, because LeetCode also adds them. If a test or a compilation fails, the script shows the error. At the end, it gives exit code 1.
+**Test all files:** Run `./run_tests.sh`. The script runs the tests in all `.py` files. Then it compiles each `.java` file alone, because most files use the class name `Solution`. The script adds the `ListNode` class and the `java.util` imports, because LeetCode also adds them. If a test or a compilation fails, the script shows the error. At the end, it gives exit code 1.
 
 **Language:** The text in this repository follows the rules of ASD-STE100 Simplified Technical English (STE). Each sentence is short and has one instruction or one fact. Each word refers to one thing only. Java names, LeetCode names and code are technical names. They are not changed.
 
@@ -44,7 +44,7 @@ Each `.py` file has the same solution in Python 3, with the same steps. You can 
 | [sliding-window](sliding-window/) | a window that moves forward on a subarray or a substring | 3, 28 |
 | [binary-search](binary-search/) | make the search range half as large in each step | 35 |
 | [linked-list](linked-list/) | order of pointer updates, dummy node, reverse, two pointers | 2, 19, 21, 206 |
-| [stack](stack/) | last in, first out | 20 |
+| [stack](stack/) | last in, first out; each item can keep the minimum at its level | 20, 155 |
 | [backtracking](backtracking/) | make each partial result one step longer, for all choices | 17, 22 |
 | [math-and-simulation](math-and-simulation/) | digits with `/` and `%`, the `int` range, carry, cycles, symbol rules | 6, 7, 8, 12, 13 |
 | [arrays-and-strings](arrays-and-strings/) | scan the input directly, and keep the answer so far | 14 |
@@ -84,6 +84,7 @@ Each `.py` file has the same solution in Python 3, with the same steps. You can 
 | 28 | Find the Index of the First Occurrence in a String | Easy | [sliding-window](sliding-window/) | fixed-size window |
 | 35 | Search Insert Position | Easy | [binary-search](binary-search/) | recursive calls on half slices (next step: `low` / `high`, O(log n)) |
 | 49 | Group Anagrams | Medium | [anagram](anagram/) | a key from each word (the sorted letters) in a `Map<String, List<String>>` |
+| 155 | Min Stack | Medium | [stack](stack/) | each item keeps the minimum at its level; `topPosition` is the number of items |
 | 206 | Reverse Linked List | Easy | [linked-list](linked-list/) | bookmark, turn, move `prev`, move `curr` |
 | 242 | Valid Anagram | Easy | [anagram](anagram/) | equal keys: the letter counts as text (`Arrays.toString`) |
 | 347 | Top K Frequent Elements | Medium | [top-k](top-k/) | count, then buckets by count (the count is the index); read from the highest bucket |
@@ -122,6 +123,11 @@ Each `.py` file has the same solution in Python 3, with the same steps. You can 
 - k-th node from the end: Move the front pointer forward first. Then move the two pointers until the front pointer is `null`.
 - Middle or cycle: `slow` moves 1 step, and `fast` moves 2 steps.
 
+**Stack** (last in, first out):
+- Brackets: push each opening bracket. Each closing bracket must match the top of the stack.
+- Min stack: each item keeps the minimum at its level. After a pop, the new top item has the correct minimum. O(1) for each call.
+- With a `top` index: `top` is the number of items. The top item is at `top - 1`. The next free slot is `top`.
+
 **Anagram key** (the same letters in any order):
 - Get the anagram key. Anagrams give the same key, and other strings give different keys.
 - Key 1: sort the letters. `char[] c = s.toCharArray(); Arrays.sort(c); key = new String(c);`
@@ -157,6 +163,7 @@ Each `.py` file has the same solution in Python 3, with the same steps. You can 
 | anagram, the same letters in any order, group the words | get the anagram key; compare the keys, or group the words by the key in a `Map` |
 | top k, the k most frequent, the k largest, the k-th largest | a min-heap with a maximum of k items, or buckets by count |
 | queries that change one position, then a count for the full array | running count: change only the pairs next to the position |
+| the minimum in O(1) after each push and pop | min stack: each item keeps the minimum at its level |
 
 ## Java rules to remember
 
@@ -222,6 +229,11 @@ Each `.py` file has the same solution in Python 3, with the same steps. You can 
 - `val != null` means that `val` has a value (the map found the key). `val == null` means "not found".
 - A variable cannot be in its own declaration: `List<Integer> x = map.get(x);` does not compile.
 - `continue` skips all the lines after it in the loop. If each item needs a result, write the result before `continue`.
+- In a constructor, `int minVal = 0;` makes a new local variable, and the field does not change. To set the field, write `minVal = 0;` without the type.
+- An `int` field starts at 0 if you do not set it. An `int` can never be `null`.
+- `list.set(i, x)` changes an item that exists. `list.add(x)` adds an item at the end. `set` with `i == list.size()` throws an exception.
+- If `top` is the number of items, the top item is at `top - 1`, and the next free slot is `top`.
+- `new Integer(x)` is deprecated. Write `list.add(x)`. Java changes the `int` into an `Integer` automatically.
 
 ## Java → Python notes
 
@@ -239,6 +251,7 @@ Each `.py` file does the same steps as its `.java` file. These are the differenc
 - A Java array cannot be a map key, because Java compares arrays as objects. In Python, a `tuple` can be a `dict` key: `tuple(count)`. A `list` cannot.
 - `PriorityQueue` is `heapq`: functions on a normal `list`. It is a min-heap, and it has no comparator. Push a tuple `(count, num)`. For a max-heap, push `(-count, num)`. Python 3.14 also has `heappush_max` and `heappop_max`.
 - `if val:` in Python is false for `None` and also for `0`. To test for a missing key, use `if val is not None:`.
+- A design problem (155) has a class with fields. A Java field is a `self.` field in Python. Set it in `__init__`. Without `self.`, Python makes a local variable, as `int minVal = ...` does in a Java constructor.
 
 ## Problems to do again
 
@@ -264,6 +277,7 @@ Each `.py` file does the same steps as its `.java` file. These are the differenc
 - [ ] 347 Top K Frequent Elements: write the min-heap with a maximum of `k` numbers (O(n log k)).
 - [ ] 560 Subarray Sum Equals K: solve it again from an empty editor. Explain why the code looks for `key - k`.
 - [ ] 2672 Number of Adjacent Elements With the Same Color: solve it again from an empty editor. Test a query that paints the same color again.
+- [ ] 155 Min Stack: write the version with two `int[]` arrays and one `top` index. Test: pop to empty, then push.
 - [ ] Solve 3 problems again from an empty editor after some days (1 / 3: 206 Reverse Linked List ✓).
 
 ## How I practice

@@ -47,6 +47,7 @@ The numbers in the tables are the problems that use the syntax. The column "Pyth
 |---|---|---|---|
 | `new int[n]` | `[0] * n` | 1, 242 | For a list of lists, use `[[] for _ in range(n)]`. `[[]] * n` puts **one** shared list in all slots, the same as `Arrays.fill(arr, new StringBuilder())`. |
 | `new ArrayList<>()`, `list.add(x)` | `[]`, `lst.append(x)` | 3, 15, 17, 18, 22, 49 | `lst.add(x)` is an `AttributeError` (`add` is for a `set`). `append` returns `None`, not the list. |
+| `list.set(i, x)` | `lst[i] = x` | 155 | The two only change an item that exists. For `i == size`, Java throws `IndexOutOfBoundsException`, and Python gives `IndexError`. Use `add` or `append`. |
 | `List.of(a, b)` | `[a, b]` | 18, 49 | A Python list can always change. |
 | `Arrays.sort(nums)` | `nums.sort()` or `sorted(nums)` | 15, 16, 18, 49 | `nums.sort()` returns `None`. Thus, `x = nums.sort()` makes `x` `None`. `sorted(s)` on a string gives a list: use `"".join(sorted(s))`. |
 | `Arrays.toString(count)` | `str(count)`, or `tuple(count)` as a key | 242 | A `list` cannot be a `dict` key (`TypeError: unhashable`). Use `tuple(count)`. |
@@ -98,6 +99,7 @@ The numbers in the tables are the problems that use the syntax. The column "Pyth
 |---|---|---|---|
 | `helper(x)` in the same class | `self.helper(x)` | all with a helper | Without `self.`, Python gives `NameError` when it runs the line. |
 | a field: `Map<...> charValue = ...;` | `self.char_value` or a class attribute | 13, 22 | Without `self.`, the method cannot find the field. |
+| a constructor: `MinStack() { minVal = Integer.MAX_VALUE; }` | `def __init__(self): self.min_val = 2**31 - 1` | 155 | Without `self.`, Python makes a local variable, as `int minVal = ...` does in a Java constructor. Then the field does not exist, and the next method gives `AttributeError`. |
 | `return x;` | `return x` | all | A missing `return` is not an error in Python. The method returns `None`. |
 | `System.out.printf("%d%n", x)` | `print(f"{x}")` | — | — |
 
