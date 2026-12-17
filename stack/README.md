@@ -2,19 +2,21 @@
 
 ## Tips
 
-**Use a stack when the newest open item must close first. To give the minimum in O(1), each item keeps the minimum at its level.**
+**Use a stack when an item waits for a later item that answers it, and the newest waiting item gets its answer first. To give the minimum in O(1), each item keeps the minimum at its level.**
 
 | The question | Do this |
 |---|---|
 | Are the brackets valid? (20) | Push each opening bracket. Each closing bracket must match the top of the stack. If the stack is empty or the top is incorrect, return `false`. At the end, the stack must be empty. |
 | Give the minimum of the stack in O(1) (155) | Push the value and the minimum at its level: `min(value, the minimum below)`. After a pop, the new top item has the correct minimum. |
+| How many days until a warmer day? (739) | Push the index of each day. While today is warmer than the day on top, pop that day `d` and write `answer[d] = i - d`. Then push today. |
 
 - A string with an odd length is never valid (20).
 - With an array or a list and a `top` index, `top` is the number of items. The top item is at `top - 1`. The next free slot is `top` (155).
+- If the answer is a distance, push the index, not the value (739).
 
 ## General solution
 
-A stack gives back the item that you added last: last in, first out. Use a stack when the newest open item must close first. Also use a stack when you must compare each item with the items before it.
+A stack gives back the item that you added last: last in, first out. Use a stack when an item waits for a later item that answers it, and the newest waiting item gets its answer first. A bracket waits for its closing bracket (20). A day waits for a warmer day (739). If the oldest item must get its answer first, use a queue. Also use a stack to remember earlier states: a pop goes back to the earlier state (155).
 
 In Java, use `ArrayDeque` (`push`, `pop`, `peek`). In Python, use a `list` (`append`, `pop`, `stack[-1]`).
 
@@ -39,7 +41,24 @@ pop      [3,3] [5,3]           getMin = 3: the new top item keeps it
 
 - With an array or a list and a `top` index, `top` is the number of items. The top item is at `top - 1`. The next free slot is `top`. A pop only does `top--`. The next push writes over the old item.
 
-Other problems with a stack: 150 Evaluate Reverse Polish Notation, 739 Daily Temperatures (monotonic stack).
+**Next warmer day** (739, monotonic stack):
+- The stack holds the indices of the days that still wait for a warmer day. From the bottom to the top, their temperatures never go up. This is a monotonic stack.
+- For each day `i`: while the stack is not empty and day `i` is warmer than the day on top, pop that day `d` and write `answer[d] = i - d`. Then push `i`.
+- A day that stays in the stack at the end keeps 0.
+- Each day goes into the stack one time and comes out a maximum of one time. Thus, the time is O(n), also with the `while` loop inside the `for` loop.
+
+```text
+[73, 71, 69, 72]
+day 0 (73)  push                          stack [0]
+day 1 (71)  push                          stack [0, 1]
+day 2 (69)  push                          stack [0, 1, 2]
+day 3 (72)  pop 2: answer[2] = 3 - 2 = 1
+            pop 1: answer[1] = 3 - 1 = 2
+            73 is not colder: push 3      stack [0, 3]
+answer = [0, 2, 1, 0]
+```
+
+Other problems with a stack: 150 Evaluate Reverse Polish Notation, 496 Next Greater Element I and 503 Next Greater Element II (monotonic stack).
 
 ---
 
@@ -141,3 +160,60 @@ top       [-2,-2] [0,-2] [5,-2]        3            -2      5
 - `ArrayDeque<int[]>` with `push(new int[]{value, min})`, `pop()` and `peek()` needs no index.
 
 **Next step:** Solve 155 again from an empty editor with two `int[]` arrays and one `top` index. Test: pop to empty, then push.
+
+## 739. Daily Temperatures (Medium) — `0739-daily-temperatures.java` · `0739-daily-temperatures.py`
+
+**Takeaway:** The stack holds the days that still wait. When a warmer day comes, pop each colder day `d` and write `answer[d] = i - d`.
+
+https://leetcode.com/problems/daily-temperatures/
+
+**The problem in short:** For each day, give the number of days until a warmer day (a higher temperature). If no warmer day comes, the answer is 0. There are a maximum of 100,000 days.
+
+**Method (monotonic stack, from the left):**
+1. The stack holds the indices of the days that still wait for a warmer day.
+2. For each day `i`: while the stack is not empty and day `i` is warmer than the day on top, the top day gets its answer: `answer[top] = i - top`. Pop it.
+3. Push `i`. Day `i` also waits for its own warmer day.
+4. At the end, the days in the stack keep 0.
+
+**Visualization:** the LeetCode example `[73, 74, 75, 71, 69, 72, 76, 73]`. The stack shows `day(temperature)`.
+
+```text
+day  temp  pops: answer[d] = i - d        stack after
+0    73    —                              0(73)
+1    74    d=0: 1 - 0 = 1                 1(74)
+2    75    d=1: 2 - 1 = 1                 2(75)
+3    71    —                              2(75) 3(71)
+4    69    —                              2(75) 3(71) 4(69)
+5    72    d=4: 5 - 4 = 1, d=3: 5 - 3 = 2 2(75) 5(72)
+6    76    d=5: 6 - 5 = 1, d=2: 6 - 2 = 4 6(76)
+7    73    —                              6(76) 7(73)
+end: days 6 and 7 stay in the stack: 0
+answer = [1, 1, 4, 2, 1, 1, 0, 0]
+```
+
+- On day 6, 76 pops only 2 days. But the answer for day 2 is 4: day 5 already popped days 3 and 4. Thus, a count of pops does not give the wait. The index does: `6 - 2 = 4`.
+- The stack holds day numbers. The result holds waits. They are different numbers. A pop is the only link: a pop of day `d` on day `i` writes `answer[d] = i - d`.
+
+**Complexity:** O(n) time: each day goes into the stack one time and comes out a maximum of one time. O(n) space for the stack.
+
+**Errors that I made:**
+- I read "warmer" as a lower value, and I thought that the answer for day 3 is 1. Warmer is a higher value. The answer is the number of days to wait: day 3 (71) waits for day 5 (72), thus 2.
+- I asked about a nested loop (`i` and `j`). It is correct, but O(n²): 100,000 days with the same temperature need about 5 billion steps.
+- I wanted to count the pops to get the wait. Some days leave the stack earlier, thus the count is too small. Push the index: the wait is `i - index`.
+- I mixed the day numbers in the stack with the waits in the result. I asked why the result has no 3. Day 3 is a day number, and its wait is 0.
+- My plan peeked only one time for each day. Day `i` can answer many days: use a `while` loop. On day 5, 72 answers day 4 and day 3.
+- My plan pushed `i` only when it answered no day. Always push `i` after the pops: day `i` also waits for a warmer day.
+
+**Traps:**
+- Warmer means strictly higher. An equal temperature is not warmer: use `<`, not `<=`.
+- The last day always has the answer 0.
+- Days with equal temperatures stay in the stack together. One warmer day later pops all of them.
+
+**Improvements:**
+- My first version had `while (true)`, two `break`s and an outer `if`. I changed them into one `while` condition: `!s.empty() && temperatures[s.peek()] < temperatures[i]`.
+- `int day = s.pop(); answear[day] = i - day;` replaces the three `peek()` calls and the `pop()`.
+- `.intValue()` is not necessary. Java unboxes the `Integer` automatically.
+- `Stack` is an old class, and it is slow. Use `ArrayDeque<Integer>`, or an `int[]` with a `top` index (155). The `int[]` uses only primitives.
+- The name `answear` has a typo. Write `answer`.
+
+**Next step:** Solve 739 again from an empty editor with an `int[]` stack and a `top` index. Then solve 496 Next Greater Element I with the same stack.
