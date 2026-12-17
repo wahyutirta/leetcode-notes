@@ -82,7 +82,8 @@ The numbers in the tables are the problems that use the syntax. The column "Pyth
 |---|---|---|---|
 | `while (node != null)` | `while node is not None:` | 2, 19, 21, 206 | `node.next` on `None` is an `AttributeError` (Java: `NullPointerException`). |
 | `ListNode dummy = new ListNode(0);` | `dummy = ListNode(0)` | 19 | No `new`. |
-| `stack.push(c)`, `stack.pop()`, `stack.peek()` | `stack.append(c)`, `stack.pop()`, `stack[-1]` | 20 | `pop()` on an empty list is an `IndexError`. Examine `if not stack` first. |
+| `stack.push(c)`, `stack.pop()`, `stack.peek()` | `stack.append(c)`, `stack.pop()`, `stack[-1]` | 20, 739 | `pop()` on an empty list is an `IndexError`. Examine `if not stack` first. |
+| `while (!s.isEmpty() && t[s.peek()] < t[i])` | `while stack and t[stack[-1]] < t[i]:` | 739 | `stack[-1]` on an empty list is an `IndexError`. Put `stack and` first. |
 
 ### Heap
 

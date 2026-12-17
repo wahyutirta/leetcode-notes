@@ -1,6 +1,6 @@
 # Errors by cause
 
-This page groups the errors from the "Errors that I made" lists of all families by their cause. It has 185 errors from 31 problems. The number in front of each error is the problem. For the full text, open the problem in its family.
+This page groups the errors from the "Errors that I made" lists of all families by their cause. It has 191 errors from 32 problems. The number in front of each error is the problem. For the full text, open the problem in its family.
 
 Use this page to find the errors that come back. Before you submit, examine your code for the causes at the top of the table.
 
@@ -8,8 +8,8 @@ Use this page to find the errors that come back. Before you submit, examine your
 
 | Cause | Errors | Problems | How to prevent it |
 |---|---|---|---|
-| [Wrong rule in the method](#wrong-rule-in-the-method) | 36 | 2, 3, 4, 6, 7, 9, 12, 13, 14, 15, 17, 18, 22, 28, 206, 347, 560, 2672 | Before you write code, write the rule in one sentence. Trace it on paper with a small example and with an unusual example. |
-| [Wrong value kept or returned](#wrong-value-kept-or-returned) | 20 | 1, 2, 4, 5, 8, 9, 14, 16, 26, 27, 28, 206, 560, 2672 | Before you write the loop, write what the method returns. At the end, examine that the `return` uses that variable. |
+| [Wrong rule in the method](#wrong-rule-in-the-method) | 39 | 2, 3, 4, 6, 7, 9, 12, 13, 14, 15, 17, 18, 22, 28, 206, 347, 560, 739, 2672 | Before you write code, write the rule in one sentence. Trace it on paper with a small example and with an unusual example. |
+| [Wrong value kept or returned](#wrong-value-kept-or-returned) | 22 | 1, 2, 4, 5, 8, 9, 14, 16, 26, 27, 28, 206, 560, 739, 2672 | Before you write the loop, write what the method returns. At the end, examine that the `return` uses that variable. |
 | [Java syntax and library](#java-syntax-and-library) | 26 | 2, 3, 6, 7, 8, 13, 17, 22, 28, 49, 155, 347, 560 | Keep the Java rules in the main README near you. Compile often, with small steps. |
 | [Off by one: indices, limits and counts](#off-by-one-indices-limits-and-counts) | 20 | 1, 5, 6, 9, 18, 19, 22, 26, 35, 49, 155, 206, 347, 560, 2672 | Write what each index means ("the next empty position", "the node before the target"). Test the smallest input and the last index. |
 | [Empty, null and edge inputs](#empty-null-and-edge-inputs) | 17 | 2, 3, 6, 7, 17, 19, 20, 35, 155, 347, 560, 2672 | Test these inputs each time: empty, one item, two items, the first item removed, negative numbers. |
@@ -19,7 +19,7 @@ Use this page to find the errors that come back. Before you submit, examine your
 | [Objects, not values](#objects-not-values) | 9 | 3, 6, 20, 22, 28, 49, 560 | Use `.equals()` for `String` and `Integer`. Use `Arrays.toString` and `Arrays.equals` for arrays. |
 | [Arithmetic with / and %](#arithmetic-with--and-) | 6 | 2, 4, 7, 9, 12 | `% 10` gives the last digit. `/ 10` removes it. `int / int` removes the fraction. `%` on a negative number is negative. |
 | [Loops that do not stop or do not start](#loops-that-do-not-stop-or-do-not-start) | 6 | 3, 6, 12, 14, 18 | For each loop, find the line that moves it to the end. In a `while` loop, `continue` skips the update at the bottom. |
-| [Too slow](#too-slow) | 10 | 3, 15, 49, 155, 560, 2672 | Calculate the number of steps for the largest input before you write the code. |
+| [Too slow](#too-slow) | 11 | 3, 15, 49, 155, 560, 739, 2672 | Calculate the number of steps for the largest input before you write the code. |
 
 ## Check before you submit
 
@@ -68,6 +68,9 @@ The code did what I wrote, but the rule was not correct. This is the most freque
 - **560:** A map of prefixes counted only the subarrays that start at index 0. Look for `key - k` at each index.
 - **560:** `if (key > k) break;` with negative numbers: a later number can make the sum smaller again.
 - **560:** `if (val == null)` was the wrong condition. Add only when the map found `key - k`.
+- **739:** I read "warmer" as a lower value. Warmer is a higher value, and the answer is the number of days to wait.
+- **739:** My plan peeked only one time for each day. Day `i` can answer many days. Use a `while` loop.
+- **739:** My plan pushed `i` only when it answered no day. Always push `i`: day `i` also waits.
 - **2672:** I thought that a second paint on the same position resets the count. A paint changes only the pairs next to the position.
 - **2672:** I counted only the pairs of the new color. The answer counts the pairs of all colors.
 - **2672:** I did not take away the old pairs before the paint.
@@ -96,6 +99,8 @@ The loop was correct, but the code kept or returned the wrong variable.
 - **28:** I returned `i` after each inner loop, also when there was no match.
 - **206:** I returned `curr`, not `prev`. At the end, `curr` is always `null`.
 - **560:** `count = count + key` added the sum, not the number of subarrays. Use `count + val`.
+- **739:** I wanted to count the pops to get the wait. Some days leave the stack earlier. Push the index: the wait is `i - index`.
+- **739:** I mixed the day numbers in the stack with the waits in the result. A pop of day `d` on day `i` writes `answer[d] = i - d`.
 - **2672:** `pairs` started at 0 for each query and forgot the earlier pairs. Declare it before the loop.
 - **2672:** `if (pairs < 0) pairs = 0;` hid an error. The count is never below 0.
 - **2672:** `continue` skipped `resArray[i] = pairs`. The answer stayed 0.
@@ -296,5 +301,6 @@ The result was correct, but the method did too much work.
 - **155:** `printf` in `pop` in the submission. Remove the debug output before you submit.
 - **560:** I stored each prefix as a copied list: O(n²) or more. The problem asks only for the number.
 - **560:** A map of the sums of all subarrays: n² / 2 map operations. One `count` for the sum `k` is sufficient.
+- **739:** A nested loop is O(n²): about 5 billion steps for 100,000 days with the same temperature.
 - **2672:** I asked if I must walk to the ends of the array for each query: O(n · q). Only the two neighbors can change.
 - **2672:** `printf` for each query in the submission. Remove the debug output before you submit.

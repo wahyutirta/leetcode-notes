@@ -44,7 +44,7 @@ Each `.py` file has the same solution in Python 3, with the same steps. You can 
 | [sliding-window](sliding-window/) | a window that moves forward on a subarray or a substring | 3, 28 |
 | [binary-search](binary-search/) | make the search range half as large in each step | 35 |
 | [linked-list](linked-list/) | order of pointer updates, dummy node, reverse, two pointers | 2, 19, 21, 206 |
-| [stack](stack/) | last in, first out; each item can keep the minimum at its level | 20, 155 |
+| [stack](stack/) | last in, first out; each item can keep the minimum at its level; a monotonic stack for the next larger value | 20, 155, 739 |
 | [backtracking](backtracking/) | make each partial result one step longer, for all choices | 17, 22 |
 | [math-and-simulation](math-and-simulation/) | digits with `/` and `%`, the `int` range, carry, cycles, symbol rules | 6, 7, 8, 12, 13 |
 | [arrays-and-strings](arrays-and-strings/) | scan the input directly, and keep the answer so far | 14 |
@@ -89,6 +89,7 @@ Each `.py` file has the same solution in Python 3, with the same steps. You can 
 | 242 | Valid Anagram | Easy | [anagram](anagram/) | equal keys: the letter counts as text (`Arrays.toString`) |
 | 347 | Top K Frequent Elements | Medium | [top-k](top-k/) | count, then buckets by count (the count is the index); read from the highest bucket |
 | 560 | Subarray Sum Equals K | Medium | [prefix-sum](prefix-sum/) | store each balance; at each index, look for `key - k` |
+| 739 | Daily Temperatures | Medium | [stack](stack/) | a stack of the days that wait; a warmer day pops them: `answer[d] = i - d` |
 | 2672 | Number of Adjacent Elements With the Same Color | Medium | [running-count](running-count/) | keep one count; take away the old pairs, paint, then add the new pairs |
 
 ## Pattern summary
@@ -126,6 +127,7 @@ Each `.py` file has the same solution in Python 3, with the same steps. You can 
 **Stack** (last in, first out):
 - Brackets: push each opening bracket. Each closing bracket must match the top of the stack.
 - Min stack: each item keeps the minimum at its level. After a pop, the new top item has the correct minimum. O(1) for each call.
+- Next warmer or larger value (monotonic stack): push the index of each waiting item. While the new item is larger than the top item, pop the top `d` and write `answer[d] = i - d`. Then push `i`. O(n).
 - With a `top` index: `top` is the number of items. The top item is at `top - 1`. The next free slot is `top`.
 
 **Anagram key** (the same letters in any order):
@@ -164,6 +166,7 @@ Each `.py` file has the same solution in Python 3, with the same steps. You can 
 | top k, the k most frequent, the k largest, the k-th largest | a min-heap with a maximum of k items, or buckets by count |
 | queries that change one position, then a count for the full array | running count: change only the pairs next to the position |
 | the minimum in O(1) after each push and pop | min stack: each item keeps the minimum at its level |
+| the next warmer day, the next larger value, how many days until | monotonic stack: push the index; a larger value pops the waiting items |
 
 ## Java rules to remember
 
@@ -234,6 +237,8 @@ Each `.py` file has the same solution in Python 3, with the same steps. You can 
 - `list.set(i, x)` changes an item that exists. `list.add(x)` adds an item at the end. `set` with `i == list.size()` throws an exception.
 - If `top` is the number of items, the top item is at `top - 1`, and the next free slot is `top`.
 - `new Integer(x)` is deprecated. Write `list.add(x)`. Java changes the `int` into an `Integer` automatically.
+- `Stack` is an old class, and it is slow. Use `ArrayDeque` (`push`, `pop`, `peek`, `isEmpty`).
+- `pop()` returns the item that it removes. Write `int day = stack.pop();`. You do not need `peek()` before `pop()`.
 
 ## Java → Python notes
 
@@ -278,6 +283,7 @@ Each `.py` file does the same steps as its `.java` file. These are the differenc
 - [ ] 560 Subarray Sum Equals K: solve it again from an empty editor. Explain why the code looks for `key - k`.
 - [ ] 2672 Number of Adjacent Elements With the Same Color: solve it again from an empty editor. Test a query that paints the same color again.
 - [ ] 155 Min Stack: write the version with two `int[]` arrays and one `top` index. Test: pop to empty, then push.
+- [ ] 739 Daily Temperatures: write the `int[]` stack version. Then solve 496 Next Greater Element I with the same stack.
 - [ ] Solve 3 problems again from an empty editor after some days (1 / 3: 206 Reverse Linked List ✓).
 
 ## How I practice

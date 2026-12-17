@@ -93,21 +93,24 @@ Problems: 2, 19, 21, 206. Family: [linked-list](linked-list/).
 
 ## Stack
 
-Problems: 20, 155. Family: [stack](stack/).
+Problems: 20, 155, 739. Family: [stack](stack/).
 
-**Use a stack when the newest open item must close first. To give the minimum in O(1), each item keeps the minimum at its level.**
+**Use a stack when an item waits for a later item that answers it, and the newest waiting item gets its answer first. To give the minimum in O(1), each item keeps the minimum at its level.**
 
 | The question | Do this |
 |---|---|
 | Are the brackets valid? (20) | Push each opening bracket. Each closing bracket must match the top of the stack. If the stack is empty or the top is incorrect, return `false`. At the end, the stack must be empty. |
 | Give the minimum of the stack in O(1) (155) | Push the value and the minimum at its level: `min(value, the minimum below)`. After a pop, the new top item has the correct minimum. |
+| How many days until a warmer day? (739) | Push the index of each day. While today is warmer than the day on top, pop that day `d` and write `answer[d] = i - d`. Then push today. |
 
 - A string with an odd length is never valid (20).
 - With an array or a list and a `top` index, `top` is the number of items. The top item is at `top - 1`. The next free slot is `top` (155).
+- If the answer is a distance, push the index, not the value (739).
 
 **Takeaways:**
 - **20. Valid Parentheses:** Push each opening bracket. Each closing bracket must match the top of the stack.
 - **155. Min Stack:** Each item keeps the minimum at its level. After a pop, the new top item has the correct minimum.
+- **739. Daily Temperatures:** The stack holds the days that still wait. When a warmer day comes, pop each colder day `d` and write `answer[d] = i - d`.
 
 ## Backtracking
 
