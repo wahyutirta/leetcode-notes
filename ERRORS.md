@@ -1,6 +1,6 @@
 # Errors by cause
 
-This page groups the errors from the "Errors that I made" lists of all families by their cause. It has 177 errors from 30 problems. The number in front of each error is the problem. For the full text, open the problem in its family.
+This page groups the errors from the "Errors that I made" lists of all families by their cause. It has 185 errors from 31 problems. The number in front of each error is the problem. For the full text, open the problem in its family.
 
 Use this page to find the errors that come back. Before you submit, examine your code for the causes at the top of the table.
 
@@ -10,16 +10,16 @@ Use this page to find the errors that come back. Before you submit, examine your
 |---|---|---|---|
 | [Wrong rule in the method](#wrong-rule-in-the-method) | 36 | 2, 3, 4, 6, 7, 9, 12, 13, 14, 15, 17, 18, 22, 28, 206, 347, 560, 2672 | Before you write code, write the rule in one sentence. Trace it on paper with a small example and with an unusual example. |
 | [Wrong value kept or returned](#wrong-value-kept-or-returned) | 20 | 1, 2, 4, 5, 8, 9, 14, 16, 26, 27, 28, 206, 560, 2672 | Before you write the loop, write what the method returns. At the end, examine that the `return` uses that variable. |
-| [Java syntax and library](#java-syntax-and-library) | 25 | 2, 3, 6, 7, 8, 13, 17, 22, 28, 49, 347, 560 | Keep the Java rules in the main README near you. Compile often, with small steps. |
-| [Off by one: indices, limits and counts](#off-by-one-indices-limits-and-counts) | 17 | 1, 5, 6, 9, 18, 19, 22, 26, 35, 49, 206, 347, 560, 2672 | Write what each index means ("the next empty position", "the node before the target"). Test the smallest input and the last index. |
-| [Empty, null and edge inputs](#empty-null-and-edge-inputs) | 16 | 2, 3, 6, 7, 17, 19, 20, 35, 347, 560, 2672 | Test these inputs each time: empty, one item, two items, the first item removed, negative numbers. |
+| [Java syntax and library](#java-syntax-and-library) | 26 | 2, 3, 6, 7, 8, 13, 17, 22, 28, 49, 155, 347, 560 | Keep the Java rules in the main README near you. Compile often, with small steps. |
+| [Off by one: indices, limits and counts](#off-by-one-indices-limits-and-counts) | 20 | 1, 5, 6, 9, 18, 19, 22, 26, 35, 49, 155, 206, 347, 560, 2672 | Write what each index means ("the next empty position", "the node before the target"). Test the smallest input and the last index. |
+| [Empty, null and edge inputs](#empty-null-and-edge-inputs) | 17 | 2, 3, 6, 7, 17, 19, 20, 35, 155, 347, 560, 2672 | Test these inputs each time: empty, one item, two items, the first item removed, negative numbers. |
 | [The int range and overflow](#the-int-range-and-overflow) | 11 | 7, 8, 9, 16, 18, 242 | Find the largest possible value. Examine the range before the multiplication, or calculate in a `long`. Cast the first value. |
 | [Wrong order of steps](#wrong-order-of-steps) | 11 | 4, 5, 21, 22, 26, 28, 206, 560 | Write the steps of one pass as a numbered list. Ask for each step: "Which value does the next step need?" |
-| [Types and casts](#types-and-casts) | 12 | 1, 7, 8, 17, 242, 347 | Know the type of each expression. `char + int` is an `int`. A cast applies only to the value immediately after it. |
+| [Types and casts](#types-and-casts) | 13 | 1, 7, 8, 17, 155, 242, 347 | Know the type of each expression. `char + int` is an `int`. A cast applies only to the value immediately after it. |
 | [Objects, not values](#objects-not-values) | 9 | 3, 6, 20, 22, 28, 49, 560 | Use `.equals()` for `String` and `Integer`. Use `Arrays.toString` and `Arrays.equals` for arrays. |
 | [Arithmetic with / and %](#arithmetic-with--and-) | 6 | 2, 4, 7, 9, 12 | `% 10` gives the last digit. `/ 10` removes it. `int / int` removes the fraction. `%` on a negative number is negative. |
 | [Loops that do not stop or do not start](#loops-that-do-not-stop-or-do-not-start) | 6 | 3, 6, 12, 14, 18 | For each loop, find the line that moves it to the end. In a `while` loop, `continue` skips the update at the bottom. |
-| [Too slow](#too-slow) | 8 | 3, 15, 49, 560, 2672 | Calculate the number of steps for the largest input before you write the code. |
+| [Too slow](#too-slow) | 10 | 3, 15, 49, 155, 560, 2672 | Calculate the number of steps for the largest input before you write the code. |
 
 ## Check before you submit
 
@@ -122,6 +122,7 @@ The code did not compile, or a library method did not do what I expected.
 - **22:** A method cannot be inside another method, and it cannot use the local variables of another method.
 - **28:** If you declare `j` in the inner `for`, you cannot examine it after the loop.
 - **49:** `new ArrayList<>({x})` is not Java. Use `new ArrayList<>(List.of(x))`.
+- **155:** `int minVal = ...` in the constructor made a new local variable. The field stayed 0. Remove the type.
 - **347:** The `;` was inside the parentheses of `new PriorityQueue<>(...)`, and the `;` after `)` was missing.
 - **347:** `heap.size` without `()`. `size()` is a method.
 - **347:** `heap.pool()` is not a method. The name is `poll()`.
@@ -151,6 +152,9 @@ An index, a loop limit or a count was one step too large or too small.
 - **35:** An index in a slice starts at the start of the slice. Add `middle` only for the right slice.
 - **35:** The code examines `nums[middle - 1]`. Thus, the index is `middle - 1`, not `middle`.
 - **49:** `new char[(int) 'a']` made 97 slots, not 26.
+- **155:** `topPosition` had two meanings: the index of the top item, and the number of items. Give each index one meaning.
+- **155:** A push after a pop wrote over the top item. `set` used the index of the top item, not the next free slot.
+- **155:** I thought that each index needs `- 1`, because indices start at 0. Only the top item is at `topPosition - 1`. The next free slot is `topPosition`.
 - **206:** `while (next.next != null)` stopped two nodes too early. Do the loop while `curr != null`.
 - **347:** `size() > k + 1` kept k + 1 numbers in the heap. Use `size() > k`.
 - **560:** The outer loop `i < nums.length - 1` did not start a subarray at the last index.
@@ -174,6 +178,7 @@ The method worked for normal input, but not for an empty input, one item, the he
 - **20:** If opening brackets remain at the end, the string is not valid.
 - **35:** The left slice of `[1, 3]` with target `0` is empty, and `nums[-1]` crashed. An empty slice means "insert at 0".
 - **35:** With one number, `middle - 1` was `-1`. Only `0` and `1` are possible results.
+- **155:** A pop of the last item called `storage.get(-1)` and crashed. When the stack becomes empty, set `minVal` back to `Integer.MAX_VALUE`.
 - **347:** I removed the loop with the `add`. The heap was empty, and `poll()` gave `null`.
 - **560:** `mapSum.get(k).size()` threw `NullPointerException` when no subarray had the sum `k`.
 - **560:** The map did not start with `0 → 1`. A subarray that starts at index 0 was lost.
@@ -228,6 +233,7 @@ Java changed a type in a way that I did not expect, or a cast was missing or inc
 - **8:** A `char` is a number code. `c - '0'` gives the value of a digit.
 - **17:** Generic types need objects. Use `Map<Character, ...>`, not `Map<char, ...>`.
 - **17:** A `char[]` is not a `List<Character>`. Java does not change one into the other.
+- **155:** I asked what happens if the minimum is `null`. An `int` cannot be `null`. An `int` field starts at 0, and 0 is not a correct first minimum.
 - **242:** `chars[i] = chars[i] + 1` on a `char[]` gives "possible lossy conversion". Use `chars[i]++`.
 - **242:** A `char` count is a character code. Codes 0 to 31 are invisible when you print them.
 - **242:** `Arrays.toString` on a `char[]` shows characters, not numbers. Use an `int[]`.
@@ -286,6 +292,8 @@ The result was correct, but the method did too much work.
 - **3:** `s.contains(c)` examines all of the input, not only the window.
 - **15:** 3 nested loops are O(n³). This is too slow for n = 3,000.
 - **49:** I compared each word with each group key: 50 million comparisons. Make a key from each word, and let the map find it.
+- **155:** I wanted to make a new array for each push and each pop: O(n) for each call. Keep one list and a `top` index: O(1).
+- **155:** `printf` in `pop` in the submission. Remove the debug output before you submit.
 - **560:** I stored each prefix as a copied list: O(n²) or more. The problem asks only for the number.
 - **560:** A map of the sums of all subarrays: n² / 2 map operations. One `count` for the sum `k` is sufficient.
 - **2672:** I asked if I must walk to the ends of the array for each query: O(n · q). Only the two neighbors can change.
