@@ -1,0 +1,59 @@
+class Solution {
+    public int[] colorTheArray(int n, int[][] queries) {
+        int[] colorArray = new int[n];
+        int lenQueries = queries.length;
+        int[] resArray = new int[lenQueries];
+
+        // one count for the full array. It stays between queries.
+        int pairs = 0;
+
+        for (int i = 0; i < lenQueries; i++) {
+            int[] query = queries[i];
+            int colorVal = query[1];
+            int colorPos = query[0];
+            // the same color again: no pair changes
+            if (colorVal == colorArray[colorPos]) {
+                resArray[i] = pairs;
+                continue;
+            }
+            // 1. before the paint: take away the old pairs
+            pairs = pairs + numOfBrokenColor(colorArray, colorPos, colorVal);
+            // 2. paint
+            colorArray[colorPos] = colorVal;
+
+            if (colorVal == 0) {
+                resArray[i] = pairs;
+                continue;
+            }
+            // 3. after the paint: add the new pairs
+            if (colorPos > 0 && colorArray[colorPos - 1] == colorVal) {
+                pairs = pairs + 1;
+            }
+            if (colorPos <= (colorArray.length - 2) && colorArray[colorPos + 1] == colorVal) {
+                pairs = pairs + 1;
+            }
+            resArray[i] = pairs;
+        }
+
+        return resArray;
+    }
+
+    // returns 0, -1 or -2: the old pairs that the paint breaks
+    public int numOfBrokenColor(int[] colors, int position, int newColor) {
+        int broken = 0;
+        int oldColor = colors[position];
+        // 0 is not a color: it is not in a pair
+        if (colors[position] == 0) {
+            return 0;
+        }
+        if (position > 0 && oldColor == colors[position - 1] && oldColor != newColor) {
+            broken = broken - 1;
+        }
+        if (position <= (colors.length - 2) && oldColor == colors[position + 1] && oldColor != newColor) {
+            broken = broken - 1;
+        }
+
+        return broken;
+
+    }
+}
