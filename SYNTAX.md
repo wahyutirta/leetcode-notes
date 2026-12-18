@@ -52,6 +52,7 @@ The numbers in the tables are the problems that use the syntax. The column "Pyth
 | `Arrays.sort(nums)` | `nums.sort()` or `sorted(nums)` | 15, 16, 18, 49 | `nums.sort()` returns `None`. Thus, `x = nums.sort()` makes `x` `None`. `sorted(s)` on a string gives a list: use `"".join(sorted(s))`. |
 | `Arrays.toString(count)` | `str(count)`, or `tuple(count)` as a key | 242 | A `list` cannot be a `dict` key (`TypeError: unhashable`). Use `tuple(count)`. |
 | `Arrays.copyOfRange(nums, a, b)` | `nums[a:b]` | 35 | The slice also makes a copy. |
+| `Arrays.fill(result, -1)` | `result = [-1] * n` | 503 | `[-1] * n` is correct for numbers. For a list of lists, use `[[] for _ in range(n)]`. |
 | `nums[i]` after the end | `nums[i]` after the end | — | `IndexError`. But `nums[-1]` gives the **last** item, without an error. |
 
 ### Maps
@@ -82,8 +83,8 @@ The numbers in the tables are the problems that use the syntax. The column "Pyth
 |---|---|---|---|
 | `while (node != null)` | `while node is not None:` | 2, 19, 21, 206 | `node.next` on `None` is an `AttributeError` (Java: `NullPointerException`). |
 | `ListNode dummy = new ListNode(0);` | `dummy = ListNode(0)` | 19 | No `new`. |
-| `stack.push(c)`, `stack.pop()`, `stack.peek()` | `stack.append(c)`, `stack.pop()`, `stack[-1]` | 20, 739 | `pop()` on an empty list is an `IndexError`. Examine `if not stack` first. |
-| `while (!s.isEmpty() && t[s.peek()] < t[i])` | `while stack and t[stack[-1]] < t[i]:` | 739 | `stack[-1]` on an empty list is an `IndexError`. Put `stack and` first. |
+| `stack.push(c)`, `stack.pop()`, `stack.peek()` | `stack.append(c)`, `stack.pop()`, `stack[-1]` | 20, 503, 739 | `pop()` on an empty list is an `IndexError`. Examine `if not stack` first. |
+| `while (!s.isEmpty() && t[s.peek()] < t[i])` | `while stack and t[stack[-1]] < t[i]:` | 503, 739 | `stack[-1]` on an empty list is an `IndexError`. Put `stack and` first. |
 
 ### Heap
 
@@ -147,6 +148,7 @@ The numbers in the tables are the problems that use the syntax. The column "Pyth
 | 560 | `if (val)` with an `Integer` | `if (val != null)` | `if val is not None:` | `if val:` is also false for `0`. |
 | 560 | `mapSum.put(key, )` | `mapSum.put(key, mapSum.getOrDefault(key, 0) + 1)` | `d[key] = d.get(key, 0) + 1` | — |
 | 560 | `mapSum.put(key, row.add(x))` | `row.add(x);`, then `mapSum.put(key, row);` | `row.append(x)`, then `d[key] = row` | `append` returns `None`. |
+| 503 | a `}` missing after the `while` body | close each block with `}` | the indentation ends the block | Python has no braces. A wrong indentation puts a line in the wrong block, without an error. |
 
 ## 3. Python checklist
 

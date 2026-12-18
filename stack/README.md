@@ -9,10 +9,12 @@
 | Are the brackets valid? (20) | Push each opening bracket. Each closing bracket must match the top of the stack. If the stack is empty or the top is incorrect, return `false`. At the end, the stack must be empty. |
 | Give the minimum of the stack in O(1) (155) | Push the value and the minimum at its level: `min(value, the minimum below)`. After a pop, the new top item has the correct minimum. |
 | How many days until a warmer day? (739) | Push the index of each day. While today is warmer than the day on top, pop that day `d` and write `answer[d] = i - d`. Then push today. |
+| The next greater number in a circular array (503) | Walk two rounds with `i % n`. Push only in round 1. The items that stay in the stack get −1. |
 
 - A string with an odd length is never valid (20).
 - With an array or a list and a `top` index, `top` is the number of items. The top item is at `top - 1`. The next free slot is `top` (155).
 - If the answer is a distance, push the index, not the value (739).
+- Fill the result with the "not found" value before the loop. Then the loop only writes the answers that it finds (503).
 
 ## General solution
 
@@ -58,7 +60,27 @@ day 3 (72)  pop 2: answer[2] = 3 - 2 = 1
 answer = [0, 2, 1, 0]
 ```
 
-Other problems with a stack: 150 Evaluate Reverse Polish Notation, 496 Next Greater Element I and 503 Next Greater Element II (monotonic stack).
+**Next greater number in a circular array** (503):
+- Walk two rounds: `i` from 0 to `2n − 1`, and the index is `i % n`. In round 2, each item sees the items before it. Thus, each item sees all other items.
+- Push only in round 1. Round 2 only answers the items that still wait.
+- Fill `result` with −1 before the loop. The items that stay in the stack keep −1.
+
+**The loop for a monotonic stack** (739, 503):
+
+```text
+fill answer with the "not found" value
+for each item i:
+    while the stack is not empty AND item i answers the top item:
+        answer[top] = ...        (739: i - top, 503: nums[i])
+        pop
+    push i                       (503: only in round 1)
+the items that stay in the stack keep the "not found" value
+```
+
+- Put all the rules for a pop in the `while` condition. Then each pass of the `while` loop pops one item, and the loop always stops.
+- "Not found" is not known inside the loop. An item is "not found" only if it is still in the stack after the loop.
+
+Other problems with a stack: 150 Evaluate Reverse Polish Notation, 496 Next Greater Element I (monotonic stack).
 
 ---
 
@@ -160,6 +182,76 @@ top       [-2,-2] [0,-2] [5,-2]        3            -2      5
 - `ArrayDeque<int[]>` with `push(new int[]{value, min})`, `pop()` and `peek()` needs no index.
 
 **Next step:** Solve 155 again from an empty editor with two `int[]` arrays and one `top` index. Test: pop to empty, then push.
+
+## 503. Next Greater Element II (Medium) — `0503-next-greater-element-ii.java` · `0503-next-greater-element-ii.py`
+
+**Takeaway:** Walk the array two times with `i % n`. Push only in round 1. Round 2 only answers. The items that stay in the stack have no greater number: −1.
+
+https://leetcode.com/problems/next-greater-element-ii/
+
+**The problem in short:** The array is circular: after the last item, the first item comes again. For each item, give the first greater number after it, in this circular order. If there is no greater number, give −1. There are a maximum of 10,000 items.
+
+**Method (monotonic stack, two rounds):**
+1. Fill `result` with −1 ("not found").
+2. Walk `i` from 0 to `2n − 1`. The index is `i % n`.
+3. While the stack is not empty and the current value is greater than the value on top, the top item gets the answer: `result[top] = nums[i % n]`. Pop it.
+4. In round 1 (`i < n`), push `i`. Round 2 only answers the items that still wait.
+5. The items that stay in the stack keep −1.
+
+**Visualization:** the LeetCode example `[1, 2, 3, 4, 3]`. The stack shows `index(value)`.
+
+```text
+i   i % n  value  pops: result[d] = value   stack after
+round 1: push
+0   0      1      —                         0(1)
+1   1      2      d=0: 2                    1(2)
+2   2      3      d=1: 3                    2(3)
+3   3      4      d=2: 4                    3(4)
+4   4      3      —                         3(4) 4(3)
+round 2: no push
+5   0      1      —                         3(4) 4(3)
+6   1      2      —                         3(4) 4(3)
+7   2      3      — (3 is not greater)      3(4) 4(3)
+8   3      4      d=4: 4                    3(4)
+9   4      3      —                         3(4)
+end: index 3 stays in the stack: −1
+result = [2, 3, 4, -1, 4]
+```
+
+- Index 4 (value 3) gets its answer only in round 2. The 4 at index 3 comes after it in the circular order.
+- Index 3 (value 4) is the largest value. No item answers it, thus it keeps −1.
+
+**Complexity:** O(n) time: 2n steps, and each index goes into the stack one time and comes out a maximum of one time. O(n) space for the stack.
+
+**Errors that I made:**
+- I thought that 739 skips the day or stops the loop when no warmer day comes. It does neither: the day stays in the stack, and its answer stays 0.
+- I thought that each `i` needs an inner loop of 2n steps. That is O(n²). One loop of 2n steps in total is sufficient, with `i % n` as the index.
+- My first version gave the answer to the wrong item: the current item got the value from the stack. The item that waits on the stack gets the answer: `result[top] = nums[i % n]`. `[1, 2, 1]` gave `[0, 0, 2]`, not `[2, -1, 2]`.
+- An `if` popped only one item. Use a `while` loop, as in 739.
+- `result` started at 0. "Not found" is −1.
+- A `}` was missing after the `while` body. The `push` went into the `while` loop, and the file did not compile.
+- `while (!stackPos.empty())` with an `if` inside: when the `if` was false, nothing popped, and the loop never stopped. This came back in three versions. Put the comparison in the `while` condition.
+- I wrote the value from the stack, not the greater current value.
+- I tried to find "not found" inside the loop with an `else if`: `valFromArr == 0`, then `i == 2 * top`, then `i == 2 * top - 1`. 0 is a normal value, and inside the loop you cannot know "not found" yet. An item is "not found" if it is still in the stack after the loop.
+- My code also pushed in round 2. With −1 written after the loop, the second copies got −1 over correct answers: `[1, 2, 1]` gave `[2, -1, -1]`. Push only in round 1.
+- `for (int i = 0; i < stackPos.size(); i++)` with a `pop` inside stopped in the middle: `size()` gets smaller while `i` gets bigger. With `[1, 1, 1, 1, 1]`, 2 items did not get −1. Use `while (!stackPos.empty())`.
+- `printf` in the loop: 30 tests of n = 10,000 took 1515 ms. Without it, they took 74 ms.
+
+**Traps:**
+- The answer is the greater **number**, not the distance (739 gives the distance).
+- An equal value is not greater: use `<`, not `<=`.
+- The largest value always gets −1. If all values are equal, all answers are −1. One item gets −1.
+- 0 and negative numbers are normal values. Do not use 0 as a sign for "not found".
+- In round 1, `push(i)` and `push(i % n)` are the same, because `i < n`.
+
+**Improvements:**
+- Use an `int[]` of size n as the stack, with a `top` index (155). 30 tests of n = 10,000 took 74 ms with `Stack<Integer>`, and 18 ms with an `int[]`.
+- `int d = stackPos.pop(); result[d] = valFromArr;` replaces `peek()` and `pop()`.
+- `.intValue()` is not necessary.
+- Read `nums[i % n]` one time, before the `while` loop.
+- Without `Arrays.fill`: after the loop, pop each index that stays in the stack and write −1. This works only if round 2 does not push.
+
+**Next step:** Solve 503 again from an empty editor with an `int[]` stack. Before you write each loop, answer the questions of the loop checklist in [How I practice](../README.md#how-i-practice). Use [What to loop](../README.md#what-to-loop) for the first question.
 
 ## 739. Daily Temperatures (Medium) — `0739-daily-temperatures.java` · `0739-daily-temperatures.py`
 

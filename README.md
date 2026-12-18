@@ -44,7 +44,7 @@ Each `.py` file has the same solution in Python 3, with the same steps. You can 
 | [sliding-window](sliding-window/) | a window that moves forward on a subarray or a substring | 3, 28 |
 | [binary-search](binary-search/) | make the search range half as large in each step | 35 |
 | [linked-list](linked-list/) | order of pointer updates, dummy node, reverse, two pointers | 2, 19, 21, 206 |
-| [stack](stack/) | last in, first out; each item can keep the minimum at its level; a monotonic stack for the next larger value | 20, 155, 739 |
+| [stack](stack/) | last in, first out; each item can keep the minimum at its level; a monotonic stack for the next larger value | 20, 155, 503, 739 |
 | [backtracking](backtracking/) | make each partial result one step longer, for all choices | 17, 22 |
 | [math-and-simulation](math-and-simulation/) | digits with `/` and `%`, the `int` range, carry, cycles, symbol rules | 6, 7, 8, 12, 13 |
 | [arrays-and-strings](arrays-and-strings/) | scan the input directly, and keep the answer so far | 14 |
@@ -88,6 +88,7 @@ Each `.py` file has the same solution in Python 3, with the same steps. You can 
 | 206 | Reverse Linked List | Easy | [linked-list](linked-list/) | bookmark, turn, move `prev`, move `curr` |
 | 242 | Valid Anagram | Easy | [anagram](anagram/) | equal keys: the letter counts as text (`Arrays.toString`) |
 | 347 | Top K Frequent Elements | Medium | [top-k](top-k/) | count, then buckets by count (the count is the index); read from the highest bucket |
+| 503 | Next Greater Element II | Medium | [stack](stack/) | monotonic stack, two rounds with `i % n`; push only in round 1; fill −1 first |
 | 560 | Subarray Sum Equals K | Medium | [prefix-sum](prefix-sum/) | store each balance; at each index, look for `key - k` |
 | 739 | Daily Temperatures | Medium | [stack](stack/) | a stack of the days that wait; a warmer day pops them: `answer[d] = i - d` |
 | 2672 | Number of Adjacent Elements With the Same Color | Medium | [running-count](running-count/) | keep one count; take away the old pairs, paint, then add the new pairs |
@@ -128,6 +129,7 @@ Each `.py` file has the same solution in Python 3, with the same steps. You can 
 - Brackets: push each opening bracket. Each closing bracket must match the top of the stack.
 - Min stack: each item keeps the minimum at its level. After a pop, the new top item has the correct minimum. O(1) for each call.
 - Next warmer or larger value (monotonic stack): push the index of each waiting item. While the new item is larger than the top item, pop the top `d` and write `answer[d] = i - d`. Then push `i`. O(n).
+- Circular array (503): walk two rounds with `i % n`. Push only in round 1. Fill the result with −1 before the loop.
 - With a `top` index: `top` is the number of items. The top item is at `top - 1`. The next free slot is `top`.
 
 **Anagram key** (the same letters in any order):
@@ -167,6 +169,62 @@ Each `.py` file has the same solution in Python 3, with the same steps. You can 
 | queries that change one position, then a count for the full array | running count: change only the pairs next to the position |
 | the minimum in O(1) after each push and pop | min stack: each item keeps the minimum at its level |
 | the next warmer day, the next larger value, how many days until | monotonic stack: push the index; a larger value pops the waiting items |
+| circular array, the next greater number, search circularly | monotonic stack: two rounds with `i % n`; push only in round 1 |
+
+## What to loop
+
+**One question decides the loop: what does one pass handle, and how many of those do you need?**
+
+| Problem | One pass handles | How many you need | Loop |
+|---|---|---|---|
+| Generate Parentheses (22) | one more character for each string | a finished string has 2n characters | `for (int i = 0; i < n * 2; i++)` |
+| Letter Combinations (17) | the letters of one more digit | one pass for each digit | `for (char digit : digits.toCharArray())` |
+| Daily Temperatures (739) | one day | n days | `for (int i = 0; i < n; i++)` |
+| Next Greater Element II (503) | one position of the array written two times ("circular") | 2n positions | `for (int i = 0; i < 2 * n; i++)`, index `i % n` |
+| Same Color queries (2672) | one query | one pass for each query | `for (int i = 0; i < queries.length; i++)` |
+
+**22 step by step** (`n = 2`). Each pass adds `(` or `)` to each string. Then it removes the strings that cannot become valid.
+
+```text
+start            [""]
+pass 1 (i = 0)   ["("]               removed: ")"
+pass 2 (i = 1)   ["((", "()"]
+pass 3 (i = 2)   ["(()", "()("]      removed: "(((", "())"
+pass 4 (i = 3)   ["(())", "()()"]    removed: "(()(", "()(("
+```
+
+After pass 4, each string has 4 characters, and 4 = 2n. With 3 passes, each string has only 3 characters. Thus, the loop runs `n * 2` times.
+
+Use `for` when you know the count before the loop. Use `while` when a condition gives the stop: the pointers meet, the list ends, or the top of the stack is not smaller.
+
+**Keywords in the problem, for all problems:**
+
+| Words in the problem | Loop over | Number of steps, or the stop | Problems |
+|---|---|---|---|
+| `n` pairs of parentheses, all well-formed combinations | rounds: each round adds one character to each partial string | 2n rounds: each result has 2n characters | 22 |
+| digits, all letter combinations | rounds: each round adds the letters of one digit | one round for each digit | 17 |
+| each day, the next warmer day, the next greater element | the items, one time, from the left | n steps | 739 |
+| circular array, search circularly | the items, two times, with the index `i % n` | 2n steps | 503 |
+| queries, the answer after each query | the queries, not the array | one step for each query | 2672 |
+| the number of subarrays, the sum equals k | the end index of the subarray, with a running sum | n steps | 560 |
+| the longest substring, without repeating characters | `right` from 0 to n − 1; `left` moves only forward | n steps for `right` | 3 |
+| the first occurrence of a needle in a haystack | each start position where the needle fits | `n − m + 1` start positions | 28 |
+| sorted, the sum of 3 or 4 numbers | outer loops hold 1 or 2 numbers; two pointers on the numbers after them | the inner loop runs while `left < right` | 15, 16, 18 |
+| two lines, the most water | two pointers from the two ends | while `left < right` | 11 |
+| two sorted arrays, the median | the merge walk to the middle | `(m + n) / 2 + 1` steps | 4 |
+| in place, remove, duplicates | `j` reads each value; `i` writes | n steps for `j` | 26, 27 |
+| sorted, insert position, O(log n) | the search range `low..high` (my code: recursive calls on half slices) | while `low <= high` | 35 |
+| linked list | the nodes | while the node is not `null` (2: also while the carry is not 0) | 2, 19, 21, 206 |
+| the digits of a number, reverse | the digits, with `% 10` and `/ 10` | while digits remain | 7, 9 |
+| integer to Roman | the 4 digit positions: thousands, hundreds, tens, ones | 4 fixed steps: no loop | 12 |
+| a string: Roman symbols, atoi, brackets, anagram | the characters, one time | n steps (8: stop at the first character that is not a digit) | 8, 13, 20, 242 |
+| zigzag, `numRows` | the characters, with `i % cycle` | n steps | 6 |
+| the longest palindromic substring | each center: `(i, i)` and `(i, i + 1)` | n centers; expand while the two ends are equal | 5 |
+| the common prefix of all strings | the strings after the first string | n − 1 strings | 14 |
+| group the words | the words, one time | n words | 49 |
+| the k most frequent | count all items, then read the buckets from the highest count | stop after k items | 347 |
+| two numbers with the sum `target` | the numbers: look for `target - nums[i]` in a map | n steps (my code: all pairs) | 1 |
+| design a class (`MinStack`) | no loop: each method is O(1) | — | 155 |
 
 ## Java rules to remember
 
@@ -239,6 +297,9 @@ Each `.py` file has the same solution in Python 3, with the same steps. You can 
 - `new Integer(x)` is deprecated. Write `list.add(x)`. Java changes the `int` into an `Integer` automatically.
 - `Stack` is an old class, and it is slow. Use `ArrayDeque` (`push`, `pop`, `peek`, `isEmpty`).
 - `pop()` returns the item that it removes. Write `int day = stack.pop();`. You do not need `peek()` before `pop()`.
+- A `for` loop examines its condition again before each pass. `i < stack.size()` reads the new size after each pop, and the loop stops in the middle. To pop all items, use `while (!stack.isEmpty())`.
+- `while (!stack.isEmpty())` with an `if` inside: if the `if` is false, nothing changes, and the loop never stops. Put all the conditions in the `while`.
+- `Arrays.fill(result, -1)` sets all items of an array to one value.
 
 ## Java → Python notes
 
@@ -257,6 +318,7 @@ Each `.py` file does the same steps as its `.java` file. These are the differenc
 - `PriorityQueue` is `heapq`: functions on a normal `list`. It is a min-heap, and it has no comparator. Push a tuple `(count, num)`. For a max-heap, push `(-count, num)`. Python 3.14 also has `heappush_max` and `heappop_max`.
 - `if val:` in Python is false for `None` and also for `0`. To test for a missing key, use `if val is not None:`.
 - A design problem (155) has a class with fields. A Java field is a `self.` field in Python. Set it in `__init__`. Without `self.`, Python makes a local variable, as `int minVal = ...` does in a Java constructor.
+- `Arrays.fill(result, -1)` is `result = [-1] * n` in Python.
 
 ## Problems to do again
 
@@ -284,6 +346,7 @@ Each `.py` file does the same steps as its `.java` file. These are the differenc
 - [ ] 2672 Number of Adjacent Elements With the Same Color: solve it again from an empty editor. Test a query that paints the same color again.
 - [ ] 155 Min Stack: write the version with two `int[]` arrays and one `top` index. Test: pop to empty, then push.
 - [ ] 739 Daily Temperatures: write the `int[]` stack version. Then solve 496 Next Greater Element I with the same stack.
+- [ ] 503 Next Greater Element II: write the `int[]` stack version. Answer the loop checklist before you write each loop.
 - [ ] Solve 3 problems again from an empty editor after some days (1 / 3: 206 Reverse Linked List ✓).
 
 ## How I practice
@@ -293,3 +356,11 @@ Each `.py` file does the same steps as its `.java` file. These are the differenc
 3. Before you write code, write one sentence that tells what each pointer or variable **means**.
 4. Make test cases: an empty input, one element, all elements the same, duplicates, and the largest values.
 5. Set a time limit. Work for 15–20 minutes before you ask for help.
+6. **Loop checklist.** Before you write a loop, answer these 5 questions:
+   - What does one pass handle, and how many of those do I need? See [What to loop](#what-to-loop).
+   - What does one pass do? Write it in one sentence.
+   - Which line makes the loop stop? Each pass of a `while` loop must change a value that its condition reads. For a stack, that is a pop.
+   - Does the body change a value that the condition reads? `i < stack.size()` with a pop inside stops in the middle.
+   - What happens to the items that the loop never answers? Fill them before the loop, or after the loop.
+
+   Then trace the loop on 3 small inputs: one item, all items equal, and an input with a "not found" answer.
