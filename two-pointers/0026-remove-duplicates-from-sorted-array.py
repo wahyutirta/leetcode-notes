@@ -1,3 +1,21 @@
+# 26. Remove Duplicates from Sorted Array (Easy)
+# https://leetcode.com/problems/remove-duplicates-from-sorted-array/
+#
+# Problem (in my words):
+#   I get a sorted array nums. In place, I keep one copy of each value at
+#   the start of nums, in the same order. I return k, the number of values
+#   that I keep.
+#   Example: [1,1,2] -> 2, nums starts with [1,2]
+#   Example: [0,0,1,1,1,2,2,3,3,4] -> 5, nums starts with [0,1,2,3,4]
+#   Limits: 1 <= nums.length <= 3 * 10^4
+#           -100 <= nums[i] <= 100
+#           nums is sorted
+#
+# Keywords -> what to loop:
+#   "in place"  -> one pointer (j) reads each value, and one pointer (i)
+#                  writes the values that I keep.
+#   "sorted"    -> a duplicate is always next to its copy.
+
 # 26. Remove Duplicates from Sorted Array: Python version of 0026-remove-duplicates-from-sorted-array.java (same approach)
 from typing import List
 

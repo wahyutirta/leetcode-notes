@@ -1,3 +1,23 @@
+# 35. Search Insert Position (Easy)
+# https://leetcode.com/problems/search-insert-position/
+#
+# Problem (in my words):
+#   I get a sorted array of different numbers and a target. I return the
+#   index of target. If it is not there, I return the index where it must
+#   go to keep the order.
+#   Example: [1,3,5,6], target = 5 -> 2
+#   Example: [1,3,5,6], target = 2 -> 1
+#   Example: [1,3,5,6], target = 7 -> 4
+#   Limits: 1 <= nums.length <= 10^4
+#           -10^4 <= nums[i], target <= 10^4
+#           nums is sorted, and all values are different
+#           LeetCode asks for O(log n)
+#
+# Keywords -> what to loop:
+#   "sorted", "O(log n)"  -> binary search.
+#   "insert position"     -> I cut the range in half until it is empty. Then low is
+#                            the answer.
+
 # 35. Search Insert Position: Python version of 0035-search-insert-position.java (same approach)
 from typing import List
 

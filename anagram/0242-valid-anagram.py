@@ -1,3 +1,18 @@
+# 242. Valid Anagram (Easy)
+# https://leetcode.com/problems/valid-anagram/
+#
+# Problem (in my words):
+#   I get two strings s and t. I return true if t has the same letters as s,
+#   the same number of times.
+#   Example: "anagram", "nagaram" -> true
+#   Example: "rat", "car" -> false
+#   Limits: 1 <= s.length, t.length <= 5 * 10^4
+#           lowercase letters
+#
+# Keywords -> what to loop:
+#   "anagram"       -> I read each character one time, and I count the letters.
+#   "same letters"  -> I compare the two counts.
+
 # 242. Valid Anagram: Python version of 0242-valid-anagram.java (same approach)
 
 

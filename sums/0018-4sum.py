@@ -1,3 +1,21 @@
+# 18. 4Sum (Medium)
+# https://leetcode.com/problems/4sum/
+#
+# Problem (in my words):
+#   I get an array nums and a number target. I return all sets of four
+#   numbers (at four different indices) with the sum target. The result must
+#   not have the same set two times.
+#   Example: [1,0,-1,0,-2,2], target = 0 -> [[-2,-1,1,2],[-2,0,0,2],[-1,0,0,1]]
+#   Example: [2,2,2,2,2], target = 8 -> [[2,2,2,2]]
+#   Limits: 1 <= nums.length <= 200
+#           -10^9 <= nums[i] <= 10^9, -10^9 <= target <= 10^9
+#
+# Keywords -> what to loop:
+#   "sum of 4 numbers"    -> I sort. I hold 2 numbers. Then two pointers walk until
+#                            they meet.
+#   "10^9" in the limits  -> the sum of 4 numbers can be too large for an int:
+#                            use long.
+
 # 18. 4Sum: Python version of 0018-4sum.java (same approach)
 from typing import List
 

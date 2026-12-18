@@ -1,3 +1,23 @@
+/*
+ * 16. 3Sum Closest (Medium)
+ * https://leetcode.com/problems/3sum-closest/
+ *
+ * Problem (in my words):
+ *   I get an array nums and a number target. I choose three numbers at three
+ *   different indices. I return the sum that is nearest to target. Only one
+ *   answer exists.
+ *   Example: [-1,2,1,-4], target = 1 -> 2
+ *   Example: [0,0,0], target = 1 -> 0
+ *   Limits: 3 <= nums.length <= 500
+ *           -1000 <= nums[i] <= 1000
+ *           -10^4 <= target <= 10^4
+ *
+ * Keywords -> what to loop:
+ *   "sum of 3 numbers"  -> I sort. I hold 1 number. Then two pointers walk until
+ *                          they meet.
+ *   "closest"           -> I keep the sum with the smallest distance to target.
+ */
+
 import java.util.*;
 
 class Solution {

@@ -1,3 +1,20 @@
+/*
+ * 155. Min Stack (Medium)
+ * https://leetcode.com/problems/min-stack/
+ *
+ * Problem (in my words):
+ *   I make a stack class with push, pop, top and getMin. Each method must be
+ *   O(1). getMin gives the smallest value in the stack.
+ *   Example: push(-2), push(0), push(-3), getMin() -> -3, pop(), top() -> 0, getMin() -> -2
+ *   Limits: -2^31 <= val <= 2^31 - 1
+ *           pop, top and getMin are called only when the stack is not empty
+ *           a maximum of 3 * 10^4 calls
+ *
+ * Keywords -> what to loop:
+ *   "design a class"  -> no loop: each method does one small step.
+ *   "getMin in O(1)"  -> each item keeps the minimum at its level.
+ */
+
 class MinStack {
     // each row is [value, minimum at this level]
     List<List<Integer>> storage;

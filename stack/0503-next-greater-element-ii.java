@@ -1,3 +1,22 @@
+/*
+ * 503. Next Greater Element II (Medium)
+ * https://leetcode.com/problems/next-greater-element-ii/
+ *
+ * Problem (in my words):
+ *   The array is circular: after the last item, the first item comes again.
+ *   For each item, I return the first greater number after it, in this
+ *   circular order. If there is none, I return -1.
+ *   Example: [1,2,1] -> [2,-1,2]
+ *   Example: [1,2,3,4,3] -> [2,3,4,-1,4]
+ *   Limits: 1 <= nums.length <= 10^4
+ *           -10^9 <= nums[i] <= 10^9
+ *
+ * Keywords -> what to loop:
+ *   "circular"      -> I walk around the array two times: 2n steps, with i % n.
+ *   "next greater"  -> a stack of the items that still wait. A while loop pops
+ *                      until the top is not smaller.
+ */
+
 class Solution {
     public int[] nextGreaterElements(int[] nums) {
         int[] result = new int[nums.length];

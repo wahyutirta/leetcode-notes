@@ -1,3 +1,22 @@
+# 560. Subarray Sum Equals K (Medium)
+# https://leetcode.com/problems/subarray-sum-equals-k/
+#
+# Problem (in my words):
+#   I get an array nums and a number k. I return the number of subarrays
+#   with the sum k. A subarray is a part of nums without gaps, with at least
+#   one item.
+#   Example: [1,1,1], k = 2 -> 2
+#   Example: [1,2,3], k = 3 -> 2
+#   Limits: 1 <= nums.length <= 2 * 10^4
+#           -1000 <= nums[i] <= 1000
+#           -10^7 <= k <= 10^7
+#
+# Keywords -> what to loop:
+#   "subarray", "sum equals k"  -> I walk the array one time, and I keep a running sum
+#                                  (the balance).
+#   "-1000" in the limits       -> negative numbers: a sliding window does not work. I
+#                                  look for balance - k in a map.
+
 # 560. Subarray Sum Equals K: Python version of 0560-subarray-sum-equals-k.java (same approach)
 from typing import Dict, List
 

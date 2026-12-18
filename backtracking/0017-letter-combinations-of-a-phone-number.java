@@ -1,3 +1,22 @@
+/*
+ * 17. Letter Combinations of a Phone Number (Medium)
+ * https://leetcode.com/problems/letter-combinations-of-a-phone-number/
+ *
+ * Problem (in my words):
+ *   I get a string of digits from 2 to 9. Each digit has letters, as on a
+ *   phone keypad: 2 = abc, 3 = def, ..., 7 = pqrs, 9 = wxyz. I return all
+ *   strings that the digits can type, in any order.
+ *   Example: "23" -> ["ad","ae","af","bd","be","bf","cd","ce","cf"]
+ *   Example: "2" -> ["a","b","c"]
+ *   Limits: 1 <= digits.length <= 4
+ *           each digit is from 2 to 9
+ *
+ * Keywords -> what to loop:
+ *   "all combinations"  -> I build all answers together, one letter in each round.
+ *   "digits"            -> one round for each digit: an answer has one letter for
+ *                          each digit.
+ */
+
 import java.util.*;
 
 class Solution {

@@ -1,3 +1,21 @@
+# 15. 3Sum (Medium)
+# https://leetcode.com/problems/3sum/
+#
+# Problem (in my words):
+#   I get an array nums. I return all sets of three numbers (at three
+#   different indices) with the sum 0. The result must not have the same
+#   set two times.
+#   Example: [-1,0,1,2,-1,-4] -> [[-1,-1,2],[-1,0,1]]
+#   Example: [0,1,1] -> []
+#   Example: [0,0,0] -> [[0,0,0]]
+#   Limits: 3 <= nums.length <= 3000
+#           -10^5 <= nums[i] <= 10^5
+#
+# Keywords -> what to loop:
+#   "sum of 3 numbers"   -> I sort. I hold 1 number. Then two pointers walk toward
+#                           each other until they meet.
+#   "no duplicate sets"  -> I skip a value that is the same as the value before it.
+
 # 15. 3Sum: Python version of 0015-3sum.java (same approach)
 from typing import List
 

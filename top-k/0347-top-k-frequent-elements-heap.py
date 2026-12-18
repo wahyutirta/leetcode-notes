@@ -1,3 +1,20 @@
+# 347. Top K Frequent Elements (Medium)
+# https://leetcode.com/problems/top-k-frequent-elements/
+#
+# Problem (in my words):
+#   I get an array nums and a number k. I return the k numbers that occur
+#   most often, in any order. Only one answer exists.
+#   Example: [1,1,1,2,2,3], k = 2 -> [1,2]
+#   Example: [1], k = 1 -> [1]
+#   Limits: 1 <= nums.length <= 10^5
+#           -10^4 <= nums[i] <= 10^4
+#           k is from 1 to the number of different values
+#           LeetCode asks for better than O(n log n)
+#
+# Keywords -> what to loop:
+#   "frequent"  -> I count each number one time.
+#   "top k"     -> a min-heap with a maximum of k numbers.
+
 # 347. Top K Frequent Elements (heap version): Python version of 0347-top-k-frequent-elements-heap.java (same approach)
 import heapq
 from typing import Dict, List, Tuple

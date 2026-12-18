@@ -1,3 +1,22 @@
+/*
+ * 12. Integer to Roman (Medium)
+ * https://leetcode.com/problems/integer-to-roman/
+ *
+ * Problem (in my words):
+ *   I get a number num. I return it as a Roman numeral. 4, 9, 40, 90, 400
+ *   and 900 use the subtract form: IV, IX, XL, XC, CD, CM.
+ *   Example: 3749 -> "MMMDCCXLIX"
+ *   Example: 58 -> "LVIII"
+ *   Example: 1994 -> "MCMXCIV"
+ *   Limits: 1 <= num <= 3999
+ *
+ * Keywords -> what to loop:
+ *   "integer to Roman"  -> no loop: I do the thousands, the hundreds, the tens,
+ *                          then the ones.
+ *   "one digit"         -> each digit uses the (one, five, ten) letters of its
+ *                          position.
+ */
+
 class Solution {
     public String intToRoman(int num) {
         int remainder = num;
