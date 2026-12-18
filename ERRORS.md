@@ -1,6 +1,6 @@
 # Errors by cause
 
-This page groups the errors from the "Errors that I made" lists of all families by their cause. It has 191 errors from 32 problems. The number in front of each error is the problem. For the full text, open the problem in its family.
+This page groups the errors from the "Errors that I made" lists of all families by their cause. It has 203 errors from 33 problems. The number in front of each error is the problem. For the full text, open the problem in its family.
 
 Use this page to find the errors that come back. Before you submit, examine your code for the causes at the top of the table.
 
@@ -8,9 +8,9 @@ Use this page to find the errors that come back. Before you submit, examine your
 
 | Cause | Errors | Problems | How to prevent it |
 |---|---|---|---|
-| [Wrong rule in the method](#wrong-rule-in-the-method) | 39 | 2, 3, 4, 6, 7, 9, 12, 13, 14, 15, 17, 18, 22, 28, 206, 347, 560, 739, 2672 | Before you write code, write the rule in one sentence. Trace it on paper with a small example and with an unusual example. |
-| [Wrong value kept or returned](#wrong-value-kept-or-returned) | 22 | 1, 2, 4, 5, 8, 9, 14, 16, 26, 27, 28, 206, 560, 739, 2672 | Before you write the loop, write what the method returns. At the end, examine that the `return` uses that variable. |
-| [Java syntax and library](#java-syntax-and-library) | 26 | 2, 3, 6, 7, 8, 13, 17, 22, 28, 49, 155, 347, 560 | Keep the Java rules in the main README near you. Compile often, with small steps. |
+| [Wrong rule in the method](#wrong-rule-in-the-method) | 44 | 2, 3, 4, 6, 7, 9, 12, 13, 14, 15, 17, 18, 22, 28, 206, 347, 503, 560, 739, 2672 | Before you write code, write the rule in one sentence. Trace it on paper with a small example and with an unusual example. |
+| [Wrong value kept or returned](#wrong-value-kept-or-returned) | 24 | 1, 2, 4, 5, 8, 9, 14, 16, 26, 27, 28, 206, 503, 560, 739, 2672 | Before you write the loop, write what the method returns. At the end, examine that the `return` uses that variable. |
+| [Java syntax and library](#java-syntax-and-library) | 27 | 2, 3, 6, 7, 8, 13, 17, 22, 28, 49, 155, 347, 503, 560 | Keep the Java rules in the main README near you. Compile often, with small steps. |
 | [Off by one: indices, limits and counts](#off-by-one-indices-limits-and-counts) | 20 | 1, 5, 6, 9, 18, 19, 22, 26, 35, 49, 155, 206, 347, 560, 2672 | Write what each index means ("the next empty position", "the node before the target"). Test the smallest input and the last index. |
 | [Empty, null and edge inputs](#empty-null-and-edge-inputs) | 17 | 2, 3, 6, 7, 17, 19, 20, 35, 155, 347, 560, 2672 | Test these inputs each time: empty, one item, two items, the first item removed, negative numbers. |
 | [The int range and overflow](#the-int-range-and-overflow) | 11 | 7, 8, 9, 16, 18, 242 | Find the largest possible value. Examine the range before the multiplication, or calculate in a `long`. Cast the first value. |
@@ -18,8 +18,8 @@ Use this page to find the errors that come back. Before you submit, examine your
 | [Types and casts](#types-and-casts) | 13 | 1, 7, 8, 17, 155, 242, 347 | Know the type of each expression. `char + int` is an `int`. A cast applies only to the value immediately after it. |
 | [Objects, not values](#objects-not-values) | 9 | 3, 6, 20, 22, 28, 49, 560 | Use `.equals()` for `String` and `Integer`. Use `Arrays.toString` and `Arrays.equals` for arrays. |
 | [Arithmetic with / and %](#arithmetic-with--and-) | 6 | 2, 4, 7, 9, 12 | `% 10` gives the last digit. `/ 10` removes it. `int / int` removes the fraction. `%` on a negative number is negative. |
-| [Loops that do not stop or do not start](#loops-that-do-not-stop-or-do-not-start) | 6 | 3, 6, 12, 14, 18 | For each loop, find the line that moves it to the end. In a `while` loop, `continue` skips the update at the bottom. |
-| [Too slow](#too-slow) | 11 | 3, 15, 49, 155, 560, 739, 2672 | Calculate the number of steps for the largest input before you write the code. |
+| [Loops that do not stop or do not start](#loops-that-do-not-stop-or-do-not-start) | 8 | 3, 6, 12, 14, 18, 503 | For each loop, find the line that moves it to the end. In a `while` loop, `continue` skips the update at the bottom. |
+| [Too slow](#too-slow) | 13 | 3, 15, 49, 155, 503, 560, 739, 2672 | Calculate the number of steps for the largest input before you write the code. |
 
 ## Check before you submit
 
@@ -63,6 +63,11 @@ The code did what I wrote, but the rule was not correct. This is the most freque
 - **206:** A dummy node in front was turned like a real node. `prev = null` already does its function.
 - **347:** A max-heap with `if (size() > k) poll()`: `poll()` removed the most frequent number. The heap type and the size limit must agree.
 - **347:** Bucket sort with an `int[]`: two numbers with the same count wrote to the same position. A bucket must be a list.
+- **503:** I thought that 739 skips the day or stops the loop when no warmer day comes. The day stays in the stack, and its answer stays 0.
+- **503:** The current item got the value from the stack. The item that waits on the stack gets the answer: `result[top] = nums[i % n]`.
+- **503:** An `if` popped only one item. Use a `while` loop.
+- **503:** I tried to find "not found" inside the loop with `valFromArr == 0` and `i == 2 * top`. An item is "not found" if it is still in the stack after the loop.
+- **503:** My code also pushed in round 2. With −1 written after the loop, the second copies got −1 over correct answers. Push only in round 1.
 - **560:** I sorted the array, then used two pointers from the two ends. Sorting changes the order, and two pointers find pairs, not subarrays.
 - **560:** A sliding window does not work with negative numbers. A new number can make the sum smaller.
 - **560:** A map of prefixes counted only the subarrays that start at index 0. Look for `key - k` at each index.
@@ -98,6 +103,8 @@ The loop was correct, but the code kept or returned the wrong variable.
 - **27:** My counter increased only on swaps. `i` is the correct count.
 - **28:** I returned `i` after each inner loop, also when there was no match.
 - **206:** I returned `curr`, not `prev`. At the end, `curr` is always `null`.
+- **503:** `result` started at 0. "Not found" is −1. Fill it before the loop.
+- **503:** I wrote the value from the stack, not the greater current value.
 - **560:** `count = count + key` added the sum, not the number of subarrays. Use `count + val`.
 - **739:** I wanted to count the pops to get the wait. Some days leave the stack earlier. Push the index: the wait is `i - index`.
 - **739:** I mixed the day numbers in the stack with the waits in the result. A pop of day `d` on day `i` writes `answer[d] = i - d`.
@@ -133,6 +140,7 @@ The code did not compile, or a library method did not do what I expected.
 - **347:** `heap.pool()` is not a method. The name is `poll()`.
 - **347:** `peek()` does not remove the top. All positions of the result got the same number.
 - **347:** `for (int i; ...)`: a local variable needs a start value.
+- **503:** A `}` was missing after the `while` body. The `push` went into the `while` loop, and the file did not compile.
 - **560:** `mapSum.get(keyRow)` used `keyRow` in its own declaration.
 - **560:** `if (val)` does not compile. A condition must be a `boolean`.
 - **560:** `mapSum.put(key, )` had no value.
@@ -286,6 +294,8 @@ The loop condition or the loop update was not correct.
 - **14:** `while (true)` had no `break` for `i = 0`.
 - **14:** `isMatch = false` and then `while (isMatch)`: the loop never ran.
 - **18:** `continue` in a `while` loop skipped `j = j + 1`. Use a `for` loop.
+- **503:** `while (!stackPos.empty())` with an `if` inside: when the `if` was false, nothing popped, and the loop never stopped (three versions). Put the comparison in the `while` condition.
+- **503:** `for (i = 0; i < stackPos.size(); i++)` with a `pop` inside stopped in the middle. `size()` gets smaller while `i` gets bigger. Use `while (!stackPos.empty())`.
 
 ## Too slow
 
@@ -299,6 +309,8 @@ The result was correct, but the method did too much work.
 - **49:** I compared each word with each group key: 50 million comparisons. Make a key from each word, and let the map find it.
 - **155:** I wanted to make a new array for each push and each pop: O(n) for each call. Keep one list and a `top` index: O(1).
 - **155:** `printf` in `pop` in the submission. Remove the debug output before you submit.
+- **503:** I thought that each `i` needs an inner loop of 2n steps: O(n²). One loop of 2n steps in total is sufficient.
+- **503:** `printf` in the loop: 1515 ms, not 74 ms. Remove the debug output before you submit.
 - **560:** I stored each prefix as a copied list: O(n²) or more. The problem asks only for the number.
 - **560:** A map of the sums of all subarrays: n² / 2 map operations. One `count` for the sum `k` is sufficient.
 - **739:** A nested loop is O(n²): about 5 billion steps for 100,000 days with the same temperature.
