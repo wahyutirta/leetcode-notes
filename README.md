@@ -173,58 +173,45 @@ Each `.py` file has the same solution in Python 3, with the same steps. You can 
 
 ## What to loop
 
-**One question decides the loop: what does one pass handle, and how many of those do you need?**
+When I don't know what to loop, I ask: **"What do I do again and again, and how many times?"** The words in the problem usually tell me the count.
 
-| Problem | One pass handles | How many you need | Loop |
-|---|---|---|---|
-| Generate Parentheses (22) | one more character for each string | a finished string has 2n characters | `for (int i = 0; i < n * 2; i++)` |
-| Letter Combinations (17) | the letters of one more digit | one pass for each digit | `for (char digit : digits.toCharArray())` |
-| Daily Temperatures (739) | one day | n days | `for (int i = 0; i < n; i++)` |
-| Next Greater Element II (503) | one position of the array written two times ("circular") | 2n positions | `for (int i = 0; i < 2 * n; i++)`, index `i % n` |
-| Same Color queries (2672) | one query | one pass for each query | `for (int i = 0; i < queries.length; i++)` |
+**n times: I look at each item one time.**
+- "each day", "next warmer", "next greater" → each item, from left to right. (739)
+- "subarray", "sum equals k" → each item, and I keep a running sum. (560)
+- "two numbers", "sum is target" → each number, and I ask the map for `target - nums[i]`. (1)
+- "longest substring", "without repeating" → `right` walks to the end. `left` moves forward only when the window has a repeated character. (3)
+- "in place", "remove" → one pointer reads each value, and one pointer writes the values that I keep. (26, 27)
+- a string to read: Roman symbols, atoi, brackets, anagram → each character. (8, 13, 20, 242)
+- "zigzag", "numRows" → each character, and I find its row with `i % cycle`. (6)
+- "longest palindromic substring" → each center, and I go out while the two ends are the same. (5)
+- "group" → each word. (49)
+- "common prefix" → each string after the first one. (14)
+- "top k frequent" → I count each number. Then I read the buckets from the biggest count until I have k numbers. (347)
 
-**22 step by step** (`n = 2`). Each pass adds `(` or `)` to each string. Then it removes the strings that cannot become valid.
+**2n times: I walk around two times, or one answer has 2n pieces.**
+- "circular", "the next element of the last element is the first element" → I walk around the array two times, with `i % n`. In round 2, each item sees the items before it. (503)
+- "n pairs" → one answer has 2n pieces: n `(` and n `)`. I add one piece in each round, so I need 2n rounds. For n = 2: `""` → `"("` → `"()"` → `"()("` → `"()()"`: 4 pieces, 4 rounds. (22)
+- Other words that mean 2n: "shift" or "rotate" a string (look in `s + s`, as in 796 Rotate String), "concatenate the array with itself" (1929 Concatenation of Array), and "circular" with a window (2134 Minimum Swaps to Group All 1's Together II).
 
-```text
-start            [""]
-pass 1 (i = 0)   ["("]               removed: ")"
-pass 2 (i = 1)   ["((", "()"]
-pass 3 (i = 2)   ["(()", "()("]      removed: "(((", "())"
-pass 4 (i = 3)   ["(())", "()()"]    removed: "(()(", "()(("
-```
+**One time for each query, each digit, or each piece of the answer.**
+- "queries", "after each query" → one time for each query. I do not loop over the array. (2672)
+- "letter combinations", "digits" → one round for each digit. Each round adds one letter to each answer. (17)
 
-After pass 4, each string has 4 characters, and 4 = 2n. With 3 passes, each string has only 3 characters. Thus, the loop runs `n * 2` times.
+**Other counts that I can calculate.**
+- "first occurrence" → each start where the needle fits: n − m + 1 times. (28)
+- "median of two sorted arrays" → the merge walk to the middle: (m + n) / 2 + 1 steps. (4)
 
-Use `for` when you know the count before the loop. Use `while` when a condition gives the stop: the pointers meet, the list ends, or the top of the stack is not smaller.
+**Until a stop: I don't know the count, so I use `while`.** I write the stop in words first.
+- "sorted" and "sum of 3 or 4 numbers" → I hold 1 or 2 numbers. Then two pointers walk toward each other until they meet. (15, 16, 18)
+- "two lines", "most water" → two pointers start at the two ends and walk until they meet. (11)
+- "sorted" and "insert position" → I cut the search range in half until it is empty. (35)
+- "linked list" → node by node until I get to `null`. (2, 19, 21, 206)
+- "reverse the digits", "palindrome number" → I take the digits off with `% 10` and `/ 10` until none are left. (7, 9)
+- "next greater", "next warmer" → inside the `for`, a `while` pops until the top is not smaller. (739, 503)
 
-**Keywords in the problem, for all problems:**
-
-| Words in the problem | Loop over | Number of steps, or the stop | Problems |
-|---|---|---|---|
-| `n` pairs of parentheses, all well-formed combinations | rounds: each round adds one character to each partial string | 2n rounds: each result has 2n characters | 22 |
-| digits, all letter combinations | rounds: each round adds the letters of one digit | one round for each digit | 17 |
-| each day, the next warmer day, the next greater element | the items, one time, from the left | n steps | 739 |
-| circular array, search circularly | the items, two times, with the index `i % n` | 2n steps | 503 |
-| queries, the answer after each query | the queries, not the array | one step for each query | 2672 |
-| the number of subarrays, the sum equals k | the end index of the subarray, with a running sum | n steps | 560 |
-| the longest substring, without repeating characters | `right` from 0 to n − 1; `left` moves only forward | n steps for `right` | 3 |
-| the first occurrence of a needle in a haystack | each start position where the needle fits | `n − m + 1` start positions | 28 |
-| sorted, the sum of 3 or 4 numbers | outer loops hold 1 or 2 numbers; two pointers on the numbers after them | the inner loop runs while `left < right` | 15, 16, 18 |
-| two lines, the most water | two pointers from the two ends | while `left < right` | 11 |
-| two sorted arrays, the median | the merge walk to the middle | `(m + n) / 2 + 1` steps | 4 |
-| in place, remove, duplicates | `j` reads each value; `i` writes | n steps for `j` | 26, 27 |
-| sorted, insert position, O(log n) | the search range `low..high` (my code: recursive calls on half slices) | while `low <= high` | 35 |
-| linked list | the nodes | while the node is not `null` (2: also while the carry is not 0) | 2, 19, 21, 206 |
-| the digits of a number, reverse | the digits, with `% 10` and `/ 10` | while digits remain | 7, 9 |
-| integer to Roman | the 4 digit positions: thousands, hundreds, tens, ones | 4 fixed steps: no loop | 12 |
-| a string: Roman symbols, atoi, brackets, anagram | the characters, one time | n steps (8: stop at the first character that is not a digit) | 8, 13, 20, 242 |
-| zigzag, `numRows` | the characters, with `i % cycle` | n steps | 6 |
-| the longest palindromic substring | each center: `(i, i)` and `(i, i + 1)` | n centers; expand while the two ends are equal | 5 |
-| the common prefix of all strings | the strings after the first string | n − 1 strings | 14 |
-| group the words | the words, one time | n words | 49 |
-| the k most frequent | count all items, then read the buckets from the highest count | stop after k items | 347 |
-| two numbers with the sum `target` | the numbers: look for `target - nums[i]` in a map | n steps (my code: all pairs) | 1 |
-| design a class (`MinStack`) | no loop: each method is O(1) | — | 155 |
+**No loop.**
+- "integer to Roman" → I do the thousands, the hundreds, the tens, then the ones. (12)
+- "design a class" → each method does one small step. (155)
 
 ## Java rules to remember
 
@@ -357,7 +344,7 @@ Each `.py` file does the same steps as its `.java` file. These are the differenc
 4. Make test cases: an empty input, one element, all elements the same, duplicates, and the largest values.
 5. Set a time limit. Work for 15–20 minutes before you ask for help.
 6. **Loop checklist.** Before you write a loop, answer these 5 questions:
-   - What does one pass handle, and how many of those do I need? See [What to loop](#what-to-loop).
+   - What do I do again and again, and how many times? See [What to loop](#what-to-loop).
    - What does one pass do? Write it in one sentence.
    - Which line makes the loop stop? Each pass of a `while` loop must change a value that its condition reads. For a stack, that is a pop.
    - Does the body change a value that the condition reads? `i < stack.size()` with a pop inside stops in the middle.
