@@ -1,3 +1,21 @@
+# 6. Zigzag Conversion (Medium)
+# https://leetcode.com/problems/zigzag-conversion/
+#
+# Problem (in my words):
+#   I write the string s in a zigzag over numRows rows: down, then
+#   diagonally up, then down again. Then I read the rows from the top to
+#   the bottom, and I return that string.
+#   Example: "PAYPALISHIRING", numRows = 3 -> "PAHNAPLSIIGYIR"
+#   Example: "PAYPALISHIRING", numRows = 4 -> "PINALSIGYAHRPI"
+#   Example: "A", numRows = 1 -> "A"
+#   Limits: 1 <= s.length <= 1000, letters, ',' and '.'
+#           1 <= numRows <= 1000
+#
+# Keywords -> what to loop:
+#   "zigzag"   -> the rows repeat in cycles of 2 * numRows - 2 characters.
+#   "numRows"  -> I read each character one time, and I find its row
+#                 with i % cycle.
+
 # 6. Zigzag Conversion: Python version of 0006-zigzag-conversion.java (same approach)
 
 

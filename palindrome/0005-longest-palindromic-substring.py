@@ -1,3 +1,19 @@
+# 5. Longest Palindromic Substring (Medium)
+# https://leetcode.com/problems/longest-palindromic-substring/
+#
+# Problem (in my words):
+#   I get a string s. I return the longest part of s (without gaps) that
+#   reads the same from the left and from the right.
+#   Example: "babad" -> "bab"   ("aba" is also correct)
+#   Example: "cbbd" -> "bb"
+#   Limits: 1 <= s.length <= 1000
+#           digits and English letters
+#
+# Keywords -> what to loop:
+#   "palindromic"        -> each palindrome has a center.
+#   "longest substring"  -> I try each center (i, i) and (i, i + 1), and I go out
+#                           while the two ends are the same.
+
 # 5. Longest Palindromic Substring: Python version of 0005-longest-palindromic-substring.java (same approach)
 
 

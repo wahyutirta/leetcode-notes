@@ -1,3 +1,24 @@
+/*
+ * 2. Add Two Numbers (Medium)
+ * https://leetcode.com/problems/add-two-numbers/
+ *
+ * Problem (in my words):
+ *   I get two linked lists. Each list is a number with its digits in
+ *   reverse order: the first node is the ones digit. I return the sum as a
+ *   list, in the same reverse order.
+ *   Example: l1 = [2,4,3], l2 = [5,6,4] -> [7,0,8]   (342 + 465 = 807)
+ *   Example: l1 = [0], l2 = [0] -> [0]
+ *   Example: l1 = [9,9,9,9,9,9,9], l2 = [9,9,9,9] -> [8,9,9,9,0,0,0,1]
+ *   Limits: 1 to 100 nodes in each list
+ *           0 <= Node.val <= 9
+ *           no leading zeros, except the number 0
+ *
+ * Keywords -> what to loop:
+ *   "linked list"    -> I walk node by node while one list has nodes or the
+ *                       carry is not 0.
+ *   "reverse order"  -> the ones digit comes first, so I add from the first node.
+ */
+
 /**
  * Definition for singly-linked list.
  * public class ListNode {

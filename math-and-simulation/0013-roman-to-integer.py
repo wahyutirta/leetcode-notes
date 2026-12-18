@@ -1,3 +1,20 @@
+# 13. Roman to Integer (Easy)
+# https://leetcode.com/problems/roman-to-integer/
+#
+# Problem (in my words):
+#   I get a Roman numeral s. I return its value. If a symbol is smaller than
+#   the next symbol, I subtract it (IV = 4).
+#   Example: "III" -> 3
+#   Example: "LVIII" -> 58
+#   Example: "MCMXCIV" -> 1994
+#   Limits: 1 <= s.length <= 15
+#           only I, V, X, L, C, D, M
+#           the value is from 1 to 3999
+#
+# Keywords -> what to loop:
+#   "Roman symbols"          -> I read each symbol one time.
+#   "smaller before larger"  -> I compare each symbol with the next symbol.
+
 # 13. Roman to Integer: Python version of 0013-roman-to-integer.java (same approach)
 from typing import Dict
 

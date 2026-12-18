@@ -1,3 +1,22 @@
+/*
+ * 22. Generate Parentheses (Medium)
+ * https://leetcode.com/problems/generate-parentheses/
+ *
+ * Problem (in my words):
+ *   I get a number n. I return all strings with n "(" and n ")"
+ *   where each ")" closes an earlier "(".
+ *   Example: n = 3 -> ["((()))", "(()())", "(())()", "()(())", "()()()"]
+ *   Example: n = 1 -> ["()"]
+ *   Limits: 1 <= n <= 8
+ *
+ * Keywords -> what to loop:
+ *   "n pairs"           -> one answer has 2n characters, so I loop 2n rounds.
+ *   "all combinations"  -> I build all answers together, one character in each round.
+ *   "well-formed"       -> after each round, I keep a string only if it can still
+ *                          become valid: the sum is not below 0, and the characters
+ *                          that remain can close all open "(".
+ */
+
 import java.util.*;
 
 class Solution {

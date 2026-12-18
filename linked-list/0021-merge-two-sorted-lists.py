@@ -1,3 +1,20 @@
+# 21. Merge Two Sorted Lists (Easy)
+# https://leetcode.com/problems/merge-two-sorted-lists/
+#
+# Problem (in my words):
+#   I get two sorted linked lists. I join their nodes into one sorted list,
+#   and I return its head.
+#   Example: [1,2,4], [1,3,4] -> [1,1,2,3,4,4]
+#   Example: [], [] -> []
+#   Example: [], [0] -> [0]
+#   Limits: 0 to 50 nodes in each list
+#           -100 <= Node.val <= 100
+#           each list is sorted
+#
+# Keywords -> what to loop:
+#   "linked list"   -> I walk node by node while one list has nodes.
+#   "merge sorted"  -> each step takes the smaller node.
+
 # 21. Merge Two Sorted Lists: Python version of 0021-merge-two-sorted-lists.java (same approach)
 from typing import Optional
 

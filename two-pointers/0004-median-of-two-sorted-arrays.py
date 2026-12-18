@@ -1,3 +1,19 @@
+# 4. Median of Two Sorted Arrays (Hard)
+# https://leetcode.com/problems/median-of-two-sorted-arrays/
+#
+# Problem (in my words):
+#   I get two sorted arrays. I return the median of all their numbers
+#   together: the middle number, or the average of the two middle numbers.
+#   Example: nums1 = [1,3], nums2 = [2] -> 2.0
+#   Example: nums1 = [1,2], nums2 = [3,4] -> 2.5
+#   Limits: 0 <= m, n <= 1000, 1 <= m + n <= 2000
+#           -10^6 <= each value <= 10^6
+#           LeetCode asks for O(log(m + n))
+#
+# Keywords -> what to loop:
+#   "two sorted arrays"  -> a merge walk: one pointer for each array.
+#   "median"             -> I walk only to the middle: (m + n) / 2 + 1 steps.
+
 # 4. Median of Two Sorted Arrays: Python version of 0004-median-of-two-sorted-arrays.java (same approach)
 from typing import List
 

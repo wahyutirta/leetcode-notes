@@ -15,6 +15,8 @@ Each `.java` file is one LeetCode submission. Most files use the class `Solution
 
 Each `.py` file has the same solution in Python 3, with the same steps. You can paste its class into LeetCode. To run its tests, run the file: `python3 sums/0015-3sum.py`.
 
+**File header:** Each `.java` and `.py` file starts with a comment: the problem in my own words, the examples, the limits, and the keywords that tell me what to loop. The problem text is in my own words. It is not copied from LeetCode. The link goes to the full problem.
+
 **Test all files:** Run `./run_tests.sh`. The script runs the tests in all `.py` files. Then it compiles each `.java` file alone, because most files use the class name `Solution`. The script adds the `ListNode` class and the `java.util` imports, because LeetCode also adds them. If a test or a compilation fails, the script shows the error. At the end, it gives exit code 1.
 
 **Language:** The text in this repository follows the rules of ASD-STE100 Simplified Technical English (STE). Each sentence is short and has one instruction or one fact. Each word refers to one thing only. Java names, LeetCode names and code are technical names. They are not changed.
@@ -173,7 +175,7 @@ Each `.py` file has the same solution in Python 3, with the same steps. You can 
 
 ## What to loop
 
-When I don't know what to loop, I ask: **"What do I do again and again, and how many times?"** The words in the problem usually tell me the count.
+When I don't know what to loop, I ask: **"What do I do again and again, and how many times?"** The words in the problem usually tell me the count. Each solution file also has its own keywords in the header at the top.
 
 **n times: I look at each item one time.**
 - "each day", "next warmer", "next greater" → each item, from left to right. (739)

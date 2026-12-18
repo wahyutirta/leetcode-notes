@@ -1,3 +1,20 @@
+/*
+ * 9. Palindrome Number (Easy)
+ * https://leetcode.com/problems/palindrome-number/
+ *
+ * Problem (in my words):
+ *   I get an integer x. I return true if x reads the same from the left and
+ *   from the right.
+ *   Example: 121 -> true
+ *   Example: -121 -> false   (from the right, it is 121-)
+ *   Example: 10 -> false
+ *   Limits: -2^31 <= x <= 2^31 - 1
+ *
+ * Keywords -> what to loop:
+ *   "palindrome number"  -> I compare the first digit (x / power) and the last digit
+ *                           (x % 10). I remove the two digits, until no digits are left.
+ */
+
 class Solution {
     public boolean isPalindrome(int x) {
         boolean result = true;

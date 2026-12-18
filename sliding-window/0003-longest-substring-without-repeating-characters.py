@@ -1,3 +1,20 @@
+# 3. Longest Substring Without Repeating Characters (Medium)
+# https://leetcode.com/problems/longest-substring-without-repeating-characters/
+#
+# Problem (in my words):
+#   I get a string s. I return the length of the longest substring that has
+#   no character two times. A substring is a part of s without gaps.
+#   Example: "abcabcbb" -> 3   ("abc")
+#   Example: "bbbbb" -> 1   ("b")
+#   Example: "pwwkew" -> 3   ("wke")
+#   Limits: 0 <= s.length <= 5 * 10^4
+#           letters, digits, symbols and spaces
+#
+# Keywords -> what to loop:
+#   "longest substring"  -> a sliding window: right walks to the end of s.
+#   "without repeating"  -> left moves forward only when the window has a
+#                           repeated character.
+
 # 3. Longest Substring Without Repeating Characters: Python version of 0003-longest-substring-without-repeating-characters.java (same approach)
 
 

@@ -1,3 +1,22 @@
+# 20. Valid Parentheses (Easy)
+# https://leetcode.com/problems/valid-parentheses/
+#
+# Problem (in my words):
+#   I get a string of brackets: ( ) [ ] { }. I return true if each closing
+#   bracket closes the newest open bracket of the same type, and no bracket
+#   stays open.
+#   Example: "()" -> true
+#   Example: "()[]{}" -> true
+#   Example: "(]" -> false
+#   Example: "([])" -> true
+#   Example: "([)]" -> false
+#   Limits: 1 <= s.length <= 10^4
+#           only the characters ()[]{}
+#
+# Keywords -> what to loop:
+#   "brackets"             -> I read each character one time.
+#   "newest open bracket"  -> a stack: push each open bracket, pop when it closes.
+
 # 20. Valid Parentheses: Python version of 0020-valid-parentheses.java (same approach)
 
 
