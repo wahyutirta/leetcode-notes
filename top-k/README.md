@@ -6,11 +6,13 @@
 
 - A min-heap with a maximum of k items keeps the k best items. If the heap has k + 1 items, `poll()` removes the worst item. That item cannot be in the top k.
 - If the key is a count, the count is between 1 and n. Then use the count as an index. You do not have to sort or compare.
+- `PriorityQueue` is a min-heap: `peek()` gives the smallest item. To get the k-th largest with `peek()`, keep only the k largest items (703).
 
 | The question | Do this |
 |---|---|
 | The k most frequent numbers (347) | Count each number. Then use buckets (O(n)), or a min-heap with a maximum of k numbers (O(n log k)). |
 | The k largest items, or the k-th largest item (215) | A min-heap with a maximum of k items. The top of the heap is the k-th largest item. |
+| The k-th largest item after each new number (703) | The same min-heap, as a field of the class. It lives between the calls. Return `peek()`. |
 | The k closest points (973) | A max-heap of the distances with a maximum of k items. `poll()` removes the point that is farthest. |
 
 ## General solution
@@ -52,7 +54,22 @@ The heap type and the size limit must agree:
 
 **Buckets** (O(n)). Use this method if the key is a small integer in a known range. A count is between 1 and n. Make n + 1 buckets. Each bucket is a list, because two items can have the same count. Put each item in the bucket of its count. Then read the buckets from the highest index to the lowest.
 
-Other problems: 215 Kth Largest Element in an Array, 692 Top K Frequent Words, 703 Kth Largest Element in a Stream, 973 K Closest Points to Origin, 451 Sort Characters By Frequency (buckets).
+**Top k in a stream** (703):
+- The heap is a field of the class. It lives between the calls.
+- Each call adds one number. If the heap has k + 1 numbers, `poll()` removes the smallest. Then `peek()` is the k-th largest.
+- A number that is not bigger than the top can never be the answer again. k numbers are already bigger or equal, and numbers are never removed.
+
+```text
+k = 3, nums = [4, 5, 8, 2]
+start      [4, 5, 8]      2 is removed: 3 numbers are bigger
+add(3)     [4, 5, 8]      3 is removed     -> 4
+add(5)     [5, 5, 8]      4 is removed     -> 5
+add(10)    [5, 8, 10]     5 is removed     -> 5
+add(9)     [8, 9, 10]     5 is removed     -> 8
+add(4)     [8, 9, 10]     4 is removed     -> 8
+```
+
+Other problems: 215 Kth Largest Element in an Array, 692 Top K Frequent Words, 973 K Closest Points to Origin, 451 Sort Characters By Frequency (buckets).
 
 ---
 
@@ -106,3 +123,56 @@ read 2: add 2   result [1, 2]   kFill = 2 = k: stop
 - `countMap.put(i, countMap.getOrDefault(i, 0) + 1);` replaces the `if` / `else`.
 
 **Next step:** Write the min-heap with a maximum of k numbers: `Integer.compare(countMap.get(a), countMap.get(b))`, and `if (minHeap.size() > k) minHeap.poll();`. O(n log k).
+
+## 703. Kth Largest Element in a Stream (Easy) — `0703-kth-largest-element-in-a-stream.java` · `0703-kth-largest-element-in-a-stream.py`
+
+**Takeaway:** Keep a min-heap with only the k largest numbers, as a field of the class. Its top is the k-th largest.
+
+https://leetcode.com/problems/kth-largest-element-in-a-stream/
+
+**The problem in short:** A class gets k and a list of numbers. Then `add(val)` gives one more number. After each `add`, return the k-th largest number so far.
+
+**Method (min-heap with a maximum of k numbers):**
+1. The constructor puts the numbers of `nums` into the heap. When the heap has k numbers, a new number goes in only if it is bigger than the top. Then `poll()` removes the top first.
+2. `add(val)`: if the heap has k numbers and `val` is bigger than the top, `poll()`, then add `val`. If the heap has fewer than k numbers, add `val`.
+3. Return `peek()`.
+
+**Visualization:** the LeetCode example, k = 3.
+
+```text
+constructor: 4, 5, 8 go in (the size is less than 3).
+             2 is not bigger than the top (4): skip it.
+heap [4, 5, 8], top 4
+
+call      val > top?      heap after     returns
+add(3)    3 > 4: no       [4, 5, 8]      4
+add(5)    5 > 4: yes      [5, 5, 8]      5
+add(10)   10 > 5: yes     [5, 8, 10]     5
+add(9)    9 > 5: yes      [8, 9, 10]     8
+add(4)    4 > 8: no       [8, 9, 10]     8
+```
+
+**Complexity:** the constructor is O(n log k). Each `add` is O(log k). O(k) space.
+
+**Errors that I made:**
+- I thought that I must write the heap myself. Java has one: `PriorityQueue`.
+- I wanted to `peek()` many times to find the k-th largest. `peek()` shows only the top. To see deeper, you must remove items.
+- I thought that the top of the heap with the 3 largest numbers is the largest. `PriorityQueue` is a min-heap: the top is the smallest. With 8, 5 and 4 in the heap, the top is 4, and 4 is the 3rd largest.
+- I wanted a max-heap with `Collections.reverseOrder()`. Then each `add` must remove k - 1 items to see the k-th largest.
+- I thought that all numbers must stay in the heap ("k = 3 means some value is missing"). A number that has k bigger numbers can never be the answer again, because numbers are never removed. Remove it.
+- I asked if `add` can return `null`. An `int` cannot be `null`. Also, the limit `k <= nums.length + 1` makes sure that `add` always has an answer.
+- I looked for `empty()`. `PriorityQueue` has `isEmpty()`. Only `Stack` has `empty()`.
+
+**Traps:**
+- In the LeetCode input, the first list holds the arguments of the constructor: `[3, [4, 5, 8, 2]]` is k = 3 and `nums = [4, 5, 8, 2]`. The `null` in the output is for the constructor.
+- `nums` can be empty, and the heap can start with k - 1 numbers. The first `add` fills it.
+- Equal numbers count separately: in `[8, 7, 7, 7]`, the 2nd, the 3rd and the 4th largest are all 7.
+
+**Improvements:**
+- `(a, b) -> Integer.compare(a, b)` is the default order. `new PriorityQueue<>()` does the same.
+- In `add`, `!storage.isEmpty()` is not necessary: `size() == maxSize` and `maxSize >= 1` mean that the heap is not empty. Also, `storage.isEmpty() ||` is not necessary: an empty heap has `size() < maxSize`.
+- A shorter `add`: `storage.add(val); if (storage.size() > maxSize) storage.poll(); return storage.peek();`. Then the constructor can call `add(num)` for each number.
+- In the constructor, `storage.size() < k` is clearer than `storage.size() != k`.
+- Change the names: `storage` to `heap`, and `maxSize` to `k`.
+
+**Next step:** Solve 215 Kth Largest Element in an Array with the same min-heap. Then try 973 K Closest Points to Origin.

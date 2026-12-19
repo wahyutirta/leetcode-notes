@@ -52,7 +52,7 @@ Each `.py` file has the same solution in Python 3, with the same steps. You can 
 | [arrays-and-strings](arrays-and-strings/) | scan the input directly, and keep the answer so far | 14 |
 | [palindrome](palindrome/) | topic: compare the two ends, or expand from the center | 5, 9 |
 | [anagram](anagram/) | topic: get the anagram key, then compare or group by the key | 49, 242 |
-| [top-k](top-k/) | topic: the k most frequent or largest items: a min-heap of size k, or buckets by count | 347 |
+| [top-k](top-k/) | topic: the k most frequent or largest items: a min-heap of size k, or buckets by count | 347, 703 |
 | [prefix-sum](prefix-sum/) | store each balance (prefix sum); look for `key - k` | 560 |
 | [running-count](running-count/) | keep one count for the full array; a query changes only the pairs next to its position | 2672 |
 
@@ -92,6 +92,7 @@ Each `.py` file has the same solution in Python 3, with the same steps. You can 
 | 347 | Top K Frequent Elements | Medium | [top-k](top-k/) | count, then buckets by count (the count is the index); read from the highest bucket |
 | 503 | Next Greater Element II | Medium | [stack](stack/) | monotonic stack, two rounds with `i % n`; push only in round 1; fill −1 first |
 | 560 | Subarray Sum Equals K | Medium | [prefix-sum](prefix-sum/) | store each balance; at each index, look for `key - k` |
+| 703 | Kth Largest Element in a Stream | Easy | [top-k](top-k/) | a min-heap with only the k largest numbers, as a field of the class; `peek()` is the answer |
 | 739 | Daily Temperatures | Medium | [stack](stack/) | a stack of the days that wait; a warmer day pops them: `answer[d] = i - d` |
 | 2672 | Number of Adjacent Elements With the Same Color | Medium | [running-count](running-count/) | keep one count; take away the old pairs, paint, then add the new pairs |
 
@@ -142,6 +143,7 @@ Each `.py` file has the same solution in Python 3, with the same steps. You can 
 
 **Top k** (the k most frequent items, the k largest items):
 - Min-heap with a maximum of k items: add each item. If the size is k + 1, do `poll()`. At the end, the heap has the top k. O(n log k).
+- k-th largest in a stream (703): keep the min-heap with k items as a field, between the calls. Each `add` is O(log k).
 - Java: `new PriorityQueue<>((a, b) -> Integer.compare(count.get(a), count.get(b)))` is a min-heap by count. Change the order of `a` and `b` for a max-heap.
 - Buckets: if the key is a count from 1 to n, use the count as the index of a list. Read from the highest index. O(n).
 
@@ -168,6 +170,7 @@ Each `.py` file has the same solution in Python 3, with the same steps. You can 
 | common prefix of many strings | make the prefix shorter until each string starts with it |
 | anagram, the same letters in any order, group the words | get the anagram key; compare the keys, or group the words by the key in a `Map` |
 | top k, the k most frequent, the k largest, the k-th largest | a min-heap with a maximum of k items, or buckets by count |
+| stream, add a number, the k-th largest after each add | a min-heap with k items as a field of the class |
 | queries that change one position, then a count for the full array | running count: change only the pairs next to the position |
 | the minimum in O(1) after each push and pop | min stack: each item keeps the minimum at its level |
 | the next warmer day, the next larger value, how many days until | monotonic stack: push the index; a larger value pops the waiting items |
@@ -214,6 +217,35 @@ When I don't know what to loop, I ask: **"What do I do again and again, and how 
 **No loop.**
 - "integer to Roman" → I do the thousands, the hundreds, the tens, then the ones. (12)
 - "design a class" → each method does one small step. (155)
+- "stream", "add" a number → no loop in `add`: a min-heap keeps the k largest numbers. The constructor looks at each number one time. (703)
+
+## Reading the limits
+
+The limits (LeetCode calls them "Constraints") are not noise. Before I code, I read each line and ask: **"What does this line allow, and what does it make impossible?"**
+
+**The size tells me how fast my code must be.** A common rule: about 10^8 simple steps run in about one second.
+- n <= 20 → I can try all choices (2^n).
+- n <= 500 → O(n³) is OK.
+- n <= 10^4 → O(n²) is about 10^8 steps. It is often OK, but slow.
+- n <= 10^5 or more → I need O(n log n) or O(n). In 739, there are 10^5 days, so a nested loop is too slow.
+- "LeetCode asks for O(log n)" → binary search. (35)
+
+**The values tell me the type and the traps.**
+- Values up to 10^9, and I add 2 or more of them → the sum can be too large for an `int`. I use `long`. (18)
+- Negative values are allowed → a sliding window on sums does not work. (560)
+- 0 is allowed → 0 is a normal value. It is not a sign for "not found". (503)
+- 0 is not allowed (`1 <= color`) → I can use 0 to mean "nothing". (2672)
+- The full `int` range (`-2^31 <= x <= 2^31 - 1`) → I check the overflow when I reverse or read digits. (7, 8)
+
+**The words tell me which cases cannot happen, so I do not write code for them.**
+- `0 <= length` → the input can be empty, and I need a test for it. (3, 703)
+- `1 <= length` → the input is never empty. (17)
+- "exactly one answer exists" → there is no "not found" case. (1)
+- "called only when the stack is not empty" → `pop`, `top` and `getMin` need no check for an empty stack. (155)
+- `k <= nums.length + 1` → at the start, I can have one number fewer than k. After the first `add`, I always have k numbers, so `add` always has an answer. (703)
+- "sorted", "all values are different" → binary search works, and I do not handle duplicates. (35)
+- "lowercase letters" → an `int[26]` can count them. (242)
+- "a maximum of 3 * 10^4 calls" → an array of that size is sufficient. (155)
 
 ## Java rules to remember
 
@@ -289,6 +321,8 @@ When I don't know what to loop, I ask: **"What do I do again and again, and how 
 - A `for` loop examines its condition again before each pass. `i < stack.size()` reads the new size after each pop, and the loop stops in the middle. To pop all items, use `while (!stack.isEmpty())`.
 - `while (!stack.isEmpty())` with an `if` inside: if the `if` is false, nothing changes, and the loop never stops. Put all the conditions in the `while`.
 - `Arrays.fill(result, -1)` sets all items of an array to one value.
+- `PriorityQueue` is a min-heap by default: `peek()` gives the smallest item. For numbers, `new PriorityQueue<>()` needs no comparator.
+- `PriorityQueue` has `isEmpty()`, not `empty()`. Only the old `Stack` class has `empty()`.
 
 ## Java → Python notes
 
@@ -308,6 +342,7 @@ Each `.py` file does the same steps as its `.java` file. These are the differenc
 - `if val:` in Python is false for `None` and also for `0`. To test for a missing key, use `if val is not None:`.
 - A design problem (155) has a class with fields. A Java field is a `self.` field in Python. Set it in `__init__`. Without `self.`, Python makes a local variable, as `int minVal = ...` does in a Java constructor.
 - `Arrays.fill(result, -1)` is `result = [-1] * n` in Python.
+- `heapq.heapreplace(heap, x)` removes the smallest item, then pushes `x`. It does the same as `poll()` and then `add(x)`.
 
 ## Problems to do again
 
@@ -336,6 +371,7 @@ Each `.py` file does the same steps as its `.java` file. These are the differenc
 - [ ] 155 Min Stack: write the version with two `int[]` arrays and one `top` index. Test: pop to empty, then push.
 - [ ] 739 Daily Temperatures: write the `int[]` stack version. Then solve 496 Next Greater Element I with the same stack.
 - [ ] 503 Next Greater Element II: write the `int[]` stack version. Answer the loop checklist before you write each loop.
+- [ ] 703 Kth Largest Element in a Stream: write the short version: `add`, then `if (size() > k) poll()`. Then solve 215 with the same heap.
 - [ ] Solve 3 problems again from an empty editor after some days (1 / 3: 206 Reverse Linked List ✓).
 
 ## How I practice
@@ -353,3 +389,4 @@ Each `.py` file does the same steps as its `.java` file. These are the differenc
    - What happens to the items that the loop never answers? Fill them before the loop, or after the loop.
 
    Then trace the loop on 3 small inputs: one item, all items equal, and an input with a "not found" answer.
+7. **Read the limits before I code.** They tell me how fast the code must be, which type to use, and which cases I can skip. See [Reading the limits](#reading-the-limits).
