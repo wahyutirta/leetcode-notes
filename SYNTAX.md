@@ -91,7 +91,9 @@ The numbers in the tables are the problems that use the syntax. The column "Pyth
 | Java | Python | Problems | Python trap |
 |---|---|---|---|
 | `new PriorityQueue<>((a, b) -> Integer.compare(c.get(a), c.get(b)))` | `heap = []`, then `heapq.heappush(heap, (c[x], x))` | 347 | `heapq` has no comparator. Push a tuple: Python compares the first item first. |
-| `heap.add(x)`, `heap.poll()`, `heap.peek()`, `heap.size()` | `heapq.heappush(heap, x)`, `heapq.heappop(heap)`, `heap[0]`, `len(heap)` | 347 | `heapq.heappop` on an empty list is an `IndexError`. In Java, `poll()` returns `null`. |
+| `heap.add(x)`, `heap.poll()`, `heap.peek()`, `heap.size()` | `heapq.heappush(heap, x)`, `heapq.heappop(heap)`, `heap[0]`, `len(heap)` | 347, 703 | `heapq.heappop` on an empty list is an `IndexError`. In Java, `poll()` returns `null`. |
+| `heap.isEmpty()` | `not heap` | 703 | `PriorityQueue` has no `empty()`. Only `Stack` has `empty()`. |
+| `heap.poll(); heap.add(x);` | `heapq.heapreplace(heap, x)` | 703 | `heapreplace` removes first, then pushes. `heappushpop` pushes first, then removes. |
 | a max-heap: `Integer.compare(c.get(b), c.get(a))` | push `(-c[x], x)` | 347 | Python 3.14 also has `heappush_max` and `heappop_max`. An older Python does not have them. |
 | `new ArrayList<>()` for each bucket | `[[] for _ in range(n + 1)]` | 347 | `[[]] * (n + 1)` puts one shared list in all buckets. |
 
