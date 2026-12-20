@@ -53,7 +53,7 @@ Each `.py` file has the same solution in Python 3, with the same steps. You can 
 | [palindrome](palindrome/) | topic: compare the two ends, or expand from the center | 5, 9 |
 | [anagram](anagram/) | topic: get the anagram key, then compare or group by the key | 49, 242 |
 | [top-k](top-k/) | topic: the k most frequent or largest items: a min-heap of size k, or buckets by count | 347, 703 |
-| [prefix-sum](prefix-sum/) | store each balance (prefix sum); look for `key - k` | 560 |
+| [prefix-sum](prefix-sum/) | store each balance (prefix sum); look for `key - k` | 303, 560, 724 |
 | [running-count](running-count/) | keep one count for the full array; a query changes only the pairs next to its position | 2672 |
 
 ## Problems
@@ -89,10 +89,12 @@ Each `.py` file has the same solution in Python 3, with the same steps. You can 
 | 155 | Min Stack | Medium | [stack](stack/) | each item keeps the minimum at its level; `topPosition` is the number of items |
 | 206 | Reverse Linked List | Easy | [linked-list](linked-list/) | bookmark, turn, move `prev`, move `curr` |
 | 242 | Valid Anagram | Easy | [anagram](anagram/) | equal keys: the letter counts as text (`Arrays.toString`) |
+| 303 | Range Sum Query - Immutable | Easy | [prefix-sum](prefix-sum/) | balances with an extra 0 slot, made one time in the constructor; `slot[right + 1] - slot[left]` |
 | 347 | Top K Frequent Elements | Medium | [top-k](top-k/) | count, then buckets by count (the count is the index); read from the highest bucket |
 | 503 | Next Greater Element II | Medium | [stack](stack/) | monotonic stack, two rounds with `i % n`; push only in round 1; fill −1 first |
 | 560 | Subarray Sum Equals K | Medium | [prefix-sum](prefix-sum/) | store each balance; at each index, look for `key - k` |
 | 703 | Kth Largest Element in a Stream | Easy | [top-k](top-k/) | a min-heap with only the k largest numbers, as a field of the class; `peek()` is the answer |
+| 724 | Find Pivot Index | Easy | [prefix-sum](prefix-sum/) | the sum before i and the sum after i, without `nums[i]`; check from the left |
 | 739 | Daily Temperatures | Medium | [stack](stack/) | a stack of the days that wait; a warmer day pops them: `answer[d] = i - d` |
 | 2672 | Number of Adjacent Elements With the Same Color | Medium | [running-count](running-count/) | keep one count; take away the old pairs, paint, then add the new pairs |
 
@@ -151,6 +153,8 @@ Each `.py` file has the same solution in Python 3, with the same steps. You can 
 - Before the loop: `mapSum.put(0, 1)`.
 - At each index: `key = key + nums[i]`. Look for `key - k`, and add its value to `count`. Then store `key`.
 - Today's balance − earlier balance = `k`. Thus, look for the earlier balance `key - k`.
+- Many range sums (303): make the balances one time, with an extra 0 slot. The sum of `[left, right]` is `slot[right + 1] - slot[left]`.
+- Pivot (724): the sum before i and the sum after i, without `nums[i]`. With the total: after = total − before − `nums[i]`.
 
 **Running count** (queries that change one position, then a count for the full array):
 - Declare the count before the loop. Do not walk the full array for each query.
@@ -171,6 +175,8 @@ Each `.py` file has the same solution in Python 3, with the same steps. You can 
 | anagram, the same letters in any order, group the words | get the anagram key; compare the keys, or group the words by the key in a `Map` |
 | top k, the k most frequent, the k largest, the k-th largest | a min-heap with a maximum of k items, or buckets by count |
 | stream, add a number, the k-th largest after each add | a min-heap with k items as a field of the class |
+| immutable, the sum of a range, many calls | prefix sums with an extra 0 slot, made in the constructor |
+| pivot, the sum on the left equals the sum on the right, leftmost | the total, then one pass from the left with the sum before i |
 | queries that change one position, then a count for the full array | running count: change only the pairs next to the position |
 | the minimum in O(1) after each push and pop | min stack: each item keeps the minimum at its level |
 | the next warmer day, the next larger value, how many days until | monotonic stack: push the index; a larger value pops the waiting items |
@@ -183,6 +189,7 @@ When I don't know what to loop, I ask: **"What do I do again and again, and how 
 **n times: I look at each item one time.**
 - "each day", "next warmer", "next greater" → each item, from left to right. (739)
 - "subarray", "sum equals k" → each item, and I keep a running sum. (560)
+- "pivot", "sum to the left", "sum to the right" → each index one time from the left, with the sum before it. (724)
 - "two numbers", "sum is target" → each number, and I ask the map for `target - nums[i]`. (1)
 - "longest substring", "without repeating" → `right` walks to the end. `left` moves forward only when the window has a repeated character. (3)
 - "in place", "remove" → one pointer reads each value, and one pointer writes the values that I keep. (26, 27)
@@ -218,6 +225,7 @@ When I don't know what to loop, I ask: **"What do I do again and again, and how 
 - "integer to Roman" → I do the thousands, the hundreds, the tens, then the ones. (12)
 - "design a class" → each method does one small step. (155)
 - "stream", "add" a number → no loop in `add`: a min-heap keeps the k largest numbers. The constructor looks at each number one time. (703)
+- "Immutable", "sum of a range" → one loop over `nums` in the constructor, and no loop in `sumRange`. (303)
 
 ## Reading the limits
 
@@ -228,6 +236,7 @@ The limits (LeetCode calls them "Constraints") are not noise. Before I code, I r
 - n <= 500 → O(n³) is OK.
 - n <= 10^4 → O(n²) is about 10^8 steps. It is often OK, but slow.
 - n <= 10^5 or more → I need O(n log n) or O(n). In 739, there are 10^5 days, so a nested loop is too slow.
+- Many calls on the same data (10^4 calls, 10^4 numbers) → a loop in each call is about 10^8 steps. I do the work one time, before the calls. (303)
 - "LeetCode asks for O(log n)" → binary search. (35)
 
 **The values tell me the type and the traps.**
@@ -323,6 +332,7 @@ The limits (LeetCode calls them "Constraints") are not noise. Before I code, I r
 - `Arrays.fill(result, -1)` sets all items of an array to one value.
 - `PriorityQueue` is a min-heap by default: `peek()` gives the smallest item. For numbers, `new PriorityQueue<>()` needs no comparator.
 - `PriorityQueue` has `isEmpty()`, not `empty()`. Only the old `Stack` class has `empty()`.
+- A field is not a method: `storage.get(i)`, not `storage(i)`.
 
 ## Java → Python notes
 
@@ -343,6 +353,7 @@ Each `.py` file does the same steps as its `.java` file. These are the differenc
 - A design problem (155) has a class with fields. A Java field is a `self.` field in Python. Set it in `__init__`. Without `self.`, Python makes a local variable, as `int minVal = ...` does in a Java constructor.
 - `Arrays.fill(result, -1)` is `result = [-1] * n` in Python.
 - `heapq.heapreplace(heap, x)` removes the smallest item, then pushes `x`. It does the same as `poll()` and then `add(x)`.
+- `list(itertools.accumulate(nums, initial=0))` makes the prefix sums with the extra 0 slot.
 
 ## Problems to do again
 
@@ -372,13 +383,15 @@ Each `.py` file does the same steps as its `.java` file. These are the differenc
 - [ ] 739 Daily Temperatures: write the `int[]` stack version. Then solve 496 Next Greater Element I with the same stack.
 - [ ] 503 Next Greater Element II: write the `int[]` stack version. Answer the loop checklist before you write each loop.
 - [ ] 703 Kth Largest Element in a Stream: write the short version: `add`, then `if (size() > k) poll()`. Then solve 215 with the same heap.
+- [ ] 303 Range Sum Query - Immutable: write the `int[]` version with `nums.length + 1` slots.
+- [ ] 724 Find Pivot Index: write the total-sum version with one `int before`. Then solve 1991 Find the Middle Index in Array.
 - [ ] Solve 3 problems again from an empty editor after some days (1 / 3: 206 Reverse Linked List ✓).
 
 ## How I practice
 
 1. Ask for **weak hints**, not for solutions.
 2. If the output is wrong, **trace the code on paper**. Make a table that shows all variables after each step.
-3. Before you write code, write one sentence that tells what each pointer or variable **means**.
+3. Before you write code, write one sentence that tells what each pointer, variable or stored sum **means**. Example (724): "`before[i]` is the sum of the numbers before i, without `nums[i]`".
 4. Make test cases: an empty input, one element, all elements the same, duplicates, and the largest values.
 5. Set a time limit. Work for 15–20 minutes before you ask for help.
 6. **Loop checklist.** Before you write a loop, answer these 5 questions:

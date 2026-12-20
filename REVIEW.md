@@ -224,22 +224,38 @@ Problems: 347, 703. Family: [top-k](top-k/).
 
 ## Prefix sum
 
-Problems: 560. Family: [prefix-sum](prefix-sum/).
+Problems: 303, 560, 724. Family: [prefix-sum](prefix-sum/).
 
 **For the sum of a subarray, store each balance (prefix sum). At each index, look for `key - k`.**
 
 - The balance is the sum from index 0 to this index. The sum of a subarray is the difference of two balances: the later balance − the earlier balance.
 - You want the difference `k`. Thus, at each index, look for the earlier balance `key - k`. Each earlier balance with this value starts one subarray.
 - This method works with negative numbers. A sliding window does not.
+- Start with the balance before index 0, the value 0: `mapSum.put(0, 1)` in 560, and slot 0 in 303. Then a range that starts at index 0 needs no special case.
+
+**Which sum to store.** First write what the sum means, in one sentence. Then the start value and the step follow:
+
+| The sum means | Start | Step |
+|---|---|---|
+| the sum up to i, with `nums[i]` (560) | `up[0] = nums[0]` | `up[i] = up[i - 1] + nums[i]` |
+| the sum before i, without `nums[i]` (724) | `before[0] = 0` | `before[i] = before[i - 1] + nums[i - 1]` |
+| the sum after i, without `nums[i]` (724) | `after[n - 1] = 0` | `after[i] = after[i + 1] + nums[i + 1]` |
+| an extra 0 slot: `slot[i + 1]` is the sum up to i (303) | `slot[0] = 0` | `slot[i + 1] = slot[i] + nums[i]` |
+
+- If the start is 0 ("nothing before" or "nothing after"), the step adds the neighbor, not `nums[i]`.
+- A fast check: write index 1 by hand. `before[1]` must be `nums[0]`, and `up[1]` must be `nums[0] + nums[1]`.
 
 | The question | Do this |
 |---|---|
 | The number of subarrays with the sum k (560) | A map: balance → how many times. At each index, add the value of `key - k` to the count. Then store `key`. |
-| The sum of many ranges `[i, j]` (303) | An array of balances. The sum is `prefix[j + 1] - prefix[i]`. |
+| The sum of many ranges `[left, right]` (303) | An array of balances with n + 1 slots. Slot 0 is 0. The sum is `prefix[right + 1] - prefix[left]`. Each call is O(1). |
+| The pivot: the sum on the left = the sum on the right (724) | The sum before i and the sum after i, without `nums[i]`. Check from the left. With the total: after = total − before − `nums[i]`. |
 | Subarrays with a sum that is divisible by k (974) | Store the remainder `balance % k`. Two equal remainders give a sum that is divisible by k. |
 
 **Takeaways:**
+- **303. Range Sum Query - Immutable:** The array never changes. Make the balances one time, in the constructor, with an extra 0 slot at the start. Then each sum is `slot[right + 1] - slot[left]`.
 - **560. Subarray Sum Equals K:** Store each balance. At each index, look for `key - k`: each earlier balance with this value starts one subarray with the sum k.
+- **724. Find Pivot Index:** First decide what each stored sum means: here, the sum before i and the sum after i, without `nums[i]`. Then each step adds the neighbor, not `nums[i]`. Check from the left.
 
 ## Running count
 

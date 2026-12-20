@@ -7,11 +7,25 @@
 - The balance is the sum from index 0 to this index. The sum of a subarray is the difference of two balances: the later balance − the earlier balance.
 - You want the difference `k`. Thus, at each index, look for the earlier balance `key - k`. Each earlier balance with this value starts one subarray.
 - This method works with negative numbers. A sliding window does not.
+- Start with the balance before index 0, the value 0: `mapSum.put(0, 1)` in 560, and slot 0 in 303. Then a range that starts at index 0 needs no special case.
+
+**Which sum to store.** First write what the sum means, in one sentence. Then the start value and the step follow:
+
+| The sum means | Start | Step |
+|---|---|---|
+| the sum up to i, with `nums[i]` (560) | `up[0] = nums[0]` | `up[i] = up[i - 1] + nums[i]` |
+| the sum before i, without `nums[i]` (724) | `before[0] = 0` | `before[i] = before[i - 1] + nums[i - 1]` |
+| the sum after i, without `nums[i]` (724) | `after[n - 1] = 0` | `after[i] = after[i + 1] + nums[i + 1]` |
+| an extra 0 slot: `slot[i + 1]` is the sum up to i (303) | `slot[0] = 0` | `slot[i + 1] = slot[i] + nums[i]` |
+
+- If the start is 0 ("nothing before" or "nothing after"), the step adds the neighbor, not `nums[i]`.
+- A fast check: write index 1 by hand. `before[1]` must be `nums[0]`, and `up[1]` must be `nums[0] + nums[1]`.
 
 | The question | Do this |
 |---|---|
 | The number of subarrays with the sum k (560) | A map: balance → how many times. At each index, add the value of `key - k` to the count. Then store `key`. |
-| The sum of many ranges `[i, j]` (303) | An array of balances. The sum is `prefix[j + 1] - prefix[i]`. |
+| The sum of many ranges `[left, right]` (303) | An array of balances with n + 1 slots. Slot 0 is 0. The sum is `prefix[right + 1] - prefix[left]`. Each call is O(1). |
+| The pivot: the sum on the left = the sum on the right (724) | The sum before i and the sum after i, without `nums[i]`. Check from the left. With the total: after = total − before − `nums[i]`. |
 | Subarrays with a sum that is divisible by k (974) | Store the remainder `balance % k`. Two equal remainders give a sum that is divisible by k. |
 
 ## General solution
@@ -49,9 +63,87 @@ for (int num : nums) {
 - Sliding window: with negative numbers, a new number can make the sum smaller. Then the rule "too small → move right, too large → move left" fails.
 - Nested loop: correct, but O(n²).
 
-Other problems: 303 Range Sum Query - Immutable, 525 Contiguous Array (count 0 as −1, then look for the same balance), 523 Continuous Subarray Sum, 974 Subarray Sums Divisible by K.
+**Many range sums** (303):
+- Make the balances one time, before the calls. Then each range sum is one subtraction: O(1).
+- Use n + 1 slots. Slot 0 is the balance before index 0: 0. Slot `i + 1` is the sum of `nums[0..i]`.
+- The sum of `nums[left..right]` = slot `right + 1` − slot `left`.
+
+```text
+nums index:        0    1    2
+nums:             -2    0    3
+slot index:   0    1    2    3
+slot:         0   -2   -2    1
+sum of nums[0..2] = slot 3 - slot 0 = 1
+```
+
+**Which sum to store: one picture** (`nums = [1, 7, 3]`, the total is 11):
+
+```text
+index:                 0     1     2
+nums:                  1     7     3
+up to i (560):         1     8    11    with nums[i]
+before i (724):        0     1     8    without nums[i]
+after i (724):        10     3     0    without nums[i]
+slot (303):      0     1     8    11    one more slot at the start
+```
+
+- For each i: before i + `nums[i]` + after i = the total. Row 0: 0 + 1 + 10 = 11.
+- In 303, `slot[i + 1]` is the sum up to i, and `slot[i]` is the sum before i. Thus, `slot[right + 1] - slot[left]` = (the sum up to right) − (the sum before left).
+
+Other problems: 304 Range Sum Query 2D - Immutable, 525 Contiguous Array (count 0 as −1, then look for the same balance), 523 Continuous Subarray Sum, 974 Subarray Sums Divisible by K.
 
 ---
+
+## 303. Range Sum Query - Immutable (Easy) — `0303-range-sum-query-immutable.java` · `0303-range-sum-query-immutable.py`
+
+**Takeaway:** The array never changes. Make the balances one time, in the constructor, with an extra 0 slot at the start. Then each sum is `slot[right + 1] - slot[left]`.
+
+https://leetcode.com/problems/range-sum-query-immutable/
+
+**The problem in short:** A class gets an array. Then `sumRange(left, right)` is called a maximum of 10^4 times. Each call returns the sum from `nums[left]` to `nums[right]`.
+
+**Method (prefix sums with an extra 0 slot):**
+1. Slot 0 is `[0, 0]`: the sum of no numbers.
+2. For each `nums[i]`, slot `i + 1` is `[nums[i], nums[i] + the sum in slot i]`.
+3. `sumRange(left, right)`: the sum up to `right` is in slot `right + 1`. The sum before `left` is in slot `left`. Return the difference.
+
+**Visualization:** the LeetCode example.
+
+```text
+nums index:        0    1    2    3    4    5
+nums:             -2    0    3   -5    2   -1
+slot index:   0    1    2    3    4    5    6
+slot sum:     0   -2   -2    1   -4   -2   -3
+
+sumRange(0, 2) = slot 3 - slot 0 =  1 - 0    =  1
+sumRange(2, 5) = slot 6 - slot 2 = -3 - (-2) = -1
+sumRange(0, 5) = slot 6 - slot 0 = -3 - 0    = -3
+```
+
+- Slot 0 is "the sum before index 0". Thus, `left = 0` needs no special case, and no index is −1.
+
+**Complexity:** the constructor is O(n). Each `sumRange` is O(1). O(n) space.
+
+**Errors that I made:**
+- My first version walked the range in each call: O(n) for each call. With 10^4 calls on 10^4 numbers, that is about 10^8 steps.
+- `storage(left)`: `storage` is a field, not a method. Write `storage.get(left)`.
+- `right.get(1)`: `right` is the `int` parameter. I meant `rightRow.get(1)`.
+- `rightRow` sum − `leftRow` sum left out `nums[left]`: `sumRange(0, 0)` gave 0, not −2. My first fix added `nums[left]` back: `+ leftRow.get(0)`.
+- I could not think of the extra 0 slot. With it, the sum before `nums[i]` is in slot `i`. I wrote `storage.get(i + 1)`, and the first pass crashed: slot 1 did not exist yet.
+- I removed the item from the new rows, but I still read `get(SUM_POS)`, position 1. A row with one value has only position 0.
+- After the shift, `sumRange` used the old indices: first `left - 1` and `right`, then `left` and `right`. `left - 1` is −1 for `left = 0`, and slot `right` misses `nums[right]`. The sum up to `nums[right]` is in slot `right + 1`.
+
+**Traps:**
+- The sum includes the two ends: `nums[left]` and `nums[right]`.
+- The largest sum is 10^4 × 10^5 = 10^9. It fits in an `int`.
+- The extra slot moves each index by one. Draw the two index rows (nums and slots) before you write the indices.
+
+**Improvements:**
+- The item in each row is never read. Keep only the sums.
+- Use one `int[]` with `nums.length + 1` slots, not a list of lists with boxed `Integer` objects. In my test, 50 tests took 44 ms with the list rows and 5 ms with an `int[]`.
+- `.intValue()` is not necessary.
+
+**Next step:** Write the `int[]` version: `slot[i + 1] = slot[i] + nums[i]`, and `return slot[right + 1] - slot[left];`. Then try 304 Range Sum Query 2D - Immutable.
 
 ## 560. Subarray Sum Equals K (Medium) — `0560-subarray-sum-equals-k.java` · `0560-subarray-sum-equals-k.py`
 
@@ -120,3 +212,51 @@ A subarray in the middle: `nums = [5, 1, 1, 1, 5]`, `k = 3`. At `i = 3`, the bal
 - In the nested loop, `if (key == k) count++;` replaces `if (k != key) continue; count = count + 1;`.
 
 **Next step:** Solve 560 again from an empty editor. Then try 974 Subarray Sums Divisible by K: store `balance % k`.
+
+## 724. Find Pivot Index (Easy) — `0724-find-pivot-index.java` · `0724-find-pivot-index.py`
+
+**Takeaway:** First decide what each stored sum means: here, the sum before i and the sum after i, without `nums[i]`. Then each step adds the neighbor, not `nums[i]`. Check from the left.
+
+https://leetcode.com/problems/find-pivot-index/
+
+**The problem in short:** Return the leftmost index where the sum of the numbers on its left equals the sum of the numbers on its right. The number at the index is in neither sum. If there is no such index, return −1.
+
+**Method (two sums in rows):**
+1. Each row is `[nums[i], the sum after i, the sum before i]`.
+2. Right to left: the sum after the last index is 0. The sum after i = the sum after i + 1 + `nums[i + 1]`.
+3. Left to right: the sum before index 0 is 0. The sum before i = the sum before i − 1 + `nums[i - 1]`. If the two sums are equal, return i.
+4. If no index matches, return −1.
+
+**Visualization:** the LeetCode example `[1, 7, 3, 6, 5, 6]`.
+
+```text
+i   item   before   after
+0    1       0       27
+1    7       1       20
+2    3       8       17
+3    6      11       11   <- the two sums are equal: return 3
+4    5      17        6
+5    6      22        0
+```
+
+- My first version added `nums[i]` in each step. Row 3 showed 16 (7 + 3 + 6), not 11 (1 + 7 + 3). It lost `nums[0]`, and it added the pivot itself.
+
+**Complexity:** O(n) time: two passes. O(n) space for the rows. With the total sum, the space is O(1).
+
+**Errors that I made:**
+- I did not decide what each column means. The edges stored "the sum before" (0), but each step stored "the sum up to i, with `nums[i]`". Write the meaning in one sentence first.
+- Each step added `nums[i]`, not the neighbor: `nums[i - 1]` for the sum before, `nums[i + 1]` for the sum after. Row 3 showed 16, not 11.
+- I checked in the right-to-left loop. Then the first match is the rightmost pivot. LeetCode asks for the leftmost: `[0, 0, 0]` gave 2, not 0.
+
+**Traps:**
+- The number at the pivot is in neither sum.
+- Index 0 and the last index can be the pivot: the empty side has the sum 0. `[2, 1, -1]` gives 0.
+- Compare two `Integer` objects with `.equals()`, not `==`. I did this correctly.
+
+**Improvements:**
+- The first loop makes `nums.length + 1` rows. The last row is never used: `i < nums.length` is sufficient.
+- Use the names in the check: `row.get(rightToLeftPos).equals(row.get(leftToRightPos))`, not `get(1)` and `get(2)`.
+- Names that say the meaning prevent my confusion: `BEFORE_POS` and `AFTER_POS`, not `leftToRightPos` and `rightToLeftPos`.
+- No rows: calculate the total, then make one pass with an `int before`. The sum after i is `total - before - nums[i]`. In my test, 200 calls with n = 10^4 took 126 ms with the rows and 4 ms with the total sum.
+
+**Next step:** Write the total-sum version. Then solve 1991 Find the Middle Index in Array: it is the same problem.
