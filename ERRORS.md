@@ -1,6 +1,6 @@
 # Errors by cause
 
-This page groups the errors from the "Errors that I made" lists of all families by their cause. It has 210 errors from 34 problems. The number in front of each error is the problem. For the full text, open the problem in its family.
+This page groups the errors from the "Errors that I made" lists of all families by their cause. It has 220 errors from 36 problems. The number in front of each error is the problem. For the full text, open the problem in its family.
 
 Use this page to find the errors that come back. Before you submit, examine your code for the causes at the top of the table.
 
@@ -8,10 +8,10 @@ Use this page to find the errors that come back. Before you submit, examine your
 
 | Cause | Errors | Problems | How to prevent it |
 |---|---|---|---|
-| [Wrong rule in the method](#wrong-rule-in-the-method) | 46 | 2, 3, 4, 6, 7, 9, 12, 13, 14, 15, 17, 18, 22, 28, 206, 347, 503, 560, 703, 739, 2672 | Before you write code, write the rule in one sentence. Trace it on paper with a small example and with an unusual example. |
+| [Wrong rule in the method](#wrong-rule-in-the-method) | 48 | 2, 3, 4, 6, 7, 9, 12, 13, 14, 15, 17, 18, 22, 28, 206, 347, 503, 560, 703, 724, 739, 2672 | Before you write code, write the rule in one sentence. Trace it on paper with a small example and with an unusual example. |
 | [Wrong value kept or returned](#wrong-value-kept-or-returned) | 24 | 1, 2, 4, 5, 8, 9, 14, 16, 26, 27, 28, 206, 503, 560, 739, 2672 | Before you write the loop, write what the method returns. At the end, examine that the `return` uses that variable. |
-| [Java syntax and library](#java-syntax-and-library) | 30 | 2, 3, 6, 7, 8, 13, 17, 22, 28, 49, 155, 347, 503, 560, 703 | Keep the Java rules in the main README near you. Compile often, with small steps. |
-| [Off by one: indices, limits and counts](#off-by-one-indices-limits-and-counts) | 20 | 1, 5, 6, 9, 18, 19, 22, 26, 35, 49, 155, 206, 347, 560, 2672 | Write what each index means ("the next empty position", "the node before the target"). Test the smallest input and the last index. |
+| [Java syntax and library](#java-syntax-and-library) | 32 | 2, 3, 6, 7, 8, 13, 17, 22, 28, 49, 155, 303, 347, 503, 560, 703 | Keep the Java rules in the main README near you. Compile often, with small steps. |
+| [Off by one: indices, limits and counts](#off-by-one-indices-limits-and-counts) | 25 | 1, 5, 6, 9, 18, 19, 22, 26, 35, 49, 155, 206, 303, 347, 560, 724, 2672 | Write what each index means ("the next empty position", "the node before the target"). Test the smallest input and the last index. |
 | [Empty, null and edge inputs](#empty-null-and-edge-inputs) | 17 | 2, 3, 6, 7, 17, 19, 20, 35, 155, 347, 560, 2672 | Test these inputs each time: empty, one item, two items, the first item removed, negative numbers. |
 | [The int range and overflow](#the-int-range-and-overflow) | 11 | 7, 8, 9, 16, 18, 242 | Find the largest possible value. Examine the range before the multiplication, or calculate in a `long`. Cast the first value. |
 | [Wrong order of steps](#wrong-order-of-steps) | 11 | 4, 5, 21, 22, 26, 28, 206, 560 | Write the steps of one pass as a numbered list. Ask for each step: "Which value does the next step need?" |
@@ -19,7 +19,7 @@ Use this page to find the errors that come back. Before you submit, examine your
 | [Objects, not values](#objects-not-values) | 9 | 3, 6, 20, 22, 28, 49, 560 | Use `.equals()` for `String` and `Integer`. Use `Arrays.toString` and `Arrays.equals` for arrays. |
 | [Arithmetic with / and %](#arithmetic-with--and-) | 6 | 2, 4, 7, 9, 12 | `% 10` gives the last digit. `/ 10` removes it. `int / int` removes the fraction. `%` on a negative number is negative. |
 | [Loops that do not stop or do not start](#loops-that-do-not-stop-or-do-not-start) | 8 | 3, 6, 12, 14, 18, 503 | For each loop, find the line that moves it to the end. In a `while` loop, `continue` skips the update at the bottom. |
-| [Too slow](#too-slow) | 14 | 3, 15, 49, 155, 503, 560, 703, 739, 2672 | Calculate the number of steps for the largest input before you write the code. |
+| [Too slow](#too-slow) | 15 | 3, 15, 49, 155, 303, 503, 560, 703, 739, 2672 | Calculate the number of steps for the largest input before you write the code. |
 
 ## Check before you submit
 
@@ -75,6 +75,8 @@ The code did what I wrote, but the rule was not correct. This is the most freque
 - **560:** `if (val == null)` was the wrong condition. Add only when the map found `key - k`.
 - **703:** I wanted to `peek()` many times to find the k-th largest. `peek()` shows only the top.
 - **703:** I thought that all numbers must stay in the heap. A number with k bigger numbers can never be the answer again: remove it.
+- **724:** I did not decide what each column means. The edges stored "the sum before" (0), but each step stored "the sum up to i, with `nums[i]`".
+- **724:** I checked in the right-to-left loop. Then the first match is the rightmost pivot. LeetCode asks for the leftmost.
 - **739:** I read "warmer" as a lower value. Warmer is a higher value, and the answer is the number of days to wait.
 - **739:** My plan peeked only one time for each day. Day `i` can answer many days. Use a `while` loop.
 - **739:** My plan pushed `i` only when it answered no day. Always push `i`: day `i` also waits.
@@ -137,6 +139,8 @@ The code did not compile, or a library method did not do what I expected.
 - **28:** If you declare `j` in the inner `for`, you cannot examine it after the loop.
 - **49:** `new ArrayList<>({x})` is not Java. Use `new ArrayList<>(List.of(x))`.
 - **155:** `int minVal = ...` in the constructor made a new local variable. The field stayed 0. Remove the type.
+- **303:** `storage(left)`: a field is not a method. Write `storage.get(left)`.
+- **303:** `right.get(1)`: `right` is the `int` parameter, not the row. I meant `rightRow.get(1)`.
 - **347:** The `;` was inside the parentheses of `new PriorityQueue<>(...)`, and the `;` after `)` was missing.
 - **347:** `heap.size` without `()`. `size()` is a method.
 - **347:** `heap.pool()` is not a method. The name is `poll()`.
@@ -174,8 +178,13 @@ An index, a loop limit or a count was one step too large or too small.
 - **155:** A push after a pop wrote over the top item. `set` used the index of the top item, not the next free slot.
 - **155:** I thought that each index needs `- 1`, because indices start at 0. Only the top item is at `topPosition - 1`. The next free slot is `topPosition`.
 - **206:** `while (next.next != null)` stopped two nodes too early. Do the loop while `curr != null`.
+- **303:** `rightRow` sum − `leftRow` sum left out `nums[left]`.
+- **303:** With the extra 0 slot, the sum before `nums[i]` is in slot `i`, not `i + 1`.
+- **303:** A row with one value has only position 0, but I read position 1 (`SUM_POS`).
+- **303:** After the shift, `sumRange` used the old indices (`left - 1`, `right`). The sum up to `nums[right]` is in slot `right + 1`.
 - **347:** `size() > k + 1` kept k + 1 numbers in the heap. Use `size() > k`.
 - **560:** The outer loop `i < nums.length - 1` did not start a subarray at the last index.
+- **724:** Each step added `nums[i]`, not the neighbor (`nums[i - 1]` for the sum before, `nums[i + 1]` for the sum after).
 - **2672:** I used `i` (the query number) as the position. The position is `query[0]`.
 
 ## Empty, null and edge inputs
@@ -315,6 +324,7 @@ The result was correct, but the method did too much work.
 - **49:** I compared each word with each group key: 50 million comparisons. Make a key from each word, and let the map find it.
 - **155:** I wanted to make a new array for each push and each pop: O(n) for each call. Keep one list and a `top` index: O(1).
 - **155:** `printf` in `pop` in the submission. Remove the debug output before you submit.
+- **303:** My first version walked the range in each call: about 10^8 steps for 10^4 calls on 10^4 numbers. Do the work one time, in the constructor.
 - **503:** I thought that each `i` needs an inner loop of 2n steps: O(n²). One loop of 2n steps in total is sufficient.
 - **503:** `printf` in the loop: 1515 ms, not 74 ms. Remove the debug output before you submit.
 - **560:** I stored each prefix as a copied list: O(n²) or more. The problem asks only for the number.

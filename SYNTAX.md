@@ -53,6 +53,7 @@ The numbers in the tables are the problems that use the syntax. The column "Pyth
 | `Arrays.toString(count)` | `str(count)`, or `tuple(count)` as a key | 242 | A `list` cannot be a `dict` key (`TypeError: unhashable`). Use `tuple(count)`. |
 | `Arrays.copyOfRange(nums, a, b)` | `nums[a:b]` | 35 | The slice also makes a copy. |
 | `Arrays.fill(result, -1)` | `result = [-1] * n` | 503 | `[-1] * n` is correct for numbers. For a list of lists, use `[[] for _ in range(n)]`. |
+| `int[] prefix = new int[n + 1];`, then `prefix[i + 1] = prefix[i] + nums[i];` | `list(itertools.accumulate(nums, initial=0))` | 303 | `initial=0` puts the extra 0 slot at the start. |
 | `nums[i]` after the end | `nums[i]` after the end | — | `IndexError`. But `nums[-1]` gives the **last** item, without an error. |
 
 ### Maps
