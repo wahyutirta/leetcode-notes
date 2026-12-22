@@ -1,6 +1,6 @@
 # Errors by cause
 
-This page groups the errors from the "Errors that I made" lists of all families by their cause. It has 224 errors from 37 problems. The number in front of each error is the problem. For the full text, open the problem in its family.
+This page groups the errors from the "Errors that I made" lists of all families by their cause. It has 226 errors from 38 problems. The number in front of each error is the problem. For the full text, open the problem in its family.
 
 Use this page to find the errors that come back. Before you submit, examine your code for the causes at the top of the table.
 
@@ -8,7 +8,7 @@ Use this page to find the errors that come back. Before you submit, examine your
 
 | Cause | Errors | Problems | How to prevent it |
 |---|---|---|---|
-| [Wrong rule in the method](#wrong-rule-in-the-method) | 50 | 2, 3, 4, 6, 7, 9, 12, 13, 14, 15, 17, 18, 22, 28, 206, 347, 496, 503, 560, 703, 724, 739, 2672 | Before you write code, write the rule in one sentence. Trace it on paper with a small example and with an unusual example. |
+| [Wrong rule in the method](#wrong-rule-in-the-method) | 52 | 2, 3, 4, 6, 7, 9, 12, 13, 14, 15, 17, 18, 22, 28, 206, 347, 496, 503, 560, 703, 724, 739, 1046, 2672 | Before you write code, write the rule in one sentence. Trace it on paper with a small example and with an unusual example. |
 | [Wrong value kept or returned](#wrong-value-kept-or-returned) | 24 | 1, 2, 4, 5, 8, 9, 14, 16, 26, 27, 28, 206, 503, 560, 739, 2672 | Before you write the loop, write what the method returns. At the end, examine that the `return` uses that variable. |
 | [Java syntax and library](#java-syntax-and-library) | 32 | 2, 3, 6, 7, 8, 13, 17, 22, 28, 49, 155, 303, 347, 503, 560, 703 | Keep the Java rules in the main README near you. Compile often, with small steps. |
 | [Off by one: indices, limits and counts](#off-by-one-indices-limits-and-counts) | 25 | 1, 5, 6, 9, 18, 19, 22, 26, 35, 49, 155, 206, 303, 347, 560, 724, 2672 | Write what each index means ("the next empty position", "the node before the target"). Test the smallest input and the last index. |
@@ -82,6 +82,8 @@ The code did what I wrote, but the rule was not correct. This is the most freque
 - **739:** I read "warmer" as a lower value. Warmer is a higher value, and the answer is the number of days to wait.
 - **739:** My plan peeked only one time for each day. Day `i` can answer many days. Use a `while` loop.
 - **739:** My plan pushed `i` only when it answered no day. Always push `i`: day `i` also waits.
+- **1046:** I thought that I must change the array, as in LeetCode's explanation. The heap is the set of stones that are left.
+- **1046:** My first version added a stone of weight 0 when two stones were equal. LeetCode removes both. Add the difference only if it is more than 0.
 - **2672:** I thought that a second paint on the same position resets the count. A paint changes only the pairs next to the position.
 - **2672:** I counted only the pairs of the new color. The answer counts the pairs of all colors.
 - **2672:** I did not take away the old pairs before the paint.

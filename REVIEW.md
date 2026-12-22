@@ -209,13 +209,14 @@ Problems: 49, 242. Family: [anagram](anagram/).
 
 ## Top k
 
-Problems: 347, 703. Family: [top-k](top-k/).
+Problems: 347, 703, 1046. Family: [top-k](top-k/).
 
 **To find the top k items, keep only k candidates in a min-heap, or put the items in buckets by their count.**
 
 - A min-heap with a maximum of k items keeps the k best items. If the heap has k + 1 items, `poll()` removes the worst item. That item cannot be in the top k.
 - If the key is a count, the count is between 1 and n. Then use the count as an index. You do not have to sort or compare.
 - `PriorityQueue` is a min-heap: `peek()` gives the smallest item. To get the k-th largest with `peek()`, keep only the k largest items (703).
+- If each step needs the largest item again, use a max-heap of all items. The heap is the set of items that are left: you do not change the array (1046).
 
 | The question | Do this |
 |---|---|
@@ -223,10 +224,12 @@ Problems: 347, 703. Family: [top-k](top-k/).
 | The k largest items, or the k-th largest item (215) | A min-heap with a maximum of k items. The top of the heap is the k-th largest item. |
 | The k-th largest item after each new number (703) | The same min-heap, as a field of the class. It lives between the calls. Return `peek()`. |
 | The k closest points (973) | A max-heap of the distances with a maximum of k items. `poll()` removes the point that is farthest. |
+| The two largest items in each turn, until one item is left (1046) | A max-heap: `new PriorityQueue<>(Collections.reverseOrder())`. Each turn: `poll()` two times, then add the result back. |
 
 **Takeaways:**
 - **347. Top K Frequent Elements:** A count is between 1 and n. Use the count as the index of a bucket, and read the buckets from the highest count.
 - **703. Kth Largest Element in a Stream:** Keep a min-heap with only the k largest numbers, as a field of the class. Its top is the k-th largest.
+- **1046. Last Stone Weight:** A max-heap holds the stones that are left. Each turn: `poll()` the two heaviest, and add the difference back if it is more than 0. The heap replaces the array of the example.
 
 ## Prefix sum
 
