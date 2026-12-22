@@ -7,6 +7,7 @@
 - A min-heap with a maximum of k items keeps the k best items. If the heap has k + 1 items, `poll()` removes the worst item. That item cannot be in the top k.
 - If the key is a count, the count is between 1 and n. Then use the count as an index. You do not have to sort or compare.
 - `PriorityQueue` is a min-heap: `peek()` gives the smallest item. To get the k-th largest with `peek()`, keep only the k largest items (703).
+- If each step needs the largest item again, use a max-heap of all items. The heap is the set of items that are left: you do not change the array (1046).
 
 | The question | Do this |
 |---|---|
@@ -14,6 +15,7 @@
 | The k largest items, or the k-th largest item (215) | A min-heap with a maximum of k items. The top of the heap is the k-th largest item. |
 | The k-th largest item after each new number (703) | The same min-heap, as a field of the class. It lives between the calls. Return `peek()`. |
 | The k closest points (973) | A max-heap of the distances with a maximum of k items. `poll()` removes the point that is farthest. |
+| The two largest items in each turn, until one item is left (1046) | A max-heap: `new PriorityQueue<>(Collections.reverseOrder())`. Each turn: `poll()` two times, then add the result back. |
 
 ## General solution
 
@@ -67,6 +69,20 @@ add(5)     [5, 5, 8]      4 is removed     -> 5
 add(10)    [5, 8, 10]     5 is removed     -> 5
 add(9)     [8, 9, 10]     5 is removed     -> 8
 add(4)     [8, 9, 10]     4 is removed     -> 8
+```
+
+**The largest item again and again** (1046):
+- Put all items in a max-heap. The heap is the set of items that are left.
+- Each turn: `poll()` the two largest items. If the result is more than 0, add it back.
+- The loop runs while the heap has 2 or more items. Each turn removes at least one item, so the loop stops.
+
+```text
+[2, 7, 4, 1, 8, 1]
+poll 8, 7 -> add 1      heap: 4 2 1 1 1
+poll 4, 2 -> add 2      heap: 2 1 1 1
+poll 2, 1 -> add 1      heap: 1 1 1
+poll 1, 1 -> 0: nothing heap: 1
+one stone is left: 1
 ```
 
 Other problems: 215 Kth Largest Element in an Array, 692 Top K Frequent Words, 973 K Closest Points to Origin, 451 Sort Characters By Frequency (buckets).
@@ -176,3 +192,48 @@ add(4)    4 > 8: no       [8, 9, 10]     8
 - Change the names: `storage` to `heap`, and `maxSize` to `k`.
 
 **Next step:** Solve 215 Kth Largest Element in an Array with the same min-heap. Then try 973 K Closest Points to Origin.
+
+## 1046. Last Stone Weight (Easy) — `1046-last-stone-weight.java` · `1046-last-stone-weight.py`
+
+**Takeaway:** A max-heap holds the stones that are left. Each turn: `poll()` the two heaviest, and add the difference back if it is more than 0. The heap replaces the array of the example.
+
+https://leetcode.com/problems/last-stone-weight/
+
+**The problem in short:** In each turn, smash the two heaviest stones. Equal stones are both destroyed. If not, the heavier stone gets the difference as its new weight. Return the weight of the last stone, or 0.
+
+**Method (a max-heap of all stones):**
+1. Put all stones in a max-heap.
+2. While the heap has 2 or more stones: `poll()` the two heaviest. If the difference is more than 0, add it back.
+3. Return the top, or 0 if the heap is empty.
+
+**Visualization:** the LeetCode example `[2, 7, 4, 1, 8, 1]`.
+
+```text
+turn   poll       difference   heap after (any order)
+1      8, 7       1            4 2 1 1 1
+2      4, 2       2            2 1 1 1
+3      2, 1       1            1 1 1
+4      1, 1       0: nothing   1
+the heap has 1 stone: return 1
+```
+
+- The heap is the same as the array in LeetCode's explanation. Only the order is different, and the order does not matter: `poll()` always gives the heaviest stone.
+
+**Complexity:** O(n log n): each turn removes at least one stone, and each heap operation is O(log n). O(n) space.
+
+**Errors that I made:**
+- I thought that I must change the array, as in LeetCode's explanation. The array in the explanation is only a picture of the stones that are left. The heap is that picture.
+- My first version added a stone of weight 0 when two stones were equal. LeetCode removes both stones. The answer was correct, because a 0 changes no result, but it costs extra turns. Add the difference only if it is more than 0.
+
+**Traps:**
+- The heaviest stone comes first, so the difference is never negative: `Math.abs` is not necessary.
+- If no stone is left, return 0. `peek()` on an empty heap returns `null`.
+- The order of the stones does not matter. Only the two heaviest stones matter in each turn.
+
+**Improvements:**
+- `Collections.reverseOrder()` does the same as `(a, b) -> Integer.compare(b, a)`.
+- `int firstStone = maxWeightHeap.poll();`: `.intValue()` is not necessary.
+- `firstStone - secondStone` without `Math.abs`.
+- With only 30 stones, a sort in each turn also works. The heap is the clean way, and it is fast for large inputs too.
+
+**Next step:** Solve 215 Kth Largest Element in an Array. Then try 1985 Find the Kth Largest Integer in the Array.
