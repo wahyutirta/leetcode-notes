@@ -93,7 +93,7 @@ Problems: 2, 19, 21, 206. Family: [linked-list](linked-list/).
 
 ## Stack
 
-Problems: 20, 155, 496, 503, 739. Family: [stack](stack/).
+Problems: 20, 155, 496, 503, 739, 901. Family: [stack](stack/).
 
 **Use a stack when an item waits for a later item that answers it, and the newest waiting item gets its answer first. To give the minimum in O(1), each item keeps the minimum at its level.**
 
@@ -104,12 +104,14 @@ Problems: 20, 155, 496, 503, 739. Family: [stack](stack/).
 | How many days until a warmer day? (739) | Push the index of each day. While today is warmer than the day on top, pop that day `d` and write `answer[d] = i - d`. Then push today. |
 | The next greater number in a circular array (503) | Walk two rounds with `i % n`. Push only in round 1. The items that stay in the stack get −1. |
 | The next greater number for the values of another array (496) | One pass over the big array with the stack. Store `value → next greater` in a map. Then read the map for each value. |
+| The span: the days in a row, back from today, with a price <= today (901) | A stack of `[price, span]`. Pop while the top price <= today, and add its span. Push `[today, span]`. |
 
 - A string with an odd length is never valid (20).
 - With an array or a list and a `top` index, `top` is the number of items. The top item is at `top - 1`. The next free slot is `top` (155).
 - If the answer is a distance, push the index, not the value (739).
 - Fill the result with the "not found" value before the loop. Then the loop only writes the answers that it finds (503).
 - Read the word "first". "The first greater number to the right" is a stack. "The biggest number to the right" is one pass from the right, with no stack (496).
+- An item can keep a count of the items that it removed (its span). Then one pop jumps over many days (901). It is the same idea as the minimum at each level in 155.
 
 **Takeaways:**
 - **20. Valid Parentheses:** Push each opening bracket. Each closing bracket must match the top of the stack.
@@ -117,6 +119,7 @@ Problems: 20, 155, 496, 503, 739. Family: [stack](stack/).
 - **496. Next Greater Element I:** Run the 739 stack one time on `nums2`, and store `value → next greater` in a map. Then each value of `nums1` is one map lookup. Only the order of `nums2` matters.
 - **503. Next Greater Element II:** Walk the array two times with `i % n`. Push only in round 1. Round 2 only answers. The items that stay in the stack have no greater number: −1.
 - **739. Daily Temperatures:** The stack holds the days that still wait. When a warmer day comes, pop each colder day `d` and write `answer[d] = i - d`.
+- **901. Online Stock Span:** A stack of `[price, span]`. Pop each top price that is less than or equal to today's price, and add its span. One pop jumps over all the days that the popped day already covered.
 
 ## Backtracking
 
