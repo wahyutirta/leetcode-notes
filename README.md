@@ -46,7 +46,7 @@ Each `.py` file has the same solution in Python 3, with the same steps. You can 
 | [sliding-window](sliding-window/) | a window that moves forward on a subarray or a substring | 3, 28 |
 | [binary-search](binary-search/) | make the search range half as large in each step | 35 |
 | [linked-list](linked-list/) | order of pointer updates, dummy node, reverse, two pointers | 2, 19, 21, 206 |
-| [stack](stack/) | last in, first out; each item can keep the minimum at its level; a monotonic stack for the next larger value | 20, 155, 496, 503, 739 |
+| [stack](stack/) | last in, first out; each item can keep the minimum at its level; a monotonic stack for the next larger value | 20, 155, 496, 503, 739, 901 |
 | [backtracking](backtracking/) | make each partial result one step longer, for all choices | 17, 22 |
 | [math-and-simulation](math-and-simulation/) | digits with `/` and `%`, the `int` range, carry, cycles, symbol rules | 6, 7, 8, 12, 13 |
 | [arrays-and-strings](arrays-and-strings/) | scan the input directly, and keep the answer so far | 14 |
@@ -97,6 +97,7 @@ Each `.py` file has the same solution in Python 3, with the same steps. You can 
 | 703 | Kth Largest Element in a Stream | Easy | [top-k](top-k/) | a min-heap with only the k largest numbers, as a field of the class; `peek()` is the answer |
 | 724 | Find Pivot Index | Easy | [prefix-sum](prefix-sum/) | the sum before i and the sum after i, without `nums[i]`; check from the left |
 | 739 | Daily Temperatures | Medium | [stack](stack/) | a stack of the days that wait; a warmer day pops them: `answer[d] = i - d` |
+| 901 | Online Stock Span | Medium | [stack](stack/) | a stack of `[price, span]`; pop while the top price <= today, and add its span |
 | 2672 | Number of Adjacent Elements With the Same Color | Medium | [running-count](running-count/) | keep one count; take away the old pairs, paint, then add the new pairs |
 
 ## Pattern summary
@@ -137,6 +138,7 @@ Each `.py` file has the same solution in Python 3, with the same steps. You can 
 - Next warmer or larger value (monotonic stack): push the index of each waiting item. While the new item is larger than the top item, pop the top `d` and write `answer[d] = i - d`. Then push `i`. O(n).
 - Circular array (503): walk two rounds with `i % n`. Push only in round 1. Fill the result with −1 before the loop.
 - Next greater for the values of another array (496): run the stack on the big array, and store `value → next greater` in a map. Then read the map.
+- Look back, the span (901): a stack of `[price, span]`. Pop while the top price <= today, and add its span.
 - With a `top` index: `top` is the number of items. The top item is at `top - 1`. The next free slot is `top`.
 
 **Anagram key** (the same letters in any order):
@@ -184,6 +186,7 @@ Each `.py` file has the same solution in Python 3, with the same steps. You can 
 | the next warmer day, the next larger value, how many days until | monotonic stack: push the index; a larger value pops the waiting items |
 | circular array, the next greater number, search circularly | monotonic stack: two rounds with `i % n`; push only in round 1 |
 | the next greater number of each value of a subset (nums1 in nums2) | the stack on nums2, then a map `value → next greater` |
+| span, the days in a row back from today, less than or equal to today | a stack of `[price, span]`; pop and add the span |
 
 ## What to loop
 
@@ -230,6 +233,7 @@ When I don't know what to loop, I ask: **"What do I do again and again, and how 
 - "design a class" → each method does one small step. (155)
 - "stream", "add" a number → no loop in `add`: a min-heap keeps the k largest numbers. The constructor looks at each number one time. (703)
 - "Immutable", "sum of a range" → one loop over `nums` in the constructor, and no loop in `sumRange`. (303)
+- "span", "next(price)" → no loop over the old days: a `while` pops the smaller prices, and each pop jumps over many days. (901)
 
 ## Reading the limits
 
@@ -331,6 +335,7 @@ The limits (LeetCode calls them "Constraints") are not noise. Before I code, I r
 - If `top` is the number of items, the top item is at `top - 1`, and the next free slot is `top`.
 - `new Integer(x)` is deprecated. Write `list.add(x)`. Java changes the `int` into an `Integer` automatically.
 - `Stack` is an old class, and it is slow. Use `ArrayDeque` (`push`, `pop`, `peek`, `isEmpty`).
+- On an empty `ArrayDeque`, `peek()` returns `null`, but `pop()` throws an exception. `ArrayDeque` does not allow `null` items.
 - `pop()` returns the item that it removes. Write `int day = stack.pop();`. You do not need `peek()` before `pop()`.
 - A `for` loop examines its condition again before each pass. `i < stack.size()` reads the new size after each pop, and the loop stops in the middle. To pop all items, use `while (!stack.isEmpty())`.
 - `while (!stack.isEmpty())` with an `if` inside: if the `if` is false, nothing changes, and the loop never stops. Put all the conditions in the `while`.
@@ -391,6 +396,7 @@ Each `.py` file does the same steps as its `.java` file. These are the differenc
 - [ ] 303 Range Sum Query - Immutable: write the `int[]` version with `nums.length + 1` slots.
 - [ ] 724 Find Pivot Index: write the total-sum version with one `int before`. Then solve 1991 Find the Middle Index in Array.
 - [ ] 496 Next Greater Element I: trace the example by hand before you code. Then solve 901 Online Stock Span.
+- [ ] 901 Online Stock Span: put the condition in the `while`. Then solve 1475 Final Prices With a Special Discount in a Shop.
 - [ ] Solve 3 problems again from an empty editor after some days (1 / 3: 206 Reverse Linked List ✓).
 
 ## How I practice

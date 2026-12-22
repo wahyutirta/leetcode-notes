@@ -87,6 +87,7 @@ The numbers in the tables are the problems that use the syntax. The column "Pyth
 | `ListNode dummy = new ListNode(0);` | `dummy = ListNode(0)` | 19 | No `new`. |
 | `stack.push(c)`, `stack.pop()`, `stack.peek()` | `stack.append(c)`, `stack.pop()`, `stack[-1]` | 20, 503, 739 | `pop()` on an empty list is an `IndexError`. Examine `if not stack` first. |
 | `while (!s.isEmpty() && t[s.peek()] < t[i])` | `while stack and t[stack[-1]] < t[i]:` | 503, 739 | `stack[-1]` on an empty list is an `IndexError`. Put `stack and` first. |
+| `Deque<int[]> ad = new ArrayDeque<>();`, `ad.push(new int[] {p, c});` | `stack.append((p, c))` | 901 | A tuple is a good pair in Python: `p, c = stack[-1]`. |
 
 ### Heap
 

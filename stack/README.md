@@ -11,12 +11,14 @@
 | How many days until a warmer day? (739) | Push the index of each day. While today is warmer than the day on top, pop that day `d` and write `answer[d] = i - d`. Then push today. |
 | The next greater number in a circular array (503) | Walk two rounds with `i % n`. Push only in round 1. The items that stay in the stack get −1. |
 | The next greater number for the values of another array (496) | One pass over the big array with the stack. Store `value → next greater` in a map. Then read the map for each value. |
+| The span: the days in a row, back from today, with a price <= today (901) | A stack of `[price, span]`. Pop while the top price <= today, and add its span. Push `[today, span]`. |
 
 - A string with an odd length is never valid (20).
 - With an array or a list and a `top` index, `top` is the number of items. The top item is at `top - 1`. The next free slot is `top` (155).
 - If the answer is a distance, push the index, not the value (739).
 - Fill the result with the "not found" value before the loop. Then the loop only writes the answers that it finds (503).
 - Read the word "first". "The first greater number to the right" is a stack. "The biggest number to the right" is one pass from the right, with no stack (496).
+- An item can keep a count of the items that it removed (its span). Then one pop jumps over many days (901). It is the same idea as the minimum at each level in 155.
 
 ## General solution
 
@@ -87,7 +89,12 @@ the items that stay in the stack keep the "not found" value
 - Then read the map for each value of `nums1`. A value that never popped is not in the map: −1.
 - The stack can hold values, not indices, because all values are different.
 
-Other problems with a stack: 150 Evaluate Reverse Polish Notation, 901 Online Stock Span and 84 Largest Rectangle in Histogram (monotonic stack).
+**Look back: the span** (901):
+- Here the current item gets the answer, not the popped items. Each pop adds the span of the popped item to today's span.
+- Each item keeps the span that it covers. Thus, the stack does not need the days that a pop removed: the span counts them.
+- Each price goes into the stack one time and comes out a maximum of one time. Thus, each call is O(1) on average.
+
+Other problems with a stack: 150 Evaluate Reverse Polish Notation, 1475 Final Prices With a Special Discount in a Shop and 84 Largest Rectangle in Histogram (monotonic stack).
 
 ---
 
@@ -370,3 +377,48 @@ answer = [1, 1, 4, 2, 1, 1, 0, 0]
 - The name `answear` has a typo. Write `answer`.
 
 **Next step:** Solve 739 again from an empty editor with an `int[]` stack and a `top` index. Then solve 496 Next Greater Element I with the same stack.
+
+## 901. Online Stock Span (Medium) — `0901-online-stock-span.java` · `0901-online-stock-span.py`
+
+**Takeaway:** A stack of `[price, span]`. Pop each top price that is less than or equal to today's price, and add its span. One pop jumps over all the days that the popped day already covered.
+
+https://leetcode.com/problems/online-stock-span/
+
+**The problem in short:** `next(price)` gives one more day. Return the number of days in a row, back from today, with a price less than or equal to today's price. Today counts.
+
+**Method (a stack of [price, span]):**
+1. Start with `countDay = 1`: today.
+2. While the stack is not empty and the top price is less than or equal to today's price: add the top span to `countDay`, and pop.
+3. Push `[price, countDay]`. Return `countDay`.
+
+**Visualization:** the LeetCode example.
+
+```text
+next(price)  pops (add the span)   countDay   stack after (bottom -> top)
+100          —                     1          [100,1]
+80           —                     1          [100,1] [80,1]
+60           —                     1          [100,1] [80,1] [60,1]
+70           [60,1]                2          [100,1] [80,1] [70,2]
+60           —                     1          [100,1] [80,1] [70,2] [60,1]
+75           [60,1] [70,2]         4          [100,1] [80,1] [75,4]
+85           [75,4] [80,1]         6          [100,1] [85,6]
+```
+
+- `next(85)`: the pop of `[75,4]` adds 4 days at once (75, 60, 70, 60). The stack does not keep those days, because the span counts them.
+
+**Complexity:** each price goes into the stack one time and comes out a maximum of one time. Thus, `next` is O(1) on average. O(n) space.
+
+**Errors that I made:** None. My first version passed. Then I changed `Stack<List<Integer>>` to `ArrayDeque<int[]>`.
+
+**Traps:**
+- "Less than or equal": an equal price continues the span. Use `<=`, not `<`.
+- Today counts: start at 1.
+- `ArrayDeque` has `isEmpty()`, not `empty()`. On an empty `ArrayDeque`, `peek()` returns `null`.
+
+**Improvements:**
+- Put the condition in the `while`: `while (!ad.isEmpty() && ad.peek()[0] <= price)`. Then you do not need the `if`, the `else` and the `break`.
+- `countDay = countDay + ad.pop()[1];` reads the span and pops in one line.
+- Remove the commented-out `storage` lines.
+- Declare the field as `Deque<int[]>`: the type of a field can be the interface.
+
+**Next step:** Solve 1475 Final Prices With a Special Discount in a Shop: the next smaller or equal price. Then try 84 Largest Rectangle in Histogram.
