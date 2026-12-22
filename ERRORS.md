@@ -1,6 +1,6 @@
 # Errors by cause
 
-This page groups the errors from the "Errors that I made" lists of all families by their cause. It has 220 errors from 36 problems. The number in front of each error is the problem. For the full text, open the problem in its family.
+This page groups the errors from the "Errors that I made" lists of all families by their cause. It has 224 errors from 37 problems. The number in front of each error is the problem. For the full text, open the problem in its family.
 
 Use this page to find the errors that come back. Before you submit, examine your code for the causes at the top of the table.
 
@@ -8,7 +8,7 @@ Use this page to find the errors that come back. Before you submit, examine your
 
 | Cause | Errors | Problems | How to prevent it |
 |---|---|---|---|
-| [Wrong rule in the method](#wrong-rule-in-the-method) | 48 | 2, 3, 4, 6, 7, 9, 12, 13, 14, 15, 17, 18, 22, 28, 206, 347, 503, 560, 703, 724, 739, 2672 | Before you write code, write the rule in one sentence. Trace it on paper with a small example and with an unusual example. |
+| [Wrong rule in the method](#wrong-rule-in-the-method) | 50 | 2, 3, 4, 6, 7, 9, 12, 13, 14, 15, 17, 18, 22, 28, 206, 347, 496, 503, 560, 703, 724, 739, 2672 | Before you write code, write the rule in one sentence. Trace it on paper with a small example and with an unusual example. |
 | [Wrong value kept or returned](#wrong-value-kept-or-returned) | 24 | 1, 2, 4, 5, 8, 9, 14, 16, 26, 27, 28, 206, 503, 560, 739, 2672 | Before you write the loop, write what the method returns. At the end, examine that the `return` uses that variable. |
 | [Java syntax and library](#java-syntax-and-library) | 32 | 2, 3, 6, 7, 8, 13, 17, 22, 28, 49, 155, 303, 347, 503, 560, 703 | Keep the Java rules in the main README near you. Compile often, with small steps. |
 | [Off by one: indices, limits and counts](#off-by-one-indices-limits-and-counts) | 25 | 1, 5, 6, 9, 18, 19, 22, 26, 35, 49, 155, 206, 303, 347, 560, 724, 2672 | Write what each index means ("the next empty position", "the node before the target"). Test the smallest input and the last index. |
@@ -18,8 +18,8 @@ Use this page to find the errors that come back. Before you submit, examine your
 | [Types and casts](#types-and-casts) | 14 | 1, 7, 8, 17, 155, 242, 347, 703 | Know the type of each expression. `char + int` is an `int`. A cast applies only to the value immediately after it. |
 | [Objects, not values](#objects-not-values) | 9 | 3, 6, 20, 22, 28, 49, 560 | Use `.equals()` for `String` and `Integer`. Use `Arrays.toString` and `Arrays.equals` for arrays. |
 | [Arithmetic with / and %](#arithmetic-with--and-) | 6 | 2, 4, 7, 9, 12 | `% 10` gives the last digit. `/ 10` removes it. `int / int` removes the fraction. `%` on a negative number is negative. |
-| [Loops that do not stop or do not start](#loops-that-do-not-stop-or-do-not-start) | 8 | 3, 6, 12, 14, 18, 503 | For each loop, find the line that moves it to the end. In a `while` loop, `continue` skips the update at the bottom. |
-| [Too slow](#too-slow) | 15 | 3, 15, 49, 155, 303, 503, 560, 703, 739, 2672 | Calculate the number of steps for the largest input before you write the code. |
+| [Loops that do not stop or do not start](#loops-that-do-not-stop-or-do-not-start) | 9 | 3, 6, 12, 14, 18, 496, 503 | For each loop, find the line that moves it to the end. In a `while` loop, `continue` skips the update at the bottom. |
+| [Too slow](#too-slow) | 16 | 3, 15, 49, 155, 303, 496, 503, 560, 703, 739, 2672 | Calculate the number of steps for the largest input before you write the code. |
 
 ## Check before you submit
 
@@ -63,6 +63,8 @@ The code did what I wrote, but the rule was not correct. This is the most freque
 - **206:** A dummy node in front was turned like a real node. `prev = null` already does its function.
 - **347:** A max-heap with `if (size() > k) poll()`: `poll()` removed the most frequent number. The heap type and the size limit must agree.
 - **347:** Bucket sort with an `int[]`: two numbers with the same count wrote to the same position. A bucket must be a list.
+- **496:** I thought that the different order of `nums1` and `nums2` needs 2n steps. Only the order of `nums2` matters. 2n steps are for a circular array.
+- **496:** My first version stored the biggest number so far, from the left. The problem asks for the first greater number to the right.
 - **503:** I thought that 739 skips the day or stops the loop when no warmer day comes. The day stays in the stack, and its answer stays 0.
 - **503:** The current item got the value from the stack. The item that waits on the stack gets the answer: `result[top] = nums[i % n]`.
 - **503:** An `if` popped only one item. Use a `while` loop.
@@ -309,6 +311,7 @@ The loop condition or the loop update was not correct.
 - **14:** `while (true)` had no `break` for `i = 0`.
 - **14:** `isMatch = false` and then `while (isMatch)`: the loop never ran.
 - **18:** `continue` in a `while` loop skipped `j = j + 1`. Use a `for` loop.
+- **496:** `for (int i = 0; i < nums.length; val++)` increased `val`, not `i`. `i` stayed 0, and LeetCode gave Time Limit Exceeded.
 - **503:** `while (!stackPos.empty())` with an `if` inside: when the `if` was false, nothing popped, and the loop never stopped (three versions). Put the comparison in the `while` condition.
 - **503:** `for (i = 0; i < stackPos.size(); i++)` with a `pop` inside stopped in the middle. `size()` gets smaller while `i` gets bigger. Use `while (!stackPos.empty())`.
 
@@ -325,6 +328,7 @@ The result was correct, but the method did too much work.
 - **155:** I wanted to make a new array for each push and each pop: O(n) for each call. Keep one list and a `top` index: O(1).
 - **155:** `printf` in `pop` in the submission. Remove the debug output before you submit.
 - **303:** My first version walked the range in each call: about 10^8 steps for 10^4 calls on 10^4 numbers. Do the work one time, in the constructor.
+- **496:** `printf` in the submission. Remove the debug output before you submit.
 - **503:** I thought that each `i` needs an inner loop of 2n steps: O(n²). One loop of 2n steps in total is sufficient.
 - **503:** `printf` in the loop: 1515 ms, not 74 ms. Remove the debug output before you submit.
 - **560:** I stored each prefix as a copied list: O(n²) or more. The problem asks only for the number.

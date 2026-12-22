@@ -62,6 +62,7 @@ The numbers in the tables are the problems that use the syntax. The column "Pyth
 |---|---|---|---|
 | `new HashMap<>()`, `Map.of(k, v, ...)` | `{}`, `{k: v, ...}` | 17, 22, 49 / 13, 20, 22 | `{}` is an empty `dict`. `{x}` is a `set`, not a list. |
 | `map.get(k)` | `d.get(k)` or `d[k]` | 13, 17, 20, 22, 49 | `d[k]` for a key that is not there is a `KeyError`. `d.get(k)` returns `None`. `d.get(k, 0)` replaces `getOrDefault`. |
+| `map.getOrDefault(k, -1)` | `d.get(k, -1)` | 496 | Without a default, `d.get(k)` returns `None` for a missing key. |
 | `map.put(k, v)` | `d[k] = v` | 17, 49 | — |
 | `map.containsKey(k)` | `k in d` | 20 | — |
 | `map.values()` | `list(d.values())` | 49 | `d.values()` is a view. To return a list, use `list(...)`. |

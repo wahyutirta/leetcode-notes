@@ -10,11 +10,13 @@
 | Give the minimum of the stack in O(1) (155) | Push the value and the minimum at its level: `min(value, the minimum below)`. After a pop, the new top item has the correct minimum. |
 | How many days until a warmer day? (739) | Push the index of each day. While today is warmer than the day on top, pop that day `d` and write `answer[d] = i - d`. Then push today. |
 | The next greater number in a circular array (503) | Walk two rounds with `i % n`. Push only in round 1. The items that stay in the stack get −1. |
+| The next greater number for the values of another array (496) | One pass over the big array with the stack. Store `value → next greater` in a map. Then read the map for each value. |
 
 - A string with an odd length is never valid (20).
 - With an array or a list and a `top` index, `top` is the number of items. The top item is at `top - 1`. The next free slot is `top` (155).
 - If the answer is a distance, push the index, not the value (739).
 - Fill the result with the "not found" value before the loop. Then the loop only writes the answers that it finds (503).
+- Read the word "first". "The first greater number to the right" is a stack. "The biggest number to the right" is one pass from the right, with no stack (496).
 
 ## General solution
 
@@ -71,7 +73,7 @@ answer = [0, 2, 1, 0]
 fill answer with the "not found" value
 for each item i:
     while the stack is not empty AND item i answers the top item:
-        answer[top] = ...        (739: i - top, 503: nums[i])
+        answer[top] = ...        (739: i - top, 503: nums[i], 496: map.put(top, nums2[i]))
         pop
     push i                       (503: only in round 1)
 the items that stay in the stack keep the "not found" value
@@ -80,7 +82,12 @@ the items that stay in the stack keep the "not found" value
 - Put all the rules for a pop in the `while` condition. Then each pass of the `while` loop pops one item, and the loop always stops.
 - "Not found" is not known inside the loop. An item is "not found" only if it is still in the stack after the loop.
 
-Other problems with a stack: 150 Evaluate Reverse Polish Notation, 496 Next Greater Element I (monotonic stack).
+**Answers that you look up by value** (496):
+- Run the stack on `nums2`. When a value pops, store `value → next greater` in a map.
+- Then read the map for each value of `nums1`. A value that never popped is not in the map: −1.
+- The stack can hold values, not indices, because all values are different.
+
+Other problems with a stack: 150 Evaluate Reverse Polish Notation, 901 Online Stock Span and 84 Largest Rectangle in Histogram (monotonic stack).
 
 ---
 
@@ -182,6 +189,60 @@ top       [-2,-2] [0,-2] [5,-2]        3            -2      5
 - `ArrayDeque<int[]>` with `push(new int[]{value, min})`, `pop()` and `peek()` needs no index.
 
 **Next step:** Solve 155 again from an empty editor with two `int[]` arrays and one `top` index. Test: pop to empty, then push.
+
+## 496. Next Greater Element I (Easy) — `0496-next-greater-element-i.java` · `0496-next-greater-element-i.py`
+
+**Takeaway:** Run the 739 stack one time on `nums2`, and store `value → next greater` in a map. Then each value of `nums1` is one map lookup. Only the order of `nums2` matters.
+
+https://leetcode.com/problems/next-greater-element-i/
+
+**The problem in short:** For each value of `nums1`, find it in `nums2`, and return the first greater number to its right in `nums2`, or −1. All values are different, and `nums1` is a subset of `nums2`.
+
+**Method (a stack on nums2, then a map):**
+1. Walk `nums2` from the left. While the stack is not empty and the current value is greater than the top value, the top value gets its answer: `map.put(top, current)`. Pop it.
+2. Push the current value.
+3. For each value of `nums1`: `map.getOrDefault(value, -1)`.
+
+**Visualization:** `nums1 = [4, 1, 2]`, `nums2 = [1, 3, 4, 2]`.
+
+```text
+nums2 value   pops: map.put(top, value)   stack after   map after
+1             —                           [1]           {}
+3             1 -> 3                      [3]           {1: 3}
+4             3 -> 4                      [4]           {1: 3, 3: 4}
+2             —                           [4, 2]        {1: 3, 3: 4}
+end: 4 and 2 stay in the stack, so they are not in the map
+
+nums1:  4 -> not in the map: -1
+        1 -> 3
+        2 -> not in the map: -1
+result = [-1, 3, -1]
+```
+
+- 4 is first in `nums1`, but in `nums2` it is at index 2. Only the order of `nums2` decides the answer.
+
+**Complexity:** O(n + m) time: each value of `nums2` goes into the stack one time and comes out a maximum of one time. O(m) space for the stack and the map (m = `nums2.length`).
+
+**Errors that I made:**
+- I thought that the different order of `nums1` and `nums2` needs 2n steps. Only the order of `nums2` matters. `nums1` only gives the order of the answers. 2n steps are for a circular array (503).
+- My first version stored the biggest number so far, from the left. The problem asks for the **first** greater number to the **right**. For `nums2 = [1, 3, 4, 2]`, it gave 4 for the 2, but 4 is to the left of 2.
+- In `findIndex`, the loop increased `val`, not `i`: `for (int i = 0; i < nums.length; val++)`. `i` stayed 0, the loop never stopped, and LeetCode gave Time Limit Exceeded.
+- `printf` in the submission. Remove the debug output before you submit.
+
+**Traps:**
+- "The first greater number to the right" is a stack. "The biggest number to the right" is one pass from the right, with no stack. Read the word "first".
+- It is not circular: there is no second round.
+- A value that never pops is not in the map. Its answer is −1.
+- All values are different. Thus, the stack can hold values, and each map key is unique.
+
+**Improvements:**
+- `Arrays.fill(result, -1)` is not necessary: the second loop writes each position, and `getOrDefault` gives −1.
+- `int item = numsGreaterMap.getOrDefault(currVal, -1);` removes `.intValue()`.
+- `int top = s.pop(); numsGreaterMap.put(top, currentVal);` replaces `peek()` and `pop()`.
+- `ArrayDeque` is faster than `Stack`.
+- Before you code, trace the example by hand. The "biggest so far" idea fails on `[1, 3, 4, 2]` before you write any code.
+
+**Next step:** Solve 901 Online Stock Span: the same stack, but it looks to the left.
 
 ## 503. Next Greater Element II (Medium) — `0503-next-greater-element-ii.java` · `0503-next-greater-element-ii.py`
 
