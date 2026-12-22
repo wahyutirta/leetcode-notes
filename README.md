@@ -46,7 +46,7 @@ Each `.py` file has the same solution in Python 3, with the same steps. You can 
 | [sliding-window](sliding-window/) | a window that moves forward on a subarray or a substring | 3, 28 |
 | [binary-search](binary-search/) | make the search range half as large in each step | 35 |
 | [linked-list](linked-list/) | order of pointer updates, dummy node, reverse, two pointers | 2, 19, 21, 206 |
-| [stack](stack/) | last in, first out; each item can keep the minimum at its level; a monotonic stack for the next larger value | 20, 155, 503, 739 |
+| [stack](stack/) | last in, first out; each item can keep the minimum at its level; a monotonic stack for the next larger value | 20, 155, 496, 503, 739 |
 | [backtracking](backtracking/) | make each partial result one step longer, for all choices | 17, 22 |
 | [math-and-simulation](math-and-simulation/) | digits with `/` and `%`, the `int` range, carry, cycles, symbol rules | 6, 7, 8, 12, 13 |
 | [arrays-and-strings](arrays-and-strings/) | scan the input directly, and keep the answer so far | 14 |
@@ -91,6 +91,7 @@ Each `.py` file has the same solution in Python 3, with the same steps. You can 
 | 242 | Valid Anagram | Easy | [anagram](anagram/) | equal keys: the letter counts as text (`Arrays.toString`) |
 | 303 | Range Sum Query - Immutable | Easy | [prefix-sum](prefix-sum/) | balances with an extra 0 slot, made one time in the constructor; `slot[right + 1] - slot[left]` |
 | 347 | Top K Frequent Elements | Medium | [top-k](top-k/) | count, then buckets by count (the count is the index); read from the highest bucket |
+| 496 | Next Greater Element I | Easy | [stack](stack/) | the stack on `nums2`, a map `value → next greater`; `nums1` reads the map |
 | 503 | Next Greater Element II | Medium | [stack](stack/) | monotonic stack, two rounds with `i % n`; push only in round 1; fill −1 first |
 | 560 | Subarray Sum Equals K | Medium | [prefix-sum](prefix-sum/) | store each balance; at each index, look for `key - k` |
 | 703 | Kth Largest Element in a Stream | Easy | [top-k](top-k/) | a min-heap with only the k largest numbers, as a field of the class; `peek()` is the answer |
@@ -135,6 +136,7 @@ Each `.py` file has the same solution in Python 3, with the same steps. You can 
 - Min stack: each item keeps the minimum at its level. After a pop, the new top item has the correct minimum. O(1) for each call.
 - Next warmer or larger value (monotonic stack): push the index of each waiting item. While the new item is larger than the top item, pop the top `d` and write `answer[d] = i - d`. Then push `i`. O(n).
 - Circular array (503): walk two rounds with `i % n`. Push only in round 1. Fill the result with −1 before the loop.
+- Next greater for the values of another array (496): run the stack on the big array, and store `value → next greater` in a map. Then read the map.
 - With a `top` index: `top` is the number of items. The top item is at `top - 1`. The next free slot is `top`.
 
 **Anagram key** (the same letters in any order):
@@ -181,6 +183,7 @@ Each `.py` file has the same solution in Python 3, with the same steps. You can 
 | the minimum in O(1) after each push and pop | min stack: each item keeps the minimum at its level |
 | the next warmer day, the next larger value, how many days until | monotonic stack: push the index; a larger value pops the waiting items |
 | circular array, the next greater number, search circularly | monotonic stack: two rounds with `i % n`; push only in round 1 |
+| the next greater number of each value of a subset (nums1 in nums2) | the stack on nums2, then a map `value → next greater` |
 
 ## What to loop
 
@@ -188,6 +191,7 @@ When I don't know what to loop, I ask: **"What do I do again and again, and how 
 
 **n times: I look at each item one time.**
 - "each day", "next warmer", "next greater" → each item, from left to right. (739)
+- "next greater" for the values of another array → each number of `nums2` one time with the stack, then each number of `nums1` one time with the map. (496)
 - "subarray", "sum equals k" → each item, and I keep a running sum. (560)
 - "pivot", "sum to the left", "sum to the right" → each index one time from the left, with the sum before it. (724)
 - "two numbers", "sum is target" → each number, and I ask the map for `target - nums[i]`. (1)
@@ -253,6 +257,7 @@ The limits (LeetCode calls them "Constraints") are not noise. Before I code, I r
 - "called only when the stack is not empty" → `pop`, `top` and `getMin` need no check for an empty stack. (155)
 - `k <= nums.length + 1` → at the start, I can have one number fewer than k. After the first `add`, I always have k numbers, so `add` always has an answer. (703)
 - "sorted", "all values are different" → binary search works, and I do not handle duplicates. (35)
+- "all numbers are different" → a value can be a map key, and the stack can hold values, not indices. (496)
 - "lowercase letters" → an `int[26]` can count them. (242)
 - "a maximum of 3 * 10^4 calls" → an array of that size is sufficient. (155)
 
@@ -385,6 +390,7 @@ Each `.py` file does the same steps as its `.java` file. These are the differenc
 - [ ] 703 Kth Largest Element in a Stream: write the short version: `add`, then `if (size() > k) poll()`. Then solve 215 with the same heap.
 - [ ] 303 Range Sum Query - Immutable: write the `int[]` version with `nums.length + 1` slots.
 - [ ] 724 Find Pivot Index: write the total-sum version with one `int before`. Then solve 1991 Find the Middle Index in Array.
+- [ ] 496 Next Greater Element I: trace the example by hand before you code. Then solve 901 Online Stock Span.
 - [ ] Solve 3 problems again from an empty editor after some days (1 / 3: 206 Reverse Linked List ✓).
 
 ## How I practice
