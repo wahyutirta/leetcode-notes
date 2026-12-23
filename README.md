@@ -52,7 +52,7 @@ Each `.py` file has the same solution in Python 3, with the same steps. You can 
 | [arrays-and-strings](arrays-and-strings/) | scan the input directly, and keep the answer so far | 14 |
 | [palindrome](palindrome/) | topic: compare the two ends, or expand from the center | 5, 9 |
 | [anagram](anagram/) | topic: get the anagram key, then compare or group by the key | 49, 242 |
-| [top-k](top-k/) | topic: the k most frequent or largest items: a min-heap of size k, or buckets by count | 347, 703, 1046 |
+| [top-k](top-k/) | topic: the k most frequent or largest items: a min-heap of size k, or buckets by count | 347, 703, 973, 1046 |
 | [prefix-sum](prefix-sum/) | store each balance (prefix sum); look for `key - k` | 303, 560, 724 |
 | [running-count](running-count/) | keep one count for the full array; a query changes only the pairs next to its position | 2672 |
 
@@ -98,6 +98,7 @@ Each `.py` file has the same solution in Python 3, with the same steps. You can 
 | 724 | Find Pivot Index | Easy | [prefix-sum](prefix-sum/) | the sum before i and the sum after i, without `nums[i]`; check from the left |
 | 739 | Daily Temperatures | Medium | [stack](stack/) | a stack of the days that wait; a warmer day pops them: `answer[d] = i - d` |
 | 901 | Online Stock Span | Medium | [stack](stack/) | a stack of `[price, span]`; pop while the top price <= today, and add its span |
+| 973 | K Closest Points to Origin | Medium | [top-k](top-k/) | a heap of points ordered by `x*x + y*y` as an `int`; poll k times (version 1: a heap of distances and a map) |
 | 1046 | Last Stone Weight | Easy | [top-k](top-k/) | a max-heap of all stones; each turn polls the two heaviest and adds the difference back |
 | 2672 | Number of Adjacent Elements With the Same Color | Medium | [running-count](running-count/) | keep one count; take away the old pairs, paint, then add the new pairs |
 
@@ -152,6 +153,7 @@ Each `.py` file has the same solution in Python 3, with the same steps. You can 
 - Min-heap with a maximum of k items: add each item. If the size is k + 1, do `poll()`. At the end, the heap has the top k. O(n log k).
 - k-th largest in a stream (703): keep the min-heap with k items as a field, between the calls. Each `add` is O(log k).
 - The largest item, again and again (1046): a max-heap of all items. Each turn polls the two largest and adds the result back.
+- The k closest points (973): a heap ordered by `x*x + y*y`. If the heap holds only the keys, equal keys need one poll for each item.
 - Java: `new PriorityQueue<>((a, b) -> Integer.compare(count.get(a), count.get(b)))` is a min-heap by count. Change the order of `a` and `b` for a max-heap.
 - Buckets: if the key is a count from 1 to n, use the count as the index of a list. Read from the highest index. O(n).
 
@@ -182,6 +184,7 @@ Each `.py` file has the same solution in Python 3, with the same steps. You can 
 | top k, the k most frequent, the k largest, the k-th largest | a min-heap with a maximum of k items, or buckets by count |
 | stream, add a number, the k-th largest after each add | a min-heap with k items as a field of the class |
 | the two heaviest in each turn, smash, until one is left | a max-heap; poll two, add the difference back |
+| the k closest points, the distance to the origin, any order | a heap ordered by `x*x + y*y`; poll k times |
 | immutable, the sum of a range, many calls | prefix sums with an extra 0 slot, made in the constructor |
 | pivot, the sum on the left equals the sum on the right, leftmost | the total, then one pass from the left with the sum before i |
 | queries that change one position, then a count for the full array | running count: change only the pairs next to the position |
@@ -229,6 +232,7 @@ When I don't know what to loop, I ask: **"What do I do again and again, and how 
 - "sorted" and "insert position" → I cut the search range in half until it is empty. (35)
 - "linked list" → node by node until I get to `null`. (2, 19, 21, 206)
 - "the two heaviest" in each turn, "until one stone is left" → while the heap has 2 or more items. Each turn removes at least one item. (1046)
+- "k closest" → each point one time into the heap, then `poll()` k times. (973)
 - "reverse the digits", "palindrome number" → I take the digits off with `% 10` and `/ 10` until none are left. (7, 9)
 - "next greater", "next warmer" → inside the `for`, a `while` pops until the top is not smaller. (739, 503)
 
@@ -258,6 +262,7 @@ The limits (LeetCode calls them "Constraints") are not noise. Before I code, I r
 - 0 is allowed → 0 is a normal value. It is not a sign for "not found". (503)
 - 0 is not allowed (`1 <= color`) → I can use 0 to mean "nothing". (2672)
 - The full `int` range (`-2^31 <= x <= 2^31 - 1`) → I check the overflow when I reverse or read digits. (7, 8)
+- Coordinates up to 10^4 → `x*x + y*y` is a maximum of 2 × 10^8, so it fits in an `int`. I do not need `double` or a square root. (973)
 
 **The words tell me which cases cannot happen, so I do not write code for them.**
 - `0 <= length` → the input can be empty, and I need a test for it. (3, 703)
@@ -343,6 +348,8 @@ The limits (LeetCode calls them "Constraints") are not noise. Before I code, I r
 - On an empty `ArrayDeque`, `peek()` returns `null`, but `pop()` throws an exception. `ArrayDeque` does not allow `null` items.
 - `pop()` returns the item that it removes. Write `int day = stack.pop();`. You do not need `peek()` before `pop()`.
 - `poll()` on a `PriorityQueue` also returns the item that it removes. `new PriorityQueue<>(Collections.reverseOrder())` is a max-heap.
+- For `Double` values, use `Double.compare(a, b)`, not `Integer.compare`. A lambda needs the arrow: `(a, b) -> Double.compare(a, b)`.
+- The type in `PriorityQueue<...>` decides the type of `a` and `b` in the comparator. To read `a[0]`, the heap must be `PriorityQueue<int[]>`.
 - A `for` loop examines its condition again before each pass. `i < stack.size()` reads the new size after each pop, and the loop stops in the middle. To pop all items, use `while (!stack.isEmpty())`.
 - `while (!stack.isEmpty())` with an `if` inside: if the `if` is false, nothing changes, and the loop never stops. Put all the conditions in the `while`.
 - `Arrays.fill(result, -1)` sets all items of an array to one value.
@@ -404,6 +411,7 @@ Each `.py` file does the same steps as its `.java` file. These are the differenc
 - [ ] 496 Next Greater Element I: trace the example by hand before you code. Then solve 901 Online Stock Span.
 - [ ] 901 Online Stock Span: put the condition in the `while`. Then solve 1475 Final Prices With a Special Discount in a Shop.
 - [ ] 1046 Last Stone Weight: write it with `Collections.reverseOrder()` and without `Math.abs`. Then solve 215 Kth Largest Element in an Array.
+- [ ] 973 K Closest Points to Origin: write the max-heap version with a maximum of k points (O(n log k)). Test `[[1,0],[0,1],[3,3]]`, k = 3.
 - [ ] Solve 3 problems again from an empty editor after some days (1 / 3: 206 Reverse Linked List ✓).
 
 ## How I practice

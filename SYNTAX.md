@@ -63,6 +63,7 @@ The numbers in the tables are the problems that use the syntax. The column "Pyth
 | `new HashMap<>()`, `Map.of(k, v, ...)` | `{}`, `{k: v, ...}` | 17, 22, 49 / 13, 20, 22 | `{}` is an empty `dict`. `{x}` is a `set`, not a list. |
 | `map.get(k)` | `d.get(k)` or `d[k]` | 13, 17, 20, 22, 49 | `d[k]` for a key that is not there is a `KeyError`. `d.get(k)` returns `None`. `d.get(k, 0)` replaces `getOrDefault`. |
 | `map.getOrDefault(k, -1)` | `d.get(k, -1)` | 496 | Without a default, `d.get(k)` returns `None` for a missing key. |
+| `map.computeIfAbsent(k, x -> new ArrayDeque<>()).add(v)` | `d.setdefault(k, deque()).append(v)` | 973 | It makes the list only if the key is not there, then it adds the item. |
 | `map.put(k, v)` | `d[k] = v` | 17, 49 | — |
 | `map.containsKey(k)` | `k in d` | 20 | — |
 | `map.values()` | `list(d.values())` | 49 | `d.values()` is a view. To return a list, use `list(...)`. |
@@ -98,6 +99,7 @@ The numbers in the tables are the problems that use the syntax. The column "Pyth
 | `heap.isEmpty()` | `not heap` | 703 | `PriorityQueue` has no `empty()`. Only `Stack` has `empty()`. |
 | `heap.poll(); heap.add(x);` | `heapq.heapreplace(heap, x)` | 703 | `heapreplace` removes first, then pushes. `heappushpop` pushes first, then removes. |
 | `new PriorityQueue<>(Collections.reverseOrder())` | `heapq.heappush(h, -x)`, then `-heapq.heappop(h)` | 1046 | Python has only a min-heap. For a max-heap, store `-x`, and read `-h[0]`. |
+| `new PriorityQueue<int[]>((a, b) -> Integer.compare(a[0]*a[0] + a[1]*a[1], b[0]*b[0] + b[1]*b[1]))` | `heapq.heappush(h, (x*x + y*y, x, y))` | 973 | In Python, a tuple compares by its first value first. Put the key first. |
 | a max-heap: `Integer.compare(c.get(b), c.get(a))` | push `(-c[x], x)` | 347 | Python 3.14 also has `heappush_max` and `heappop_max`. An older Python does not have them. |
 | `new ArrayList<>()` for each bucket | `[[] for _ in range(n + 1)]` | 347 | `[[]] * (n + 1)` puts one shared list in all buckets. |
 
