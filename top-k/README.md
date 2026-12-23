@@ -8,13 +8,14 @@
 - If the key is a count, the count is between 1 and n. Then use the count as an index. You do not have to sort or compare.
 - `PriorityQueue` is a min-heap: `peek()` gives the smallest item. To get the k-th largest with `peek()`, keep only the k largest items (703).
 - If each step needs the largest item again, use a max-heap of all items. The heap is the set of items that are left: you do not change the array (1046).
+- If a heap holds keys and a map holds the items, poll one key for each item, or put each key in the heap only one time. Better: put the item itself in the heap, and compare by its key (973).
 
 | The question | Do this |
 |---|---|
 | The k most frequent numbers (347) | Count each number. Then use buckets (O(n)), or a min-heap with a maximum of k numbers (O(n log k)). |
 | The k largest items, or the k-th largest item (215) | A min-heap with a maximum of k items. The top of the heap is the k-th largest item. |
 | The k-th largest item after each new number (703) | The same min-heap, as a field of the class. It lives between the calls. Return `peek()`. |
-| The k closest points (973) | A max-heap of the distances with a maximum of k items. `poll()` removes the point that is farthest. |
+| The k closest points (973) | A heap ordered by `x*x + y*y`, then `poll()` k times. A max-heap with a maximum of k items is faster: O(n log k). |
 | The two largest items in each turn, until one item is left (1046) | A max-heap: `new PriorityQueue<>(Collections.reverseOrder())`. Each turn: `poll()` two times, then add the result back. |
 
 ## General solution
@@ -85,7 +86,19 @@ poll 1, 1 -> 0: nothing heap: 1
 one stone is left: 1
 ```
 
-Other problems: 215 Kth Largest Element in an Array, 692 Top K Frequent Words, 973 K Closest Points to Origin, 451 Sort Characters By Frequency (buckets).
+**Keys in the heap, items in a map** (973):
+- If the heap holds only keys (the distances), equal keys are a trap. A map from a key to one item loses the other items with the same key.
+- A map from a key to a list of items works, but the counts must match: the heap holds the key one time for each item, so each `poll()` takes exactly one item.
+- Simpler: put the item itself in the heap, and let the comparator calculate its key: `new PriorityQueue<int[]>((a, b) -> Integer.compare(a[0]*a[0] + a[1]*a[1], b[0]*b[0] + b[1]*b[1]))`.
+
+```text
+points [1,0] [0,1] [3,3]
+heap of distances: 1 1 4.24     (1 is there two times: one time for each point)
+map: 1 -> [1,0] [0,1]    4.24 -> [3,3]
+poll 1 -> [1,0]    poll 1 -> [0,1]    poll 4.24 -> [3,3]
+```
+
+Other problems: 215 Kth Largest Element in an Array, 692 Top K Frequent Words, 451 Sort Characters By Frequency (buckets), 1985 Find the Kth Largest Integer in the Array.
 
 ---
 
@@ -192,6 +205,63 @@ add(4)    4 > 8: no       [8, 9, 10]     8
 - Change the names: `storage` to `heap`, and `maxSize` to `k`.
 
 **Next step:** Solve 215 Kth Largest Element in an Array with the same min-heap. Then try 973 K Closest Points to Origin.
+
+## 973. K Closest Points to Origin (Medium) — `0973-k-closest-points-to-origin.java` · `0973-k-closest-points-to-origin.py`
+
+**Takeaway:** Put the points themselves in a heap, ordered by `x*x + y*y` as an `int`, and poll k times. The limits make the `int` safe. If the heap holds only the distances, equal distances are the trap: each poll must match exactly one point.
+
+https://leetcode.com/problems/k-closest-points-to-origin/
+
+**The problem in short:** Return the k points that are nearest to (0, 0). The order of the k points does not matter.
+
+**Time:** about 45 minutes (start 8:15).
+
+**Method (a heap of points, ordered by `x*x + y*y`):**
+1. Make a `PriorityQueue<int[]>` with a comparator: `Integer.compare(a[0]*a[0] + a[1]*a[1], b[0]*b[0] + b[1]*b[1])`.
+2. Add each point.
+3. `poll()` k times. The nearest points come out first.
+
+**Why `int` and `Integer.compare` are safe:** `-10^4 <= x, y <= 10^4`, so `x*x + y*y` is a maximum of 2 × 10^8. The largest `int` is about 2.1 × 10^9. I saw this in the limits.
+
+**My versions:**
+1. A heap of distances and a map `distance → deque of points`, with `Math.sqrt` as a `double`. Each distance is in the heap one time for each point. Thus, each poll matches exactly one point, and the deque is never empty. Files: `0973-k-closest-points-to-origin-map.java` · `0973-k-closest-points-to-origin-map.py`.
+2. A heap of points, ordered by `x*x + y*y` as an `int`. No map, no square root. Equal distances are no problem: each point is its own item. Files: `0973-k-closest-points-to-origin.java` · `0973-k-closest-points-to-origin.py`.
+
+**Visualization (version 1, the map):** the tie case `[[1,0], [0,1], [3,3]]`, k = 3.
+
+```text
+heap of distances: 1, 1, 4.24      map: 1 -> [1,0] [0,1]    4.24 -> [3,3]
+
+i   poll    deque before        result[i]
+0   1       [1,0] [0,1]         [1,0]
+1   1       [0,1]               [0,1]
+2   4.24    [3,3]               [3,3]
+```
+
+- My attempts 2 and 3 used `peek()`, and they called `poll()` only when the deque was empty. Then the second copy of 1 came up with an empty deque, and the code crashed.
+
+**Complexity:** the two versions are O(n log n) time: n heap operations to add, and k to poll. O(n) space.
+
+**Errors that I made:**
+- My comparator for `Double` was `(a,b) Integer.compare(a,b)`: the `->` and a `)` were missing, and `Integer.compare` is for `int`. Use `Double.compare(a, b)`, or no comparator: the natural order of `Double` is already from small to large.
+- My first attempt used `Map<Double, int[]>`. Two points with the same distance wrote over each other: `[[1,0], [-1,0]]` with k = 2 gave one point two times.
+- Attempts 2 and 3: the heap held each distance one time for each point, but the `else` branch polled only one copy. Then `peek()` gave the second copy, its list was empty, and the code crashed on `[[1,0], [0,1], [3,3]]` with k = 3. A change from `List` to `ArrayDeque` only changed the name of the error. The fix: poll one time for each point.
+- I thought that the code was correct, because LeetCode accepted it. The hidden tests did not have this tie pattern: my random test crashed on 4,725 of 20,000 small inputs. Add a custom testcase with ties.
+- In version 2 (the heap of points), I first kept `PriorityQueue<Double>` with a comparator that reads `a[0]`. That gave 10 compile errors (`array required, but Double found`). The type in `<>` decides the type of `a` and `b`: `PriorityQueue<int[]>`.
+
+**Traps:**
+- Equal distances: `[1,0]` and `[0,1]`, or `[1,0]` and `[-1,0]`.
+- The answer can be in any order.
+- The square root is not necessary: if a² < b², then a < b. `x*x + y*y` is a maximum of 2 × 10^8, so it fits in an `int`.
+
+**Improvements:**
+- In the `else` branch, `mapDistance.put(distance, item)` is not necessary: `item` is already the deque in the map, and `add` changes it.
+- `mapDistance.computeIfAbsent(distance, d -> new ArrayDeque<>()).add(point);` replaces the `if` and the `else`.
+- Version 2 is the clean version: no map, no square root and no `double`.
+- In version 2, `for (int[] point : points) p.add(point);` and `result[i] = p.poll();` are shorter.
+- A max-heap with a maximum of k points gives O(n log k): poll the farthest point when the heap has k + 1 points.
+
+**Next step:** Write the max-heap version with a maximum of k points. Then solve 215 Kth Largest Element in an Array.
 
 ## 1046. Last Stone Weight (Easy) — `1046-last-stone-weight.java` · `1046-last-stone-weight.py`
 

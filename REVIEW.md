@@ -209,7 +209,7 @@ Problems: 49, 242. Family: [anagram](anagram/).
 
 ## Top k
 
-Problems: 347, 703, 1046. Family: [top-k](top-k/).
+Problems: 347, 703, 973, 1046. Family: [top-k](top-k/).
 
 **To find the top k items, keep only k candidates in a min-heap, or put the items in buckets by their count.**
 
@@ -217,18 +217,20 @@ Problems: 347, 703, 1046. Family: [top-k](top-k/).
 - If the key is a count, the count is between 1 and n. Then use the count as an index. You do not have to sort or compare.
 - `PriorityQueue` is a min-heap: `peek()` gives the smallest item. To get the k-th largest with `peek()`, keep only the k largest items (703).
 - If each step needs the largest item again, use a max-heap of all items. The heap is the set of items that are left: you do not change the array (1046).
+- If a heap holds keys and a map holds the items, poll one key for each item, or put each key in the heap only one time. Better: put the item itself in the heap, and compare by its key (973).
 
 | The question | Do this |
 |---|---|
 | The k most frequent numbers (347) | Count each number. Then use buckets (O(n)), or a min-heap with a maximum of k numbers (O(n log k)). |
 | The k largest items, or the k-th largest item (215) | A min-heap with a maximum of k items. The top of the heap is the k-th largest item. |
 | The k-th largest item after each new number (703) | The same min-heap, as a field of the class. It lives between the calls. Return `peek()`. |
-| The k closest points (973) | A max-heap of the distances with a maximum of k items. `poll()` removes the point that is farthest. |
+| The k closest points (973) | A heap ordered by `x*x + y*y`, then `poll()` k times. A max-heap with a maximum of k items is faster: O(n log k). |
 | The two largest items in each turn, until one item is left (1046) | A max-heap: `new PriorityQueue<>(Collections.reverseOrder())`. Each turn: `poll()` two times, then add the result back. |
 
 **Takeaways:**
 - **347. Top K Frequent Elements:** A count is between 1 and n. Use the count as the index of a bucket, and read the buckets from the highest count.
 - **703. Kth Largest Element in a Stream:** Keep a min-heap with only the k largest numbers, as a field of the class. Its top is the k-th largest.
+- **973. K Closest Points to Origin:** Put the points themselves in a heap, ordered by `x*x + y*y` as an `int`, and poll k times. The limits make the `int` safe. If the heap holds only the distances, equal distances are the trap: each poll must match exactly one point.
 - **1046. Last Stone Weight:** A max-heap holds the stones that are left. Each turn: `poll()` the two heaviest, and add the difference back if it is more than 0. The heap replaces the array of the example.
 
 ## Prefix sum

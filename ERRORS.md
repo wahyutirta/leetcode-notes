@@ -1,6 +1,6 @@
 # Errors by cause
 
-This page groups the errors from the "Errors that I made" lists of all families by their cause. It has 226 errors from 38 problems. The number in front of each error is the problem. For the full text, open the problem in its family.
+This page groups the errors from the "Errors that I made" lists of all families by their cause. It has 231 errors from 39 problems. The number in front of each error is the problem. For the full text, open the problem in its family.
 
 Use this page to find the errors that come back. Before you submit, examine your code for the causes at the top of the table.
 
@@ -8,11 +8,11 @@ Use this page to find the errors that come back. Before you submit, examine your
 
 | Cause | Errors | Problems | How to prevent it |
 |---|---|---|---|
-| [Wrong rule in the method](#wrong-rule-in-the-method) | 52 | 2, 3, 4, 6, 7, 9, 12, 13, 14, 15, 17, 18, 22, 28, 206, 347, 496, 503, 560, 703, 724, 739, 1046, 2672 | Before you write code, write the rule in one sentence. Trace it on paper with a small example and with an unusual example. |
-| [Wrong value kept or returned](#wrong-value-kept-or-returned) | 24 | 1, 2, 4, 5, 8, 9, 14, 16, 26, 27, 28, 206, 503, 560, 739, 2672 | Before you write the loop, write what the method returns. At the end, examine that the `return` uses that variable. |
-| [Java syntax and library](#java-syntax-and-library) | 32 | 2, 3, 6, 7, 8, 13, 17, 22, 28, 49, 155, 303, 347, 503, 560, 703 | Keep the Java rules in the main README near you. Compile often, with small steps. |
+| [Wrong rule in the method](#wrong-rule-in-the-method) | 53 | 2, 3, 4, 6, 7, 9, 12, 13, 14, 15, 17, 18, 22, 28, 206, 347, 496, 503, 560, 703, 724, 739, 973, 1046, 2672 | Before you write code, write the rule in one sentence. Trace it on paper with a small example and with an unusual example. |
+| [Wrong value kept or returned](#wrong-value-kept-or-returned) | 25 | 1, 2, 4, 5, 8, 9, 14, 16, 26, 27, 28, 206, 503, 560, 739, 973, 2672 | Before you write the loop, write what the method returns. At the end, examine that the `return` uses that variable. |
+| [Java syntax and library](#java-syntax-and-library) | 34 | 2, 3, 6, 7, 8, 13, 17, 22, 28, 49, 155, 303, 347, 503, 560, 703, 973 | Keep the Java rules in the main README near you. Compile often, with small steps. |
 | [Off by one: indices, limits and counts](#off-by-one-indices-limits-and-counts) | 25 | 1, 5, 6, 9, 18, 19, 22, 26, 35, 49, 155, 206, 303, 347, 560, 724, 2672 | Write what each index means ("the next empty position", "the node before the target"). Test the smallest input and the last index. |
-| [Empty, null and edge inputs](#empty-null-and-edge-inputs) | 17 | 2, 3, 6, 7, 17, 19, 20, 35, 155, 347, 560, 2672 | Test these inputs each time: empty, one item, two items, the first item removed, negative numbers. |
+| [Empty, null and edge inputs](#empty-null-and-edge-inputs) | 18 | 2, 3, 6, 7, 17, 19, 20, 35, 155, 347, 560, 973, 2672 | Test these inputs each time: empty, one item, two items, the first item removed, negative numbers. |
 | [The int range and overflow](#the-int-range-and-overflow) | 11 | 7, 8, 9, 16, 18, 242 | Find the largest possible value. Examine the range before the multiplication, or calculate in a `long`. Cast the first value. |
 | [Wrong order of steps](#wrong-order-of-steps) | 11 | 4, 5, 21, 22, 26, 28, 206, 560 | Write the steps of one pass as a numbered list. Ask for each step: "Which value does the next step need?" |
 | [Types and casts](#types-and-casts) | 14 | 1, 7, 8, 17, 155, 242, 347, 703 | Know the type of each expression. `char + int` is an `int`. A cast applies only to the value immediately after it. |
@@ -82,6 +82,7 @@ The code did what I wrote, but the rule was not correct. This is the most freque
 - **739:** I read "warmer" as a lower value. Warmer is a higher value, and the answer is the number of days to wait.
 - **739:** My plan peeked only one time for each day. Day `i` can answer many days. Use a `while` loop.
 - **739:** My plan pushed `i` only when it answered no day. Always push `i`: day `i` also waits.
+- **973:** The heap held each distance one time for each point, but the `else` branch polled only one copy. The second copy came up with an empty deque, and the code crashed. Poll one time for each point.
 - **1046:** I thought that I must change the array, as in LeetCode's explanation. The heap is the set of stones that are left.
 - **1046:** My first version added a stone of weight 0 when two stones were equal. LeetCode removes both. Add the difference only if it is more than 0.
 - **2672:** I thought that a second paint on the same position resets the count. A paint changes only the pairs next to the position.
@@ -116,6 +117,7 @@ The loop was correct, but the code kept or returned the wrong variable.
 - **560:** `count = count + key` added the sum, not the number of subarrays. Use `count + val`.
 - **739:** I wanted to count the pops to get the wait. Some days leave the stack earlier. Push the index: the wait is `i - index`.
 - **739:** I mixed the day numbers in the stack with the waits in the result. A pop of day `d` on day `i` writes `answer[d] = i - d`.
+- **973:** `Map<Double, int[]>`: two points with the same distance wrote over each other, and one point came back two times.
 - **2672:** `pairs` started at 0 for each query and forgot the earlier pairs. Declare it before the loop.
 - **2672:** `if (pairs < 0) pairs = 0;` hid an error. The count is never below 0.
 - **2672:** `continue` skipped `resArray[i] = pairs`. The answer stayed 0.
@@ -158,6 +160,8 @@ The code did not compile, or a library method did not do what I expected.
 - **703:** I thought that I must write the heap myself. Java has `PriorityQueue`.
 - **703:** I thought that the top of a `PriorityQueue` is the largest value. By default, it is a min-heap: the top is the smallest.
 - **703:** I looked for `empty()`. `PriorityQueue` has `isEmpty()`. Only `Stack` has `empty()`.
+- **973:** `(a,b) Integer.compare(a,b)` for `Double`: the `->` and a `)` were missing, and `Integer.compare` is for `int`. Use `Double.compare`.
+- **973:** `PriorityQueue<Double>` with a comparator that reads `a[0]`: 10 compile errors. The type in `<>` decides the type of `a` and `b`.
 
 ## Off by one: indices, limits and counts
 
@@ -213,6 +217,7 @@ The method worked for normal input, but not for an empty input, one item, the he
 - **347:** I removed the loop with the `add`. The heap was empty, and `poll()` gave `null`.
 - **560:** `mapSum.get(k).size()` threw `NullPointerException` when no subarray had the sum `k`.
 - **560:** The map did not start with `0 → 1`. A subarray that starts at index 0 was lost.
+- **973:** LeetCode accepted the version that crashes on ties: its hidden tests do not have that pattern. Add a custom testcase with equal distances.
 - **2672:** A query that paints the same color again: the code took away nothing and added the pairs again.
 
 ## The int range and overflow
