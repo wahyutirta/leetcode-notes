@@ -21,12 +21,14 @@
 
 - If the start is 0 ("nothing before" or "nothing after"), the step adds the neighbor, not `nums[i]`.
 - A fast check: write index 1 by hand. `before[1]` must be `nums[0]`, and `up[1]` must be `nums[0] + nums[1]`.
+- For products, the same table works, but the start is 1, not 0: 1 is "nothing" for a product (238).
 
 | The question | Do this |
 |---|---|
 | The number of subarrays with the sum k (560) | A map: balance → how many times. At each index, add the value of `key - k` to the count. Then store `key`. |
 | The sum of many ranges `[left, right]` (303) | An array of balances with n + 1 slots. Slot 0 is 0. The sum is `prefix[right + 1] - prefix[left]`. Each call is O(1). |
 | The pivot: the sum on the left = the sum on the right (724) | The sum before i and the sum after i, without `nums[i]`. Check from the left. With the total: after = total − before − `nums[i]`. |
+| The product of all numbers except `nums[i]`, without division (238) | The product before i × the product after i. Start the two products at 1. A 0 needs no special case. |
 | Subarrays with a sum that is divisible by k (974) | Store the remainder `balance % k`. Two equal remainders give a sum that is divisible by k. |
 
 ## General solution
@@ -91,9 +93,72 @@ slot (303):      0     1     8    11    one more slot at the start
 - For each i: before i + `nums[i]` + after i = the total. Row 0: 0 + 1 + 10 = 11.
 - In 303, `slot[i + 1]` is the sum up to i, and `slot[i]` is the sum before i. Thus, `slot[right + 1] - slot[left]` = (the sum up to right) − (the sum before left).
 
+**Products, not sums** (238). The same "before" and "after" as in 724, with `*` and the start 1:
+
+```text
+nums:     1    2    3    4
+before:   1    1    2    6     start 1: nothing before index 0
+after:   24   12    4    1     start 1: nothing after the last index
+answer:  24   12    8    6     before × after
+
+nums:    -1    1    0   -3    3
+before:   1   -1   -1    0    0
+after:    0    0   -9    3    1
+answer:   0    0    9    0    0     the 0 is only in "before" or in "after" of the other indices
+```
+
 Other problems: 304 Range Sum Query 2D - Immutable, 525 Contiguous Array (count 0 as −1, then look for the same balance), 523 Continuous Subarray Sum, 974 Subarray Sums Divisible by K.
 
 ---
+
+## 238. Product of Array Except Self (Medium) — `0238-product-of-array-except-self.java` · `0238-product-of-array-except-self.py`
+
+**Takeaway:** The answer is the product before i × the product after i, without `nums[i]`. Start the two products at 1. No division, and a 0 needs no special case.
+
+https://leetcode.com/problems/product-of-array-except-self/
+
+**The problem in short:** For each index i, return the product of all the numbers except `nums[i]`. No division, and O(n) time.
+
+**Time:** 43 minutes, with hints.
+
+**Method (the product before i, then the product after i):**
+1. Left to right: `beforePoint[0] = 1`. For i ≥ 1: `beforePoint[i] = beforePoint[i - 1] * nums[i - 1]`.
+2. Right to left, with `rightMultiply = 1`: first `result[i] = beforePoint[i] * rightMultiply`, then `rightMultiply = rightMultiply * nums[i]`.
+3. Each value of `rightMultiply` is the product after i. Its start is 1: nothing is after the last index.
+
+**Visualization:** the right-to-left pass for `[1, 2, 3, 4]` (`beforePoint = [1, 1, 2, 6]`).
+
+```text
+i   rightMultiply (used)   result[i] = before × after   rightMultiply after the step
+3   1                      6 × 1  = 6                   1 × 4  = 4
+2   4                      2 × 4  = 8                   4 × 3  = 12
+1   12                     1 × 12 = 12                  12 × 2 = 24
+0   24                     1 × 24 = 24                  24 × 1 = 24
+result = [24, 12, 8, 6]
+```
+
+- The order in each step: first use `rightMultiply`, then multiply `nums[i]` into it. After the step, it is the product after i − 1.
+
+**Complexity:** O(n) time: two passes. O(n) space for `beforePoint` (O(1) extra space if you write "before" directly into `result`).
+
+**Errors that I made:**
+- I calculated the total product, then I used `%` to "divide". `%` is the remainder, not the division: `24 % 2` is 0, not 12. With a 0 in `nums`, `% 0` crashes.
+- I wanted to divide the total product. The problem does not allow division, and a 0 breaks it. I was stuck on the 0, but before × after needs no special case.
+- `beforePoint[0]` stayed 0 (the default), because I did not set the start. Then I needed special cases for `i == 1` and `i == 0`. The start of a product is 1: nothing is before index 0.
+- In the right-to-left pass, I multiplied by `nums[i + 1]` after I used `rightMultiply`, and the last index did not update it. Thus, `rightMultiply` was one step behind: `[1, 2, 3, 4]` gave 2 at index 2, not 8. Multiply by `nums[i]`, the current number.
+
+**Traps:**
+- "Without division": also not with `%`.
+- A 0 is a normal number here. Two zeros make every answer 0.
+- Use the product first, then multiply the current number into it. The other order includes `nums[i]` in its own answer.
+
+**Improvements:**
+- In the second loop, the two branches do the same thing, because `rightMultiply` is 1 at the last index. Remove the `if` and the `else`.
+- Set `beforePoint[0] = 1` before the first loop, and start the loop at `i = 1`. Then the first loop needs no `if` either.
+- The version with one array: write the "before" products directly into `result`, then multiply the "after" products into it. O(1) extra space.
+- Remove the commented-out lines.
+
+**Next step:** Write the version with one array and no `if`. Then try 42 Trapping Rain Water: the same "before" and "after", with the maximum.
 
 ## 303. Range Sum Query - Immutable (Easy) — `0303-range-sum-query-immutable.java` · `0303-range-sum-query-immutable.py`
 

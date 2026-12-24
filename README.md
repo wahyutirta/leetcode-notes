@@ -53,7 +53,7 @@ Each `.py` file has the same solution in Python 3, with the same steps. You can 
 | [palindrome](palindrome/) | topic: compare the two ends, or expand from the center | 5, 9 |
 | [anagram](anagram/) | topic: get the anagram key, then compare or group by the key | 49, 242 |
 | [top-k](top-k/) | topic: the k most frequent or largest items: a min-heap of size k, or buckets by count | 347, 703, 973, 1046 |
-| [prefix-sum](prefix-sum/) | store each balance (prefix sum); look for `key - k` | 303, 560, 724 |
+| [prefix-sum](prefix-sum/) | store each balance (prefix sum); look for `key - k` | 238, 303, 560, 724 |
 | [running-count](running-count/) | keep one count for the full array; a query changes only the pairs next to its position | 2672 |
 
 ## Problems
@@ -88,6 +88,7 @@ Each `.py` file has the same solution in Python 3, with the same steps. You can 
 | 49 | Group Anagrams | Medium | [anagram](anagram/) | a key from each word (the sorted letters) in a `Map<String, List<String>>` |
 | 155 | Min Stack | Medium | [stack](stack/) | each item keeps the minimum at its level; `topPosition` is the number of items |
 | 206 | Reverse Linked List | Easy | [linked-list](linked-list/) | bookmark, turn, move `prev`, move `curr` |
+| 238 | Product of Array Except Self | Medium | [prefix-sum](prefix-sum/) | the product before i × the product after i; start the two at 1; no division |
 | 242 | Valid Anagram | Easy | [anagram](anagram/) | equal keys: the letter counts as text (`Arrays.toString`) |
 | 303 | Range Sum Query - Immutable | Easy | [prefix-sum](prefix-sum/) | balances with an extra 0 slot, made one time in the constructor; `slot[right + 1] - slot[left]` |
 | 347 | Top K Frequent Elements | Medium | [top-k](top-k/) | count, then buckets by count (the count is the index); read from the highest bucket |
@@ -163,6 +164,7 @@ Each `.py` file has the same solution in Python 3, with the same steps. You can 
 - Today's balance − earlier balance = `k`. Thus, look for the earlier balance `key - k`.
 - Many range sums (303): make the balances one time, with an extra 0 slot. The sum of `[left, right]` is `slot[right + 1] - slot[left]`.
 - Pivot (724): the sum before i and the sum after i, without `nums[i]`. With the total: after = total − before − `nums[i]`.
+- Except self (238): the product before i × the product after i. Start the two products at 1. No division.
 
 **Running count** (queries that change one position, then a count for the full array):
 - Declare the count before the loop. Do not walk the full array for each query.
@@ -187,6 +189,7 @@ Each `.py` file has the same solution in Python 3, with the same steps. You can 
 | the k closest points, the distance to the origin, any order | a heap ordered by `x*x + y*y`; poll k times |
 | immutable, the sum of a range, many calls | prefix sums with an extra 0 slot, made in the constructor |
 | pivot, the sum on the left equals the sum on the right, leftmost | the total, then one pass from the left with the sum before i |
+| except self, without division, the product of all other numbers | the product before i × the product after i |
 | queries that change one position, then a count for the full array | running count: change only the pairs next to the position |
 | the minimum in O(1) after each push and pop | min stack: each item keeps the minimum at its level |
 | the next warmer day, the next larger value, how many days until | monotonic stack: push the index; a larger value pops the waiting items |
@@ -203,6 +206,7 @@ When I don't know what to loop, I ask: **"What do I do again and again, and how 
 - "next greater" for the values of another array → each number of `nums2` one time with the stack, then each number of `nums1` one time with the map. (496)
 - "subarray", "sum equals k" → each item, and I keep a running sum. (560)
 - "pivot", "sum to the left", "sum to the right" → each index one time from the left, with the sum before it. (724)
+- "except self", "without division" → two passes: left to right for the product before, right to left for the product after. (238)
 - "two numbers", "sum is target" → each number, and I ask the map for `target - nums[i]`. (1)
 - "longest substring", "without repeating" → `right` walks to the end. `left` moves forward only when the window has a repeated character. (3)
 - "in place", "remove" → one pointer reads each value, and one pointer writes the values that I keep. (26, 27)
@@ -258,6 +262,7 @@ The limits (LeetCode calls them "Constraints") are not noise. Before I code, I r
 
 **The values tell me the type and the traps.**
 - Values up to 10^9, and I add 2 or more of them → the sum can be too large for an `int`. I use `long`. (18)
+- "each answer fits in a 32-bit int" → `int` is safe for the products. I do not need `long`. (238)
 - Negative values are allowed → a sliding window on sums does not work. (560)
 - 0 is allowed → 0 is a normal value. It is not a sign for "not found". (503)
 - 0 is not allowed (`1 <= color`) → I can use 0 to mean "nothing". (2672)
@@ -296,6 +301,7 @@ The limits (LeetCode calls them "Constraints") are not noise. Before I code, I r
 - `substring(begin, end)` does **not** include `end`. To include index `right`, use `right + 1`.
 - Put the bounds checks **first** in `&&`: `right < s.length() && s.charAt(right) == ...`.
 - `x % 0` throws `ArithmeticException`.
+- `%` is the remainder, not the division: `24 % 2` is 0. Division is `/`.
 - `var` replaces the type. Write `var x = ...` or `int[] x = ...`. Do not write `var int[] x`.
 - `String(...)` is not a method. Use `String.valueOf(...)`.
 - `String` has no `append` method. Arrays have no `join()` method. Use `String.join`.
@@ -401,6 +407,7 @@ Each `.py` file does the same steps as its `.java` file. These are the differenc
 - [ ] 49 Group Anagrams: write the counting key (`int[26]` and `Arrays.toString`).
 - [ ] 347 Top K Frequent Elements: write the min-heap with a maximum of `k` numbers (O(n log k)).
 - [ ] 560 Subarray Sum Equals K: I did it again from memory, with one error (`+ 1`, not `+ val`). Next time, test `[1, -1, 1]` with k = 1 before I submit.
+- [ ] 238 Product of Array Except Self: write the version with one array and no `if`. Start the two products at 1.
 - [ ] 2672 Number of Adjacent Elements With the Same Color: solve it again from an empty editor. Test a query that paints the same color again.
 - [ ] 155 Min Stack: write the version with two `int[]` arrays and one `top` index. Test: pop to empty, then push.
 - [ ] 739 Daily Temperatures: write the `int[]` stack version. Then solve 496 Next Greater Element I with the same stack.

@@ -235,7 +235,7 @@ Problems: 347, 703, 973, 1046. Family: [top-k](top-k/).
 
 ## Prefix sum
 
-Problems: 303, 560, 724. Family: [prefix-sum](prefix-sum/).
+Problems: 238, 303, 560, 724. Family: [prefix-sum](prefix-sum/).
 
 **For the sum of a subarray, store each balance (prefix sum). At each index, look for `key - k`.**
 
@@ -256,15 +256,18 @@ Problems: 303, 560, 724. Family: [prefix-sum](prefix-sum/).
 
 - If the start is 0 ("nothing before" or "nothing after"), the step adds the neighbor, not `nums[i]`.
 - A fast check: write index 1 by hand. `before[1]` must be `nums[0]`, and `up[1]` must be `nums[0] + nums[1]`.
+- For products, the same table works, but the start is 1, not 0: 1 is "nothing" for a product (238).
 
 | The question | Do this |
 |---|---|
 | The number of subarrays with the sum k (560) | A map: balance → how many times. At each index, add the value of `key - k` to the count. Then store `key`. |
 | The sum of many ranges `[left, right]` (303) | An array of balances with n + 1 slots. Slot 0 is 0. The sum is `prefix[right + 1] - prefix[left]`. Each call is O(1). |
 | The pivot: the sum on the left = the sum on the right (724) | The sum before i and the sum after i, without `nums[i]`. Check from the left. With the total: after = total − before − `nums[i]`. |
+| The product of all numbers except `nums[i]`, without division (238) | The product before i × the product after i. Start the two products at 1. A 0 needs no special case. |
 | Subarrays with a sum that is divisible by k (974) | Store the remainder `balance % k`. Two equal remainders give a sum that is divisible by k. |
 
 **Takeaways:**
+- **238. Product of Array Except Self:** The answer is the product before i × the product after i, without `nums[i]`. Start the two products at 1. No division, and a 0 needs no special case.
 - **303. Range Sum Query - Immutable:** The array never changes. Make the balances one time, in the constructor, with an extra 0 slot at the start. Then each sum is `slot[right + 1] - slot[left]`.
 - **560. Subarray Sum Equals K:** Store each balance. At each index, look for `key - k`: each earlier balance with this value starts one subarray with the sum k.
 - **724. Find Pivot Index:** First decide what each stored sum means: here, the sum before i and the sum after i, without `nums[i]`. Then each step adds the neighbor, not `nums[i]`. Check from the left.
