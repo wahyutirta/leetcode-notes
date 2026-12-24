@@ -8,6 +8,7 @@
 - You want the difference `k`. Thus, at each index, look for the earlier balance `key - k`. Each earlier balance with this value starts one subarray.
 - This method works with negative numbers. A sliding window does not.
 - Start with the balance before index 0, the value 0: `mapSum.put(0, 1)` in 560, and slot 0 in 303. Then a range that starts at index 0 needs no special case.
+- The map value is how many times the balance appeared before this index. Add the value, not 1. A value is more than 1 only when the balance comes back: with a 0 or a negative number. Test with `[1, -1, 1]`, k = 1 (560).
 
 **Which sum to store.** First write what the sum means, in one sentence. Then the start value and the step follow:
 
@@ -175,6 +176,26 @@ At `i = 4`, the balance 3 occurred two times (after `i = 0` and after `i = 2`). 
 
 A subarray in the middle: `nums = [5, 1, 1, 1, 5]`, `k = 3`. At `i = 3`, the balance is 8. The code finds `8 - 3 = 5`, the balance after `i = 0`. The money between the balance 5 and the balance 8 is `1 + 1 + 1`: the subarray `[1, 1, 1]`.
 
+**What the map means (my review):**
+- The map answers one question: "How many times did this balance appear **before** the current index?" I look before I store, so the current index is not in the map yet.
+- `val` is the number of earlier places where the balance was `key - k`. Each place is a different start, so each one is a different subarray that ends here. Add `val`, not 1.
+- Two different counts: `count + val` counts subarrays. `map[key] + 1` counts balances: one index adds one balance.
+- `val` is more than 1 only when a balance comes back to an earlier value. That needs a 0 or a negative number. With only positive numbers, each value in the map stays 1.
+- Each index counts only the subarrays that **end** at it. Thus, no subarray is counted two times.
+- Subarrays count by position, not by value. In `[1, -1, 1]` with k = 1, `[1]` at index 0 and `[1]` at index 2 are two subarrays. Subarrays can overlap: `[1]` at index 2 is inside `[1, -1, 1]`, and both count.
+
+```text
+[1, 1, 1, 1, 1, 1], k = 2: only positive numbers, so each value stays 1
+i     0    1    2    3    4    5
+key   1    2    3    4    5    6
+val   -    1    1    1    1    1      count = 5
+
+[1, -1, 1], k = 1: the balance 0 comes back
+i     0    1    2
+key   1    0    1
+val   1    -    2      count = 3      map before i = 2: {0: 2, 1: 1}
+```
+
 **Complexity:** O(n) time. The map holds a maximum of n + 1 balances: O(n) space.
 
 **My versions:**
@@ -199,6 +220,7 @@ A subarray in the middle: `nums = [5, 1, 1, 1, 5]`, `k = 3`. At `i = 3`, the bal
 - `count = count + key` added the sum, not the number of subarrays. Use `count + val`.
 - The map did not start with `0 → 1`. Without it, a subarray that starts at index 0 is lost.
 - I read `val != null` as "not found". `!=` means "is not equal". Thus, `val != null` means that the map found `key - k`.
+- In my review from memory, I wrote `result = result + 1`, not `result + numOfOccurence`. My test `[1, 1, 1]` passed, because with only positive numbers each count is 1. `[1, -1, 1]` with k = 1 gave 2, not 3.
 
 **Traps:**
 - Look for `key - k` before you store `key`. With `k = 0`, the other order counts an empty subarray: `[1]` with `k = 0` gives 1, not 0.

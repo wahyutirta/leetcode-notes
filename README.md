@@ -400,7 +400,7 @@ Each `.py` file does the same steps as its `.java` file. These are the differenc
 - [ ] 242 Valid Anagram: write the one-array version (`int[26]`, `+1` and `-1`).
 - [ ] 49 Group Anagrams: write the counting key (`int[26]` and `Arrays.toString`).
 - [ ] 347 Top K Frequent Elements: write the min-heap with a maximum of `k` numbers (O(n log k)).
-- [ ] 560 Subarray Sum Equals K: solve it again from an empty editor. Explain why the code looks for `key - k`.
+- [ ] 560 Subarray Sum Equals K: I did it again from memory, with one error (`+ 1`, not `+ val`). Next time, test `[1, -1, 1]` with k = 1 before I submit.
 - [ ] 2672 Number of Adjacent Elements With the Same Color: solve it again from an empty editor. Test a query that paints the same color again.
 - [ ] 155 Min Stack: write the version with two `int[]` arrays and one `top` index. Test: pop to empty, then push.
 - [ ] 739 Daily Temperatures: write the `int[]` stack version. Then solve 496 Next Greater Element I with the same stack.
@@ -428,5 +428,5 @@ Each `.py` file does the same steps as its `.java` file. These are the differenc
    - Does the body change a value that the condition reads? `i < stack.size()` with a pop inside stops in the middle.
    - What happens to the items that the loop never answers? Fill them before the loop, or after the loop.
 
-   Then trace the loop on 3 small inputs: one item, all items equal, and an input with a "not found" answer.
+   Then trace the loop on 4 small inputs: one item, all items equal, an input with a "not found" answer, and an input where a count can be more than 1 (560: `[1, -1, 1]`, k = 1).
 7. **Read the limits before I code.** They tell me how fast the code must be, which type to use, and which cases I can skip. See [Reading the limits](#reading-the-limits).

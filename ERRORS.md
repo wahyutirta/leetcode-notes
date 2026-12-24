@@ -1,6 +1,6 @@
 # Errors by cause
 
-This page groups the errors from the "Errors that I made" lists of all families by their cause. It has 231 errors from 39 problems. The number in front of each error is the problem. For the full text, open the problem in its family.
+This page groups the errors from the "Errors that I made" lists of all families by their cause. It has 232 errors from 39 problems. The number in front of each error is the problem. For the full text, open the problem in its family.
 
 Use this page to find the errors that come back. Before you submit, examine your code for the causes at the top of the table.
 
@@ -9,7 +9,7 @@ Use this page to find the errors that come back. Before you submit, examine your
 | Cause | Errors | Problems | How to prevent it |
 |---|---|---|---|
 | [Wrong rule in the method](#wrong-rule-in-the-method) | 53 | 2, 3, 4, 6, 7, 9, 12, 13, 14, 15, 17, 18, 22, 28, 206, 347, 496, 503, 560, 703, 724, 739, 973, 1046, 2672 | Before you write code, write the rule in one sentence. Trace it on paper with a small example and with an unusual example. |
-| [Wrong value kept or returned](#wrong-value-kept-or-returned) | 25 | 1, 2, 4, 5, 8, 9, 14, 16, 26, 27, 28, 206, 503, 560, 739, 973, 2672 | Before you write the loop, write what the method returns. At the end, examine that the `return` uses that variable. |
+| [Wrong value kept or returned](#wrong-value-kept-or-returned) | 26 | 1, 2, 4, 5, 8, 9, 14, 16, 26, 27, 28, 206, 503, 560, 739, 973, 2672 | Before you write the loop, write what the method returns. At the end, examine that the `return` uses that variable. |
 | [Java syntax and library](#java-syntax-and-library) | 34 | 2, 3, 6, 7, 8, 13, 17, 22, 28, 49, 155, 303, 347, 503, 560, 703, 973 | Keep the Java rules in the main README near you. Compile often, with small steps. |
 | [Off by one: indices, limits and counts](#off-by-one-indices-limits-and-counts) | 25 | 1, 5, 6, 9, 18, 19, 22, 26, 35, 49, 155, 206, 303, 347, 560, 724, 2672 | Write what each index means ("the next empty position", "the node before the target"). Test the smallest input and the last index. |
 | [Empty, null and edge inputs](#empty-null-and-edge-inputs) | 18 | 2, 3, 6, 7, 17, 19, 20, 35, 155, 347, 560, 973, 2672 | Test these inputs each time: empty, one item, two items, the first item removed, negative numbers. |
@@ -115,6 +115,7 @@ The loop was correct, but the code kept or returned the wrong variable.
 - **503:** `result` started at 0. "Not found" is −1. Fill it before the loop.
 - **503:** I wrote the value from the stack, not the greater current value.
 - **560:** `count = count + key` added the sum, not the number of subarrays. Use `count + val`.
+- **560:** In my review, `result = result + 1` added 1, not the count. A test with only positive numbers cannot find this: test `[1, -1, 1]` with k = 1.
 - **739:** I wanted to count the pops to get the wait. Some days leave the stack earlier. Push the index: the wait is `i - index`.
 - **739:** I mixed the day numbers in the stack with the waits in the result. A pop of day `d` on day `i` writes `answer[d] = i - d`.
 - **973:** `Map<Double, int[]>`: two points with the same distance wrote over each other, and one point came back two times.

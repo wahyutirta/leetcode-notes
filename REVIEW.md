@@ -243,6 +243,7 @@ Problems: 303, 560, 724. Family: [prefix-sum](prefix-sum/).
 - You want the difference `k`. Thus, at each index, look for the earlier balance `key - k`. Each earlier balance with this value starts one subarray.
 - This method works with negative numbers. A sliding window does not.
 - Start with the balance before index 0, the value 0: `mapSum.put(0, 1)` in 560, and slot 0 in 303. Then a range that starts at index 0 needs no special case.
+- The map value is how many times the balance appeared before this index. Add the value, not 1. A value is more than 1 only when the balance comes back: with a 0 or a negative number. Test with `[1, -1, 1]`, k = 1 (560).
 
 **Which sum to store.** First write what the sum means, in one sentence. Then the start value and the step follow:
 
