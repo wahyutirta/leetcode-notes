@@ -163,6 +163,7 @@ Each `.py` file has the same solution in Python 3, with the same steps. You can 
 - At each index: `key = key + nums[i]`. Look for `key - k`, and add its value to `count`. Then store `key`.
 - Today's balance − earlier balance = `k`. Thus, look for the earlier balance `key - k`.
 - Many range sums (303): make the balances one time, with an extra 0 slot. The sum of `[left, right]` is `slot[right + 1] - slot[left]`.
+- The "nothing" value at the start (238, 303, 560, 724): use it when a range or a subarray can start at index 0. It is 0 for a sum, 1 for a product, and `{0: 1}` in a map of balances. Only 303 needs one extra place (n + 1), because it also reads the sum of all n numbers.
 - Pivot (724): the sum before i and the sum after i, without `nums[i]`. With the total: after = total − before − `nums[i]`.
 - Except self (238): the product before i × the product after i. Start the two products at 1. No division.
 
