@@ -1,6 +1,6 @@
 # Errors by cause
 
-This page groups the errors from the "Errors that I made" lists of all families by their cause. It has 232 errors from 39 problems. The number in front of each error is the problem. For the full text, open the problem in its family.
+This page groups the errors from the "Errors that I made" lists of all families by their cause. It has 236 errors from 40 problems. The number in front of each error is the problem. For the full text, open the problem in its family.
 
 Use this page to find the errors that come back. Before you submit, examine your code for the causes at the top of the table.
 
@@ -8,16 +8,16 @@ Use this page to find the errors that come back. Before you submit, examine your
 
 | Cause | Errors | Problems | How to prevent it |
 |---|---|---|---|
-| [Wrong rule in the method](#wrong-rule-in-the-method) | 53 | 2, 3, 4, 6, 7, 9, 12, 13, 14, 15, 17, 18, 22, 28, 206, 347, 496, 503, 560, 703, 724, 739, 973, 1046, 2672 | Before you write code, write the rule in one sentence. Trace it on paper with a small example and with an unusual example. |
-| [Wrong value kept or returned](#wrong-value-kept-or-returned) | 26 | 1, 2, 4, 5, 8, 9, 14, 16, 26, 27, 28, 206, 503, 560, 739, 973, 2672 | Before you write the loop, write what the method returns. At the end, examine that the `return` uses that variable. |
+| [Wrong rule in the method](#wrong-rule-in-the-method) | 54 | 2, 3, 4, 6, 7, 9, 12, 13, 14, 15, 17, 18, 22, 28, 206, 238, 347, 496, 503, 560, 703, 724, 739, 973, 1046, 2672 | Before you write code, write the rule in one sentence. Trace it on paper with a small example and with an unusual example. |
+| [Wrong value kept or returned](#wrong-value-kept-or-returned) | 27 | 1, 2, 4, 5, 8, 9, 14, 16, 26, 27, 28, 206, 238, 503, 560, 739, 973, 2672 | Before you write the loop, write what the method returns. At the end, examine that the `return` uses that variable. |
 | [Java syntax and library](#java-syntax-and-library) | 34 | 2, 3, 6, 7, 8, 13, 17, 22, 28, 49, 155, 303, 347, 503, 560, 703, 973 | Keep the Java rules in the main README near you. Compile often, with small steps. |
-| [Off by one: indices, limits and counts](#off-by-one-indices-limits-and-counts) | 25 | 1, 5, 6, 9, 18, 19, 22, 26, 35, 49, 155, 206, 303, 347, 560, 724, 2672 | Write what each index means ("the next empty position", "the node before the target"). Test the smallest input and the last index. |
+| [Off by one: indices, limits and counts](#off-by-one-indices-limits-and-counts) | 26 | 1, 5, 6, 9, 18, 19, 22, 26, 35, 49, 155, 206, 238, 303, 347, 560, 724, 2672 | Write what each index means ("the next empty position", "the node before the target"). Test the smallest input and the last index. |
 | [Empty, null and edge inputs](#empty-null-and-edge-inputs) | 18 | 2, 3, 6, 7, 17, 19, 20, 35, 155, 347, 560, 973, 2672 | Test these inputs each time: empty, one item, two items, the first item removed, negative numbers. |
 | [The int range and overflow](#the-int-range-and-overflow) | 11 | 7, 8, 9, 16, 18, 242 | Find the largest possible value. Examine the range before the multiplication, or calculate in a `long`. Cast the first value. |
 | [Wrong order of steps](#wrong-order-of-steps) | 11 | 4, 5, 21, 22, 26, 28, 206, 560 | Write the steps of one pass as a numbered list. Ask for each step: "Which value does the next step need?" |
 | [Types and casts](#types-and-casts) | 14 | 1, 7, 8, 17, 155, 242, 347, 703 | Know the type of each expression. `char + int` is an `int`. A cast applies only to the value immediately after it. |
 | [Objects, not values](#objects-not-values) | 9 | 3, 6, 20, 22, 28, 49, 560 | Use `.equals()` for `String` and `Integer`. Use `Arrays.toString` and `Arrays.equals` for arrays. |
-| [Arithmetic with / and %](#arithmetic-with--and-) | 6 | 2, 4, 7, 9, 12 | `% 10` gives the last digit. `/ 10` removes it. `int / int` removes the fraction. `%` on a negative number is negative. |
+| [Arithmetic with / and %](#arithmetic-with--and-) | 7 | 2, 4, 7, 9, 12, 238 | `% 10` gives the last digit. `/ 10` removes it. `int / int` removes the fraction. `%` on a negative number is negative. |
 | [Loops that do not stop or do not start](#loops-that-do-not-stop-or-do-not-start) | 9 | 3, 6, 12, 14, 18, 496, 503 | For each loop, find the line that moves it to the end. In a `while` loop, `continue` skips the update at the bottom. |
 | [Too slow](#too-slow) | 16 | 3, 15, 49, 155, 303, 496, 503, 560, 703, 739, 2672 | Calculate the number of steps for the largest input before you write the code. |
 
@@ -61,6 +61,7 @@ The code did what I wrote, but the rule was not correct. This is the most freque
 - **28:** I compared only with the start of the haystack. Try all start positions.
 - **28:** I read `ch` from `needle`, not from `haystack`.
 - **206:** A dummy node in front was turned like a real node. `prev = null` already does its function.
+- **238:** I wanted to divide the total product. The problem does not allow division, and a 0 breaks it. Use the product before i × the product after i.
 - **347:** A max-heap with `if (size() > k) poll()`: `poll()` removed the most frequent number. The heap type and the size limit must agree.
 - **347:** Bucket sort with an `int[]`: two numbers with the same count wrote to the same position. A bucket must be a list.
 - **496:** I thought that the different order of `nums1` and `nums2` needs 2n steps. Only the order of `nums2` matters. 2n steps are for a circular array.
@@ -112,6 +113,7 @@ The loop was correct, but the code kept or returned the wrong variable.
 - **27:** My counter increased only on swaps. `i` is the correct count.
 - **28:** I returned `i` after each inner loop, also when there was no match.
 - **206:** I returned `curr`, not `prev`. At the end, `curr` is always `null`.
+- **238:** `beforePoint[0]` stayed 0 (the default). The start of a product is 1. The 0 made me write special cases.
 - **503:** `result` started at 0. "Not found" is −1. Fill it before the loop.
 - **503:** I wrote the value from the stack, not the greater current value.
 - **560:** `count = count + key` added the sum, not the number of subarrays. Use `count + val`.
@@ -187,6 +189,7 @@ An index, a loop limit or a count was one step too large or too small.
 - **155:** A push after a pop wrote over the top item. `set` used the index of the top item, not the next free slot.
 - **155:** I thought that each index needs `- 1`, because indices start at 0. Only the top item is at `topPosition - 1`. The next free slot is `topPosition`.
 - **206:** `while (next.next != null)` stopped two nodes too early. Do the loop while `curr != null`.
+- **238:** In the right-to-left pass, I multiplied by `nums[i + 1]`, not `nums[i]`, and the last index did not update `rightMultiply`. It was one step behind.
 - **303:** `rightRow` sum − `leftRow` sum left out `nums[left]`.
 - **303:** With the extra 0 slot, the sum before `nums[i]` is in slot `i`, not `i + 1`.
 - **303:** A row with one value has only position 0, but I read position 1 (`SUM_POS`).
@@ -306,6 +309,7 @@ Java changed a type in a way that I did not expect, or a cast was missing or inc
 - **9:** Each step removes two digits. Use `power / 100`, not `/ 10`.
 - **12:** I used `/` and `%` in the wrong positions. `1994 / 1000` gives the digit. `1994 % 1000` keeps the remaining part.
 - **12:** `x % 1` is always 0.
+- **238:** I used `%` to divide the total product. `%` is the remainder: `24 % 2` is 0, not 12. `% 0` crashes.
 
 ## Loops that do not stop or do not start
 
