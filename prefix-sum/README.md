@@ -23,6 +23,11 @@
 - A fast check: write index 1 by hand. `before[1]` must be `nums[0]`, and `up[1]` must be `nums[0] + nums[1]`.
 - For products, the same table works, but the start is 1, not 0: 1 is "nothing" for a product (238).
 
+**The "nothing" value at the start.** Try a range or a subarray that starts at index 0.
+
+- If the formula then needs index −1 (`prefix[left - 1]`), or a subarray from index 0 is lost, put the "nothing" value at the start: 0 for a sum, 1 for a product, and `{0: 1}` in a map of balances.
+- Does the array need an extra place? Ask: "What is the largest index that my formula reads?" If it reads the sum of all n numbers (303: `slot[right + 1]` with `right = n - 1`), the array needs n + 1 places. If it reads only "before i" for each index (724, 238), n places are sufficient: the "nothing" value goes at index 0.
+
 | The question | Do this |
 |---|---|
 | The number of subarrays with the sum k (560) | A map: balance → how many times. At each index, add the value of `key - k` to the count. Then store `key`. |
@@ -105,6 +110,26 @@ nums:    -1    1    0   -3    3
 before:   1   -1   -1    0    0
 after:    0    0   -9    3    1
 answer:   0    0    9    0    0     the 0 is only in "before" or in "after" of the other indices
+```
+
+**The "nothing" value at the start: when and where** (238, 303, 560, 724):
+
+| Problem | What the formula needs for index 0 | Where "nothing" goes | Length |
+|---|---|---|---|
+| 303 (range sums) | the sum before `left = 0` | `slot[0] = 0` | **n + 1**: one extra place |
+| 560 (count subarrays) | the balance before index 0, for a subarray that starts at index 0 | `mapSum.put(0, 1)` before the loop | a map, not an array |
+| 724 (pivot) | the sum before index 0 | `before[0] = 0` | n |
+| 238 (product except self) | the product before index 0 | `before[0] = 1`: 1 is "nothing" for a product | n |
+
+- Only 303 adds a place. Its queries need the sum of 0 numbers (for `left = 0`) and the sum of all n numbers (for `right = n - 1`). From 0 numbers to n numbers is n + 1 values: `slot[i]` is the sum of the first i numbers.
+- 724 and 238 need "before i" only for i = 0 to n − 1: n values. The "nothing" value uses the normal index 0.
+- Without the extra place, `left = 0` in 303 needs a special case. In my first 303 fix, I added `nums[left]` back instead.
+- A fast test: write the answer for `left = 0`, or for a subarray that starts at index 0, by hand. If the formula needs index −1, or it does not find that subarray, add the "nothing" value.
+
+```text
+nums:          3    1    2          3 places
+up to i:       3    4    6          sum(0, 1) = up[1] - up[-1]   -> no index -1
+slot:     0    3    4    6          4 places: sum(0, 1) = slot[2] - slot[0] = 4 - 0 = 4
 ```
 
 Other problems: 304 Range Sum Query 2D - Immutable, 525 Contiguous Array (count 0 as −1, then look for the same balance), 523 Continuous Subarray Sum, 974 Subarray Sums Divisible by K.
