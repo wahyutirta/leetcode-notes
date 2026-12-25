@@ -27,6 +27,8 @@ Each `.py` file has the same solution in Python 3, with the same steps. You can 
 
 **Syntax:** [SYNTAX.md](SYNTAX.md) has the Java syntax that I use most, the compile errors that I made, and the same syntax in Python with its errors.
 
+**Side project:** [jsonparser](jsonparser/) is a small JSON parser in Java, with its own notes. It is not a LeetCode problem, so it is not in the tables below. `run_tests.sh` does not run its tests.
+
 **Sections in each family README:**
 - **Tips:** the main idea that solves the problems of the family.
 - **General solution:** the method for all problems in the family.
