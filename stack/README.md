@@ -13,6 +13,7 @@
 | The next greater number for the values of another array (496) | One pass over the big array with the stack. Store `value → next greater` in a map. Then read the map for each value. |
 | The span: the days in a row, back from today, with a price <= today (901) | A stack of `[price, span]`. Pop while the top price <= today, and add its span. Push `[today, span]`. |
 | How many car fleets arrive at the target? (853) | Sort the cars by position, from the front. Each car compares its time with the time of the last fleet. A larger time starts a new fleet. A stack is not necessary. |
+| Remove k digits to make the smallest number (402) | A stack that goes up from the bottom to the top. While removals are left and the top digit is bigger than the new digit, pop it. After the loop, pop the removals that are left. Skip the zeros at the start, and return `"0"` for an empty answer. |
 
 - A string with an odd length is never valid (20).
 - With an array or a list and a `top` index, `top` is the number of items. The top item is at `top - 1`. The next free slot is `top` (155).
@@ -21,6 +22,7 @@
 - Read the word "first". "The first greater number to the right" is a stack. "The biggest number to the right" is one pass from the right, with no stack (496).
 - An item can keep a count of the items that it removed (its span). Then one pop jumps over many days (901). It is the same idea as the minimum at each level in 155.
 - If the answer is a count, and the real order comes from a value (the position), sort first. The direction of the walk decides if you need a stack. From the front, one variable is sufficient. From the back, a stack pops the cars that catch up (853).
+- To build the answer from the whole stack, know the read order. An `ArrayDeque` reads from the top to the bottom: use `descendingIterator()`. A `Stack` and a Python list read from the bottom to the top (402).
 
 ## General solution
 
@@ -102,6 +104,12 @@ the items that stay in the stack keep the "not found" value
 - From the front (version 1): when I visit a car, all cars in front of it are already known. The car joins the last fleet if its time is less than or equal to the time of that fleet. If not, it starts a new fleet. One variable is sufficient.
 - From the back (version 2): when I visit a car, the car that blocks it comes later. A stack keeps the fleets. A new car pops each car behind it with a time less than or equal to its time. The size of the stack is the answer. From the bottom to the top, the times go down: a monotonic stack.
 - Compare with the fleet, not with the car next to it. The fleet keeps the time of its front car.
+
+**Remove digits: keep the stack going up** (402):
+- A bigger digit before a smaller digit makes the number bigger. Thus, when a smaller digit comes, the bigger digits before it go, while removals are left.
+- The stack goes up from the bottom to the top (equal digits can stay). The pop is the removal, and the current digit decides which digits go.
+- After the loop, the stack goes up. Thus, the biggest digits are at the top. Remove the k that is left from the top.
+- The answer is a string of up to 10^5 digits. Skip the zeros at the start as characters. An empty answer is `"0"`.
 
 Other problems with a stack: 150 Evaluate Reverse Polish Notation, 1475 Final Prices With a Special Discount in a Shop and 84 Largest Rectangle in Histogram (monotonic stack).
 
@@ -205,6 +213,65 @@ top       [-2,-2] [0,-2] [5,-2]        3            -2      5
 - `ArrayDeque<int[]>` with `push(new int[]{value, min})`, `pop()` and `peek()` needs no index.
 
 **Next step:** Solve 155 again from an empty editor with two `int[]` arrays and one `top` index. Test: pop to empty, then push.
+
+## 402. Remove K Digits (Medium) — `0402-remove-k-digits.java` · `0402-remove-k-digits.py`
+
+**Takeaway:** Keep the digits in a stack that goes up. A smaller digit pops the bigger digits before it while removals are left. After the loop, remove the k that is left from the top. Build the answer as characters: skip the zeros at the start, and return `"0"` for an empty answer.
+
+https://leetcode.com/problems/remove-k-digits/
+
+**The problem in short:** Remove exactly k digits from the number `num` (a string). The other digits keep their order. Return the smallest number that is left, as a string, without zeros at the start.
+
+**Method:**
+1. For each digit `c`: while removals are left and the top digit is bigger than `c`, pop the top and count one removal.
+2. Push `c`.
+3. After the loop, while removals are left, pop the top. The stack goes up, so the top digits are the biggest.
+4. Read the stack from the bottom to the top. With an `ArrayDeque`, use `descendingIterator()`. Skip each `'0'` while the answer is still empty.
+5. If the answer is empty, return `"0"`.
+
+**Why a bigger digit before a smaller digit must go:** The digits on the left have the biggest weight. In `"1432219"`, a removal of `4` gives `"132219"`, and a removal of `3` gives `"142219"`. The first number is smaller. Thus, remove the first digit that is bigger than the digit after it.
+
+**Visualization:** `num = "1432219"`, `k = 3`. The stack from the bottom to the top.
+
+```text
+digit  pops (removals left)       stack after
+1      —                          1
+4      —                          1 4
+3      4 (3 -> 2)                 1 3
+2      3 (2 -> 1)                 1 2
+2      — (2 is not bigger)        1 2 2
+1      2 (1 -> 0)                 1 2 1
+9      — (no removals left)       1 2 1 9
+answer: "1219"
+```
+
+- `num = "12345"`, `k = 2`: no pops in the loop. After the loop, pop `5` and `4`: `"123"`.
+- `num = "10200"`, `k = 1`: `1` goes. The stack is `0 2 0 0`. Skip the first `0`: `"200"`.
+- `num = "10"`, `k = 2`: the stack becomes empty: `"0"`.
+
+**Complexity:** O(n) time. Each digit goes into the stack one time and comes out a maximum of one time. O(n) space for the stack and the answer.
+
+**Errors that I made:**
+- I added the digits with `d.add(c)`, but I read them with `d.peek()` and removed them with `d.remove()`. In an `ArrayDeque`, `add` puts an item on the right, and `peek` and `remove` work on the left. Thus, `peek` always showed the first digit, and nothing was removed. Use only `push`, `peek` and `pop`.
+- With `push`, my answer came out in reverse. An `ArrayDeque` reads from the top to the bottom. Use `descendingIterator()`.
+- A special branch for the last index removed only one leftover digit, and it did not remove equal digits. `"12345"`, `k = 2` gave `"1234"`, and `"11"`, `k = 1` gave `"11"`. The rule: after the loop, pop the k that is left from the top.
+- `if (d.size() == 1 && k == 1) return "0";` patched one test, but it broke others: `"12"`, `k = 1` gave `"0"`, not `"1"`.
+- I used `Integer.parseInt` to remove the zeros at the start. `num` can have 10^5 digits, and an `int` holds only 10 digits: `NumberFormatException`. Skip the zeros as characters.
+- I checked `d.isEmpty()` for the `"0"` answer. When only zeros are left (`"100"`, `k = 1`), the stack is not empty, but the answer is empty. Examine the answer, not the stack.
+
+**Traps:**
+- Equal digits stay: pop only when the top is bigger (`>`), not `>=`.
+- k can be left after the loop when the digits only go up.
+- Zeros at the start come back after a removal (`"10200"`), although the input has none.
+- Never turn the answer into a number.
+
+**Improvements:**
+- `char` values compare as numbers: `prevC > c` is sufficient. The casts to `int` are not necessary.
+- The two branches that append are the same. Shorter: `if (sb.isEmpty() && c == '0') continue; sb.append(c);`
+- `return sb.isEmpty() ? "0" : sb.toString();`
+- A `StringBuilder` can be the stack: `append`, `charAt(sb.length() - 1)`, `deleteCharAt(sb.length() - 1)`. Then the answer is already in order.
+
+**Next step:** Solve it again from an empty editor on Jan 2–3. Then write template A (the monotonic stack) from memory.
 
 ## 496. Next Greater Element I (Easy) — `0496-next-greater-element-i.java` · `0496-next-greater-element-i.py`
 

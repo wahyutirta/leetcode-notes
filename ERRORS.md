@@ -1,6 +1,6 @@
 # Errors by cause
 
-This page groups the errors from the "Errors that I made" lists of all families by their cause. It has 246 errors from 41 problems. The number in front of each error is the problem. For the full text, open the problem in its family.
+This page groups the errors from the "Errors that I made" lists of all families by their cause. It has 252 errors from 42 problems. The number in front of each error is the problem. For the full text, open the problem in its family.
 
 Use this page to find the errors that come back. Before you submit, examine your code for the causes at the top of the table.
 
@@ -8,12 +8,12 @@ Use this page to find the errors that come back. Before you submit, examine your
 
 | Cause | Errors | Problems | How to prevent it |
 |---|---|---|---|
-| [Wrong rule in the method](#wrong-rule-in-the-method) | 60 | 2, 3, 4, 6, 7, 9, 12, 13, 14, 15, 17, 18, 22, 28, 206, 238, 347, 496, 503, 560, 703, 724, 739, 853, 973, 1046, 2672 | Before you write code, write the rule in one sentence. Trace it on paper with a small example and with an unusual example. |
+| [Wrong rule in the method](#wrong-rule-in-the-method) | 62 | 2, 3, 4, 6, 7, 9, 12, 13, 14, 15, 17, 18, 22, 28, 206, 238, 347, 402, 496, 503, 560, 703, 724, 739, 853, 973, 1046, 2672 | Before you write code, write the rule in one sentence. Trace it on paper with a small example and with an unusual example. |
 | [Wrong value kept or returned](#wrong-value-kept-or-returned) | 28 | 1, 2, 4, 5, 8, 9, 14, 16, 26, 27, 28, 206, 238, 503, 560, 739, 853, 973, 2672 | Before you write the loop, write what the method returns. At the end, examine that the `return` uses that variable. |
-| [Java syntax and library](#java-syntax-and-library) | 35 | 2, 3, 6, 7, 8, 13, 17, 22, 28, 49, 155, 303, 347, 503, 560, 703, 853, 973 | Keep the Java rules in the main README near you. Compile often, with small steps. |
+| [Java syntax and library](#java-syntax-and-library) | 37 | 2, 3, 6, 7, 8, 13, 17, 22, 28, 49, 155, 303, 347, 402, 503, 560, 703, 853, 973 | Keep the Java rules in the main README near you. Compile often, with small steps. |
 | [Off by one: indices, limits and counts](#off-by-one-indices-limits-and-counts) | 26 | 1, 5, 6, 9, 18, 19, 22, 26, 35, 49, 155, 206, 238, 303, 347, 560, 724, 2672 | Write what each index means ("the next empty position", "the node before the target"). Test the smallest input and the last index. |
-| [Empty, null and edge inputs](#empty-null-and-edge-inputs) | 18 | 2, 3, 6, 7, 17, 19, 20, 35, 155, 347, 560, 973, 2672 | Test these inputs each time: empty, one item, two items, the first item removed, negative numbers. |
-| [The int range and overflow](#the-int-range-and-overflow) | 11 | 7, 8, 9, 16, 18, 242 | Find the largest possible value. Examine the range before the multiplication, or calculate in a `long`. Cast the first value. |
+| [Empty, null and edge inputs](#empty-null-and-edge-inputs) | 19 | 2, 3, 6, 7, 17, 19, 20, 35, 155, 347, 402, 560, 973, 2672 | Test these inputs each time: empty, one item, two items, the first item removed, negative numbers. |
+| [The int range and overflow](#the-int-range-and-overflow) | 12 | 7, 8, 9, 16, 18, 242, 402 | Find the largest possible value. Examine the range before the multiplication, or calculate in a `long`. Cast the first value. |
 | [Wrong order of steps](#wrong-order-of-steps) | 11 | 4, 5, 21, 22, 26, 28, 206, 560 | Write the steps of one pass as a numbered list. Ask for each step: "Which value does the next step need?" |
 | [Types and casts](#types-and-casts) | 14 | 1, 7, 8, 17, 155, 242, 347, 703 | Know the type of each expression. `char + int` is an `int`. A cast applies only to the value immediately after it. |
 | [Objects, not values](#objects-not-values) | 9 | 3, 6, 20, 22, 28, 49, 560 | Use `.equals()` for `String` and `Integer`. Use `Arrays.toString` and `Arrays.equals` for arrays. |
@@ -30,6 +30,7 @@ Use this page to find the errors that come back. Before you submit, examine your
 5. For each calculation, find the largest possible value.
 6. For `String`, `Integer` and arrays, do not use `==`.
 7. Before you write `<` or `<=`, say in words which item is in front and which item is behind.
+8. When one test fails, find the rule that it breaks. Do not add an `if` for that one test.
 
 ## Wrong rule in the method
 
@@ -65,6 +66,8 @@ The code did what I wrote, but the rule was not correct. This is the most freque
 - **238:** I wanted to divide the total product. The problem does not allow division, and a 0 breaks it. Use the product before i × the product after i.
 - **347:** A max-heap with `if (size() > k) poll()`: `poll()` removed the most frequent number. The heap type and the size limit must agree.
 - **347:** Bucket sort with an `int[]`: two numbers with the same count wrote to the same position. A bucket must be a list.
+- **402:** A special branch for the last index removed only one leftover digit, and not equal digits. After the loop, pop the k that is left from the top.
+- **402:** `if (d.size() == 1 && k == 1) return "0";` patched one test and broke others (`"12"`, `k = 1` gave `"0"`).
 - **496:** I thought that the different order of `nums1` and `nums2` needs 2n steps. Only the order of `nums2` matters. 2n steps are for a circular array.
 - **496:** My first version stored the biggest number so far, from the left. The problem asks for the first greater number to the right.
 - **503:** I thought that 739 skips the day or stops the loop when no warmer day comes. The day stays in the stack, and its answer stays 0.
@@ -163,6 +166,8 @@ The code did not compile, or a library method did not do what I expected.
 - **347:** `heap.pool()` is not a method. The name is `poll()`.
 - **347:** `peek()` does not remove the top. All positions of the result got the same number.
 - **347:** `for (int i; ...)`: a local variable needs a start value.
+- **402:** `d.add(c)` with `d.peek()` and `d.remove()`: in an `ArrayDeque`, `add` works on the right, and `peek` and `remove` work on the left. Nothing was removed. Use only `push`, `peek` and `pop`.
+- **402:** With `push`, my answer came out in reverse. An `ArrayDeque` reads from the top to the bottom: use `descendingIterator()`.
 - **503:** A `}` was missing after the `while` body. The `push` went into the `while` loop, and the file did not compile.
 - **560:** `mapSum.get(keyRow)` used `keyRow` in its own declaration.
 - **560:** `if (val)` does not compile. A condition must be a `boolean`.
@@ -228,6 +233,7 @@ The method worked for normal input, but not for an empty input, one item, the he
 - **35:** With one number, `middle - 1` was `-1`. Only `0` and `1` are possible results.
 - **155:** A pop of the last item called `storage.get(-1)` and crashed. When the stack becomes empty, set `minVal` back to `Integer.MAX_VALUE`.
 - **347:** I removed the loop with the `add`. The heap was empty, and `poll()` gave `null`.
+- **402:** I examined the stack for the `"0"` answer. When only zeros are left (`"100"`, `k = 1`), the stack is not empty, but the answer is. Examine the answer.
 - **560:** `mapSum.get(k).size()` threw `NullPointerException` when no subarray had the sum `k`.
 - **560:** The map did not start with `0 → 1`. A subarray that starts at index 0 was lost.
 - **973:** LeetCode accepted the version that crashes on ties: its hidden tests do not have that pattern. Add a custom testcase with equal distances.
@@ -250,6 +256,7 @@ A value was too large for its type, or a calculation crossed the limit before th
 - **16:** `closest = Integer.MAX_VALUE` caused an overflow. Start with a real sum.
 - **18:** The sum of four numbers up to 10⁹ is too large for an `int`. Cast the first value: `(long) nums[i] + ...`.
 - **242:** A `char` can count only to 65,535. An `int` count does not have this limit.
+- **402:** `Integer.parseInt` on an answer of up to 10^5 digits: `NumberFormatException`. Keep it as characters.
 
 ## Wrong order of steps
 

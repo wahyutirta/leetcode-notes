@@ -48,7 +48,7 @@ Each `.py` file has the same solution in Python 3, with the same steps. You can 
 | [sliding-window](sliding-window/) | a window that moves forward on a subarray or a substring | 3, 28 |
 | [binary-search](binary-search/) | make the search range half as large in each step | 35 |
 | [linked-list](linked-list/) | order of pointer updates, dummy node, reverse, two pointers | 2, 19, 21, 206 |
-| [stack](stack/) | last in, first out; each item can keep the minimum at its level; a monotonic stack for the next larger value; sort first when only the item in front matters | 20, 155, 496, 503, 739, 853, 901 |
+| [stack](stack/) | last in, first out; each item can keep the minimum at its level; a monotonic stack for the next larger value; sort first when only the item in front matters | 20, 155, 402, 496, 503, 739, 853, 901 |
 | [backtracking](backtracking/) | make each partial result one step longer, for all choices | 17, 22 |
 | [math-and-simulation](math-and-simulation/) | digits with `/` and `%`, the `int` range, carry, cycles, symbol rules | 6, 7, 8, 12, 13 |
 | [arrays-and-strings](arrays-and-strings/) | scan the input directly, and keep the answer so far | 14 |
@@ -94,6 +94,7 @@ Each `.py` file has the same solution in Python 3, with the same steps. You can 
 | 242 | Valid Anagram | Easy | [anagram](anagram/) | equal keys: the letter counts as text (`Arrays.toString`) |
 | 303 | Range Sum Query - Immutable | Easy | [prefix-sum](prefix-sum/) | balances with an extra 0 slot, made one time in the constructor; `slot[right + 1] - slot[left]` |
 | 347 | Top K Frequent Elements | Medium | [top-k](top-k/) | count, then buckets by count (the count is the index); read from the highest bucket |
+| 402 | Remove K Digits | Medium | [stack](stack/) | a stack that goes up; a smaller digit pops the bigger digits before it while removals are left; pop the rest from the top; skip the zeros at the start |
 | 496 | Next Greater Element I | Easy | [stack](stack/) | the stack on `nums2`, a map `value → next greater`; `nums1` reads the map |
 | 503 | Next Greater Element II | Medium | [stack](stack/) | monotonic stack, two rounds with `i % n`; push only in round 1; fill −1 first |
 | 560 | Subarray Sum Equals K | Medium | [prefix-sum](prefix-sum/) | store each balance; at each index, look for `key - k` |
@@ -146,6 +147,7 @@ Each `.py` file has the same solution in Python 3, with the same steps. You can 
 - Next greater for the values of another array (496): run the stack on the big array, and store `value → next greater` in a map. Then read the map.
 - Look back, the span (901): a stack of `[price, span]`. Pop while the top price <= today, and add its span.
 - Groups that merge (853): sort by position. From the front, keep only the time of the last group. From the back, a stack pops the cars that catch up.
+- Remove digits for the smallest number (402): a stack that goes up from the bottom to the top. A smaller digit pops the bigger digits before it while removals are left. Remove the k that is left from the top.
 - With a `top` index: `top` is the number of items. The top item is at `top - 1`. The next free slot is `top`.
 
 **Anagram key** (the same letters in any order):
@@ -202,6 +204,7 @@ Each `.py` file has the same solution in Python 3, with the same steps. You can 
 | the next greater number of each value of a subset (nums1 in nums2) | the stack on nums2, then a map `value → next greater` |
 | span, the days in a row back from today, less than or equal to today | a stack of `[price, span]`; pop and add the span |
 | cars cannot pass, fleets, how many groups arrive at the target | sort by position from the front; a new group when the time is more than the time of the last group |
+| remove k digits, the smallest number, the other digits keep their order | a stack that goes up; a smaller digit pops a bigger digit before it |
 
 ## What to loop
 
@@ -223,6 +226,7 @@ When I don't know what to loop, I ask: **"What do I do again and again, and how 
 - "common prefix" → each string after the first one. (14)
 - "top k frequent" → I count each number. Then I read the buckets from the biggest count until I have k numbers. (347)
 - "car fleet", "cannot pass" → I sort the cars. Then I look at each car one time from the front. I compare with the last fleet only. (853)
+- "remove k digits", "smallest" → I look at each digit one time. A digit pops the bigger digits before it, a maximum of k pops in total. (402)
 
 **2n times: I walk around two times, or one answer has 2n pieces.**
 - "circular", "the next element of the last element is the first element" → I walk around the array two times, with `i % n`. In round 2, each item sees the items before it. (503)
@@ -276,6 +280,7 @@ The limits (LeetCode calls them "Constraints") are not noise. Before I code, I r
 - The full `int` range (`-2^31 <= x <= 2^31 - 1`) → I check the overflow when I reverse or read digits. (7, 8)
 - Coordinates up to 10^4 → `x*x + y*y` is a maximum of 2 × 10^8, so it fits in an `int`. I do not need `double` or a square root. (973)
 - `0 <= position < target` and `speed > 0` → each time is more than 0. Thus, a start value of 0 makes the first car a new fleet. (853)
+- `num.length <= 10^5` → the answer can have 10^5 digits. I never parse it into an `int` or a `long`. I keep it as characters. (402)
 
 **The words tell me which cases cannot happen, so I do not write code for them.**
 - `0 <= length` → the input can be empty, and I need a test for it. (3, 703)
@@ -286,6 +291,7 @@ The limits (LeetCode calls them "Constraints") are not noise. Before I code, I r
 - "sorted", "all values are different" → binary search works, and I do not handle duplicates. (35)
 - "all numbers are different" → a value can be a map key, and the stack can hold values, not indices. (496)
 - "all values of position are different" → no two cars start at the same place. The sort has no ties. (853)
+- "num has no zeros at the start" → the input has none, but the answer can have them after a removal (`"10200"` → `"0200"`). (402)
 - "lowercase letters" → an `int[26]` can count them. (242)
 - "a maximum of 3 * 10^4 calls" → an array of that size is sufficient. (155)
 
@@ -366,6 +372,9 @@ The limits (LeetCode calls them "Constraints") are not noise. Before I code, I r
 - For `Double` values, use `Double.compare(a, b)`, not `Integer.compare`. A lambda needs the arrow: `(a, b) -> Double.compare(a, b)`.
 - `(target - pos) / speed` with two `int` values divides as `int` first. Then Java stores the result in a `double`, but the fraction is already gone. Cast first: `(double) (target - pos) / speed`.
 - `Arrays.sort(cars, (a, b) -> Double.compare(b[0], a[0]))` sorts a `double[][]` by the first item of each row, from the largest to the smallest.
+- `ArrayDeque`: `push`, `peek` and `pop` work on the left (the head, the top). `add` puts an item on the right (the tail, the bottom). Thus, `add` + `peek` makes a queue, not a stack. For a stack, use only `push`, `peek` and `pop`.
+- `Stack.push` adds on the right, but `ArrayDeque.push` adds on the left. Thus, `for (c : stack)` reads from the bottom to the top for a `Stack`, but from the top to the bottom for an `ArrayDeque`. To read an `ArrayDeque` from the bottom to the top, use `descendingIterator()`.
+- `char` values compare as numbers: `'4' > '3'` is true. A cast to `int` is not necessary.
 - The type in `PriorityQueue<...>` decides the type of `a` and `b` in the comparator. To read `a[0]`, the heap must be `PriorityQueue<int[]>`.
 - A `for` loop examines its condition again before each pass. `i < stack.size()` reads the new size after each pop, and the loop stops in the middle. To pop all items, use `while (!stack.isEmpty())`.
 - `while (!stack.isEmpty())` with an `if` inside: if the `if` is false, nothing changes, and the loop never stops. Put all the conditions in the `while`.
@@ -431,6 +440,7 @@ Each `.py` file does the same steps as its `.java` file. These are the differenc
 - [ ] 1046 Last Stone Weight: write it with `Collections.reverseOrder()` and without `Math.abs`. Then solve 215 Kth Largest Element in an Array.
 - [ ] 973 K Closest Points to Origin: write the max-heap version with a maximum of k points (O(n log k)). Test `[[1,0],[0,1],[3,3]]`, k = 3.
 - [ ] 853 Car Fleet: solve version 1 again from an empty editor on Jan 1–2. Before each comparison, say in words which car is in front and which car is behind.
+- [ ] 402 Remove K Digits: solve it again from an empty editor on Jan 2–3. Use only `push`, `peek` and `pop`, and remove the leftover k from the top.
 - [ ] Solve 3 problems again from an empty editor after some days (1 / 3: 206 Reverse Linked List ✓).
 
 ## How I practice

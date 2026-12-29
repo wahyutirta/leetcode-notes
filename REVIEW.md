@@ -93,7 +93,7 @@ Problems: 2, 19, 21, 206. Family: [linked-list](linked-list/).
 
 ## Stack
 
-Problems: 20, 155, 496, 503, 739, 853, 901. Family: [stack](stack/).
+Problems: 20, 155, 402, 496, 503, 739, 853, 901. Family: [stack](stack/).
 
 **Use a stack when an item waits for a later item that answers it, and the newest waiting item gets its answer first. To give the minimum in O(1), each item keeps the minimum at its level.**
 
@@ -106,6 +106,7 @@ Problems: 20, 155, 496, 503, 739, 853, 901. Family: [stack](stack/).
 | The next greater number for the values of another array (496) | One pass over the big array with the stack. Store `value → next greater` in a map. Then read the map for each value. |
 | The span: the days in a row, back from today, with a price <= today (901) | A stack of `[price, span]`. Pop while the top price <= today, and add its span. Push `[today, span]`. |
 | How many car fleets arrive at the target? (853) | Sort the cars by position, from the front. Each car compares its time with the time of the last fleet. A larger time starts a new fleet. A stack is not necessary. |
+| Remove k digits to make the smallest number (402) | A stack that goes up from the bottom to the top. While removals are left and the top digit is bigger than the new digit, pop it. After the loop, pop the removals that are left. Skip the zeros at the start, and return `"0"` for an empty answer. |
 
 - A string with an odd length is never valid (20).
 - With an array or a list and a `top` index, `top` is the number of items. The top item is at `top - 1`. The next free slot is `top` (155).
@@ -114,10 +115,12 @@ Problems: 20, 155, 496, 503, 739, 853, 901. Family: [stack](stack/).
 - Read the word "first". "The first greater number to the right" is a stack. "The biggest number to the right" is one pass from the right, with no stack (496).
 - An item can keep a count of the items that it removed (its span). Then one pop jumps over many days (901). It is the same idea as the minimum at each level in 155.
 - If the answer is a count, and the real order comes from a value (the position), sort first. The direction of the walk decides if you need a stack. From the front, one variable is sufficient. From the back, a stack pops the cars that catch up (853).
+- To build the answer from the whole stack, know the read order. An `ArrayDeque` reads from the top to the bottom: use `descendingIterator()`. A `Stack` and a Python list read from the bottom to the top (402).
 
 **Takeaways:**
 - **20. Valid Parentheses:** Push each opening bracket. Each closing bracket must match the top of the stack.
 - **155. Min Stack:** Each item keeps the minimum at its level. After a pop, the new top item has the correct minimum.
+- **402. Remove K Digits:** Keep the digits in a stack that goes up. A smaller digit pops the bigger digits before it while removals are left. After the loop, remove the k that is left from the top. Build the answer as characters: skip the zeros at the start, and return `"0"` for an empty answer.
 - **496. Next Greater Element I:** Run the 739 stack one time on `nums2`, and store `value → next greater` in a map. Then each value of `nums1` is one map lookup. Only the order of `nums2` matters.
 - **503. Next Greater Element II:** Walk the array two times with `i % n`. Push only in round 1. Round 2 only answers. The items that stay in the stack have no greater number: −1.
 - **739. Daily Temperatures:** The stack holds the days that still wait. When a warmer day comes, pop each colder day `d` and write `answer[d] = i - d`.

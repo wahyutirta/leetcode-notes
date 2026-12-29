@@ -80,6 +80,7 @@ The numbers in the tables are the problems that use the syntax. The column "Pyth
 | `long`, `(long) a + b` | no cast | 7, 8, 18 | Python `int` values never overflow. Thus, Python does not tell you when a value is outside the `int` range. For 7 and 8, compare with `2**31 - 1` and `-2**31` yourself. |
 | `Integer.MAX_VALUE` | `2**31 - 1`, or `float("inf")` for a "best" value | 8 | — |
 | `Long.parseLong(s)`, `Integer.parseInt(s)` | `int(s)` | 7 | `int(s)` never overflows. |
+| `Integer.parseInt(s)` on a long digit string | `int(s)` | 402 | Python 3.11 and newer refuses more than 4300 digits by default (`ValueError`). Do not turn a long digit string into a number. To remove the zeros at the start, use `s.lstrip("0") or "0"`. |
 | `Math.abs`, `Math.max`, `Math.min` | `abs`, `max`, `min` | 11, 16 | Do not use `max`, `min`, `sum`, `len`, `list` or `str` as variable names. Then the function is not available. |
 
 ### Linked lists and stack
@@ -91,6 +92,8 @@ The numbers in the tables are the problems that use the syntax. The column "Pyth
 | `stack.push(c)`, `stack.pop()`, `stack.peek()` | `stack.append(c)`, `stack.pop()`, `stack[-1]` | 20, 503, 739 | `pop()` on an empty list is an `IndexError`. Examine `if not stack` first. |
 | `while (!s.isEmpty() && t[s.peek()] < t[i])` | `while stack and t[stack[-1]] < t[i]:` | 503, 739 | `stack[-1]` on an empty list is an `IndexError`. Put `stack and` first. |
 | `Deque<int[]> ad = new ArrayDeque<>();`, `ad.push(new int[] {p, c});` | `stack.append((p, c))` | 901 | A tuple is a good pair in Python: `p, c = stack[-1]`. |
+| `ArrayDeque`: `push`, `peek`, `pop` on the left; `add` on the right | `stack.append(c)`, `stack[-1]`, `stack.pop()`, all on the right | 402 | A Python list has one end for a stack: the right. There is no `add` or `push` trap. |
+| `d.descendingIterator()` (an `ArrayDeque` from the bottom to the top) | `for c in stack:` | 402 | A Python list reads from the bottom to the top. `"".join(stack)` gives the digits in order. |
 
 ### Heap
 
