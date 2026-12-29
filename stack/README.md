@@ -12,6 +12,7 @@
 | The next greater number in a circular array (503) | Walk two rounds with `i % n`. Push only in round 1. The items that stay in the stack get −1. |
 | The next greater number for the values of another array (496) | One pass over the big array with the stack. Store `value → next greater` in a map. Then read the map for each value. |
 | The span: the days in a row, back from today, with a price <= today (901) | A stack of `[price, span]`. Pop while the top price <= today, and add its span. Push `[today, span]`. |
+| How many car fleets arrive at the target? (853) | Sort the cars by position, from the front. Each car compares its time with the time of the last fleet. A larger time starts a new fleet. A stack is not necessary. |
 
 - A string with an odd length is never valid (20).
 - With an array or a list and a `top` index, `top` is the number of items. The top item is at `top - 1`. The next free slot is `top` (155).
@@ -19,6 +20,7 @@
 - Fill the result with the "not found" value before the loop. Then the loop only writes the answers that it finds (503).
 - Read the word "first". "The first greater number to the right" is a stack. "The biggest number to the right" is one pass from the right, with no stack (496).
 - An item can keep a count of the items that it removed (its span). Then one pop jumps over many days (901). It is the same idea as the minimum at each level in 155.
+- If the answer is a count, and the real order comes from a value (the position), sort first. The direction of the walk decides if you need a stack. From the front, one variable is sufficient. From the back, a stack pops the cars that catch up (853).
 
 ## General solution
 
@@ -93,6 +95,13 @@ the items that stay in the stack keep the "not found" value
 - Here the current item gets the answer, not the popped items. Each pop adds the span of the popped item to today's span.
 - Each item keeps the span that it covers. Thus, the stack does not need the days that a pop removed: the span counts them.
 - Each price goes into the stack one time and comes out a maximum of one time. Thus, each call is O(1) on average.
+
+**Groups that merge: car fleets** (853):
+- Only the car in front can block a car. Thus, sort the cars by position. The array order has no meaning, and the answer is a count. Thus, the sort does not lose information.
+- The time of each car is `(target - position) / speed` as a `double`. A fleet arrives at the time of its front car.
+- From the front (version 1): when I visit a car, all cars in front of it are already known. The car joins the last fleet if its time is less than or equal to the time of that fleet. If not, it starts a new fleet. One variable is sufficient.
+- From the back (version 2): when I visit a car, the car that blocks it comes later. A stack keeps the fleets. A new car pops each car behind it with a time less than or equal to its time. The size of the stack is the answer. From the bottom to the top, the times go down: a monotonic stack.
+- Compare with the fleet, not with the car next to it. The fleet keeps the time of its front car.
 
 Other problems with a stack: 150 Evaluate Reverse Polish Notation, 1475 Final Prices With a Special Discount in a Shop and 84 Largest Rectangle in Histogram (monotonic stack).
 
@@ -377,6 +386,81 @@ answer = [1, 1, 4, 2, 1, 1, 0, 0]
 - The name `answear` has a typo. Write `answer`.
 
 **Next step:** Solve 739 again from an empty editor with an `int[]` stack and a `top` index. Then solve 496 Next Greater Element I with the same stack.
+
+## 853. Car Fleet (Medium) — `0853-car-fleet.java` · `0853-car-fleet.py`
+
+**Takeaway:** Sort the cars by position, from the front. Each car compares its time with the time of the last fleet, not with the car next to it. A larger time starts a new fleet. From the front, a stack is not necessary.
+
+https://leetcode.com/problems/car-fleet/
+
+**The problem in short:** Cars drive on one road to a target, and they cannot pass. A car that catches up drives with the car in front. Return the number of fleets that arrive. A car that catches up exactly at the target is in the same fleet.
+
+**My versions:**
+1. From the front (nearest to the target first), with one variable for the time of the last fleet. Files: `0853-car-fleet.java` · `0853-car-fleet.py`.
+2. From the back (furthest from the target first), with a stack of fleets. Files: `0853-car-fleet-stack.java` · `0853-car-fleet-stack.py`.
+
+**Why a sort is safe:** The array order has no meaning. The real order is the position on the road. Each car keeps its position and its time together in one `double[]`, so no car gets the time of another car. The answer is a count, not indices. Compare 1 Two Sum: it returns indices, so a sort loses them.
+
+**Method (version 1, from the front):**
+1. For each car, make `[position, time]`. The time is `(double) (target - position) / speed`.
+2. Sort from the largest position to the smallest: `Double.compare(b[0], a[0])`.
+3. Start `fleetTime = 0`. All times are more than 0, so the first car always starts a fleet.
+4. For each car: if its time is more than `fleetTime`, it cannot catch the fleet in front. Count a new fleet, and set `fleetTime` to its time. If not, it joins the fleet in front: do nothing.
+
+**Method (version 2, from the back):**
+1. Make the same `[position, time]` items. Sort from the smallest position to the largest.
+2. For each car: while the top car of the stack has a time less than or equal to the time of this car, pop it. The top car is behind, it is faster, and this car blocks it.
+3. Push this car. It stands for its fleet.
+4. Return the size of the stack.
+
+**Why version 1 needs no stack:** From the front, all cars in front of a car are already known when I visit it. Its answer is final at that time. From the back, the car that blocks a car comes later. The stack lets a later car change an earlier answer: that is the pop. From the bottom to the top, the times in the stack go down. Thus, version 2 is a monotonic stack.
+
+**Visualization:** example 1, `target = 12`.
+
+```text
+version 1 (from the front)
+position  time   fleetTime before   result
+10        1      0                  1 > 0: new fleet (1)
+8         1      1                  1 <= 1: joins
+5         7      1                  7 > 1: new fleet (2)
+3         3      7                  3 <= 7: joins
+0         12     7                  12 > 7: new fleet (3)
+
+version 2 (from the back)
+position  time   pops                     stack after (bottom -> top)
+0         12     —                        [12]
+3         3      —                        [12, 3]
+5         7      3 (car 3 catches car 5)  [12, 7]
+8         1      —                        [12, 7, 1]
+10        1      1 (they meet at 12)      [12, 7, 1]
+```
+
+- Version 2, position 3: when I pushed it, I did not know that car 5 blocks it. Car 5 came later, and its pop changed the answer.
+
+**Complexity:** O(n log n) time for the sort. The loop is O(n). In version 2, each car goes into the stack one time and comes out a maximum of one time. O(n) space for the `cars` array. Version 2 also uses O(n) for the stack.
+
+**Errors that I made:**
+- My first helper divided by a position: `(target - posNewCar) / posMeetPoint`. The time is the distance divided by the speed.
+- `int / int` removes the fraction. `(target - position[i]) / speed[i]` without a cast gave 2 and 2 for the real times 2.5 and 2.0 (`target = 10, position = [0, 6], speed = [4, 2]`). Cast first: `(double) (target - position[i]) / speed[i]`.
+- My first version visited the cars in the input order. The input is not sorted by position. Sort first.
+- My first version compared the times with `==`. A car behind with a smaller time is faster, and it also catches up. Use `<=`. Also, `==` on `double` values is not safe.
+- My first version added 1 when a car caught up. A car that joins a fleet does not make a new fleet.
+- My first version pushed indices, but it compared with one fleet position and the smallest speed of all cars. The stack did nothing. A fleet arrives at the time of its front car.
+- Version 2: my pop condition was the wrong way: `currCar[1] <= prevCar[1]`. The cars in the stack are behind. Pop when the car behind has the smaller time: `prevCar[1] <= currCar[1]`. Example 1 gave 1, not 3.
+- Version 1: I compared each car with the car next to it (`cars[i-1]`), not with the fleet. With the times `5, 2, 4` from the front, the car with time 4 joins the fleet with time 5. Its neighbor has the time 2, so my code counted a new fleet. Example 1 gave 4.
+- Version 1: I sorted from the back, and my two branches were the wrong way: I counted a fleet when a car joined. Example 1 gave 5, then 2.
+- A `;` was missing after `new ArrayDeque<>()`.
+
+**Traps:**
+- A car can only be blocked by a car in front of it. Before you write `<` or `<=`, say in words which car is in front and which car is behind.
+- Two cars that meet exactly at the target are one fleet. Thus, a car with an equal time joins: a new fleet needs `>`, not `>=`.
+- Cast to `double` before the division.
+
+**Improvements:**
+- `for (double[] car : cars)` is shorter than the index loop.
+- Version 2: put the condition in the `while`: `while (!s.isEmpty() && s.peek()[1] <= car[1]) s.pop();`. Then you do not need the `if`, the `else` and the `break`.
+
+**Next step:** Solve version 1 again from an empty editor on Jan 1–2. Then solve 402 Remove K Digits.
 
 ## 901. Online Stock Span (Medium) — `0901-online-stock-span.java` · `0901-online-stock-span.py`
 

@@ -1,6 +1,6 @@
 # Errors by cause
 
-This page groups the errors from the "Errors that I made" lists of all families by their cause. It has 236 errors from 40 problems. The number in front of each error is the problem. For the full text, open the problem in its family.
+This page groups the errors from the "Errors that I made" lists of all families by their cause. It has 246 errors from 41 problems. The number in front of each error is the problem. For the full text, open the problem in its family.
 
 Use this page to find the errors that come back. Before you submit, examine your code for the causes at the top of the table.
 
@@ -8,16 +8,16 @@ Use this page to find the errors that come back. Before you submit, examine your
 
 | Cause | Errors | Problems | How to prevent it |
 |---|---|---|---|
-| [Wrong rule in the method](#wrong-rule-in-the-method) | 54 | 2, 3, 4, 6, 7, 9, 12, 13, 14, 15, 17, 18, 22, 28, 206, 238, 347, 496, 503, 560, 703, 724, 739, 973, 1046, 2672 | Before you write code, write the rule in one sentence. Trace it on paper with a small example and with an unusual example. |
-| [Wrong value kept or returned](#wrong-value-kept-or-returned) | 27 | 1, 2, 4, 5, 8, 9, 14, 16, 26, 27, 28, 206, 238, 503, 560, 739, 973, 2672 | Before you write the loop, write what the method returns. At the end, examine that the `return` uses that variable. |
-| [Java syntax and library](#java-syntax-and-library) | 34 | 2, 3, 6, 7, 8, 13, 17, 22, 28, 49, 155, 303, 347, 503, 560, 703, 973 | Keep the Java rules in the main README near you. Compile often, with small steps. |
+| [Wrong rule in the method](#wrong-rule-in-the-method) | 60 | 2, 3, 4, 6, 7, 9, 12, 13, 14, 15, 17, 18, 22, 28, 206, 238, 347, 496, 503, 560, 703, 724, 739, 853, 973, 1046, 2672 | Before you write code, write the rule in one sentence. Trace it on paper with a small example and with an unusual example. |
+| [Wrong value kept or returned](#wrong-value-kept-or-returned) | 28 | 1, 2, 4, 5, 8, 9, 14, 16, 26, 27, 28, 206, 238, 503, 560, 739, 853, 973, 2672 | Before you write the loop, write what the method returns. At the end, examine that the `return` uses that variable. |
+| [Java syntax and library](#java-syntax-and-library) | 35 | 2, 3, 6, 7, 8, 13, 17, 22, 28, 49, 155, 303, 347, 503, 560, 703, 853, 973 | Keep the Java rules in the main README near you. Compile often, with small steps. |
 | [Off by one: indices, limits and counts](#off-by-one-indices-limits-and-counts) | 26 | 1, 5, 6, 9, 18, 19, 22, 26, 35, 49, 155, 206, 238, 303, 347, 560, 724, 2672 | Write what each index means ("the next empty position", "the node before the target"). Test the smallest input and the last index. |
 | [Empty, null and edge inputs](#empty-null-and-edge-inputs) | 18 | 2, 3, 6, 7, 17, 19, 20, 35, 155, 347, 560, 973, 2672 | Test these inputs each time: empty, one item, two items, the first item removed, negative numbers. |
 | [The int range and overflow](#the-int-range-and-overflow) | 11 | 7, 8, 9, 16, 18, 242 | Find the largest possible value. Examine the range before the multiplication, or calculate in a `long`. Cast the first value. |
 | [Wrong order of steps](#wrong-order-of-steps) | 11 | 4, 5, 21, 22, 26, 28, 206, 560 | Write the steps of one pass as a numbered list. Ask for each step: "Which value does the next step need?" |
 | [Types and casts](#types-and-casts) | 14 | 1, 7, 8, 17, 155, 242, 347, 703 | Know the type of each expression. `char + int` is an `int`. A cast applies only to the value immediately after it. |
 | [Objects, not values](#objects-not-values) | 9 | 3, 6, 20, 22, 28, 49, 560 | Use `.equals()` for `String` and `Integer`. Use `Arrays.toString` and `Arrays.equals` for arrays. |
-| [Arithmetic with / and %](#arithmetic-with--and-) | 7 | 2, 4, 7, 9, 12, 238 | `% 10` gives the last digit. `/ 10` removes it. `int / int` removes the fraction. `%` on a negative number is negative. |
+| [Arithmetic with / and %](#arithmetic-with--and-) | 9 | 2, 4, 7, 9, 12, 238, 853 | `% 10` gives the last digit. `/ 10` removes it. `int / int` removes the fraction. `%` on a negative number is negative. |
 | [Loops that do not stop or do not start](#loops-that-do-not-stop-or-do-not-start) | 9 | 3, 6, 12, 14, 18, 496, 503 | For each loop, find the line that moves it to the end. In a `while` loop, `continue` skips the update at the bottom. |
 | [Too slow](#too-slow) | 16 | 3, 15, 49, 155, 303, 496, 503, 560, 703, 739, 2672 | Calculate the number of steps for the largest input before you write the code. |
 
@@ -29,6 +29,7 @@ Use this page to find the errors that come back. Before you submit, examine your
 4. For each loop, find the line that moves it to the end.
 5. For each calculation, find the largest possible value.
 6. For `String`, `Integer` and arrays, do not use `==`.
+7. Before you write `<` or `<=`, say in words which item is in front and which item is behind.
 
 ## Wrong rule in the method
 
@@ -83,6 +84,12 @@ The code did what I wrote, but the rule was not correct. This is the most freque
 - **739:** I read "warmer" as a lower value. Warmer is a higher value, and the answer is the number of days to wait.
 - **739:** My plan peeked only one time for each day. Day `i` can answer many days. Use a `while` loop.
 - **739:** My plan pushed `i` only when it answered no day. Always push `i`: day `i` also waits.
+- **853:** My first version visited the cars in the input order. Only the car in front can block a car: sort by position.
+- **853:** I compared the times with `==`. A faster car behind (a smaller time) also catches up: `<=`.
+- **853:** I added 1 when a car caught up. A car that joins a fleet does not make a new fleet.
+- **853:** Version 2: my pop condition was the wrong way. The cars in the stack are behind: pop when the top car has the smaller time.
+- **853:** I compared each car with the car next to it, not with the fleet. The fleet keeps the time of its front car.
+- **853:** I sorted from the back, and my two branches were the wrong way: I counted a fleet when a car joined.
 - **973:** The heap held each distance one time for each point, but the `else` branch polled only one copy. The second copy came up with an empty deque, and the code crashed. Poll one time for each point.
 - **1046:** I thought that I must change the array, as in LeetCode's explanation. The heap is the set of stones that are left.
 - **1046:** My first version added a stone of weight 0 when two stones were equal. LeetCode removes both. Add the difference only if it is more than 0.
@@ -120,6 +127,7 @@ The loop was correct, but the code kept or returned the wrong variable.
 - **560:** In my review, `result = result + 1` added 1, not the count. A test with only positive numbers cannot find this: test `[1, -1, 1]` with k = 1.
 - **739:** I wanted to count the pops to get the wait. Some days leave the stack earlier. Push the index: the wait is `i - index`.
 - **739:** I mixed the day numbers in the stack with the waits in the result. A pop of day `d` on day `i` writes `answer[d] = i - d`.
+- **853:** I compared with one fleet position and the smallest speed of all cars. A fleet arrives at the time of its front car.
 - **973:** `Map<Double, int[]>`: two points with the same distance wrote over each other, and one point came back two times.
 - **2672:** `pairs` started at 0 for each query and forgot the earlier pairs. Declare it before the loop.
 - **2672:** `if (pairs < 0) pairs = 0;` hid an error. The count is never below 0.
@@ -163,6 +171,7 @@ The code did not compile, or a library method did not do what I expected.
 - **703:** I thought that I must write the heap myself. Java has `PriorityQueue`.
 - **703:** I thought that the top of a `PriorityQueue` is the largest value. By default, it is a min-heap: the top is the smallest.
 - **703:** I looked for `empty()`. `PriorityQueue` has `isEmpty()`. Only `Stack` has `empty()`.
+- **853:** A `;` was missing after `new ArrayDeque<>()`.
 - **973:** `(a,b) Integer.compare(a,b)` for `Double`: the `->` and a `)` were missing, and `Integer.compare` is for `int`. Use `Double.compare`.
 - **973:** `PriorityQueue<Double>` with a comparator that reads `a[0]`: 10 compile errors. The type in `<>` decides the type of `a` and `b`.
 
@@ -310,6 +319,8 @@ Java changed a type in a way that I did not expect, or a cast was missing or inc
 - **12:** I used `/` and `%` in the wrong positions. `1994 / 1000` gives the digit. `1994 % 1000` keeps the remaining part.
 - **12:** `x % 1` is always 0.
 - **238:** I used `%` to divide the total product. `%` is the remainder: `24 % 2` is 0, not 12. `% 0` crashes.
+- **853:** My first helper divided by a position. The time is the distance divided by the speed.
+- **853:** `(target - position[i]) / speed[i]` divided as `int` before Java stored the `double`. The times 2.5 and 2.0 both became 2. Cast first.
 
 ## Loops that do not stop or do not start
 

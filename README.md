@@ -48,7 +48,7 @@ Each `.py` file has the same solution in Python 3, with the same steps. You can 
 | [sliding-window](sliding-window/) | a window that moves forward on a subarray or a substring | 3, 28 |
 | [binary-search](binary-search/) | make the search range half as large in each step | 35 |
 | [linked-list](linked-list/) | order of pointer updates, dummy node, reverse, two pointers | 2, 19, 21, 206 |
-| [stack](stack/) | last in, first out; each item can keep the minimum at its level; a monotonic stack for the next larger value | 20, 155, 496, 503, 739, 901 |
+| [stack](stack/) | last in, first out; each item can keep the minimum at its level; a monotonic stack for the next larger value; sort first when only the item in front matters | 20, 155, 496, 503, 739, 853, 901 |
 | [backtracking](backtracking/) | make each partial result one step longer, for all choices | 17, 22 |
 | [math-and-simulation](math-and-simulation/) | digits with `/` and `%`, the `int` range, carry, cycles, symbol rules | 6, 7, 8, 12, 13 |
 | [arrays-and-strings](arrays-and-strings/) | scan the input directly, and keep the answer so far | 14 |
@@ -100,6 +100,7 @@ Each `.py` file has the same solution in Python 3, with the same steps. You can 
 | 703 | Kth Largest Element in a Stream | Easy | [top-k](top-k/) | a min-heap with only the k largest numbers, as a field of the class; `peek()` is the answer |
 | 724 | Find Pivot Index | Easy | [prefix-sum](prefix-sum/) | the sum before i and the sum after i, without `nums[i]`; check from the left |
 | 739 | Daily Temperatures | Medium | [stack](stack/) | a stack of the days that wait; a warmer day pops them: `answer[d] = i - d` |
+| 853 | Car Fleet | Medium | [stack](stack/) | sort by position from the front; a new fleet when a car's time > the time of the last fleet (version 2: from the back, a stack pops the cars that catch up) |
 | 901 | Online Stock Span | Medium | [stack](stack/) | a stack of `[price, span]`; pop while the top price <= today, and add its span |
 | 973 | K Closest Points to Origin | Medium | [top-k](top-k/) | a heap of points ordered by `x*x + y*y` as an `int`; poll k times (version 1: a heap of distances and a map) |
 | 1046 | Last Stone Weight | Easy | [top-k](top-k/) | a max-heap of all stones; each turn polls the two heaviest and adds the difference back |
@@ -144,6 +145,7 @@ Each `.py` file has the same solution in Python 3, with the same steps. You can 
 - Circular array (503): walk two rounds with `i % n`. Push only in round 1. Fill the result with −1 before the loop.
 - Next greater for the values of another array (496): run the stack on the big array, and store `value → next greater` in a map. Then read the map.
 - Look back, the span (901): a stack of `[price, span]`. Pop while the top price <= today, and add its span.
+- Groups that merge (853): sort by position. From the front, keep only the time of the last group. From the back, a stack pops the cars that catch up.
 - With a `top` index: `top` is the number of items. The top item is at `top - 1`. The next free slot is `top`.
 
 **Anagram key** (the same letters in any order):
@@ -199,6 +201,7 @@ Each `.py` file has the same solution in Python 3, with the same steps. You can 
 | circular array, the next greater number, search circularly | monotonic stack: two rounds with `i % n`; push only in round 1 |
 | the next greater number of each value of a subset (nums1 in nums2) | the stack on nums2, then a map `value → next greater` |
 | span, the days in a row back from today, less than or equal to today | a stack of `[price, span]`; pop and add the span |
+| cars cannot pass, fleets, how many groups arrive at the target | sort by position from the front; a new group when the time is more than the time of the last group |
 
 ## What to loop
 
@@ -219,6 +222,7 @@ When I don't know what to loop, I ask: **"What do I do again and again, and how 
 - "group" → each word. (49)
 - "common prefix" → each string after the first one. (14)
 - "top k frequent" → I count each number. Then I read the buckets from the biggest count until I have k numbers. (347)
+- "car fleet", "cannot pass" → I sort the cars. Then I look at each car one time from the front. I compare with the last fleet only. (853)
 
 **2n times: I walk around two times, or one answer has 2n pieces.**
 - "circular", "the next element of the last element is the first element" → I walk around the array two times, with `i % n`. In round 2, each item sees the items before it. (503)
@@ -271,6 +275,7 @@ The limits (LeetCode calls them "Constraints") are not noise. Before I code, I r
 - 0 is not allowed (`1 <= color`) → I can use 0 to mean "nothing". (2672)
 - The full `int` range (`-2^31 <= x <= 2^31 - 1`) → I check the overflow when I reverse or read digits. (7, 8)
 - Coordinates up to 10^4 → `x*x + y*y` is a maximum of 2 × 10^8, so it fits in an `int`. I do not need `double` or a square root. (973)
+- `0 <= position < target` and `speed > 0` → each time is more than 0. Thus, a start value of 0 makes the first car a new fleet. (853)
 
 **The words tell me which cases cannot happen, so I do not write code for them.**
 - `0 <= length` → the input can be empty, and I need a test for it. (3, 703)
@@ -280,6 +285,7 @@ The limits (LeetCode calls them "Constraints") are not noise. Before I code, I r
 - `k <= nums.length + 1` → at the start, I can have one number fewer than k. After the first `add`, I always have k numbers, so `add` always has an answer. (703)
 - "sorted", "all values are different" → binary search works, and I do not handle duplicates. (35)
 - "all numbers are different" → a value can be a map key, and the stack can hold values, not indices. (496)
+- "all values of position are different" → no two cars start at the same place. The sort has no ties. (853)
 - "lowercase letters" → an `int[26]` can count them. (242)
 - "a maximum of 3 * 10^4 calls" → an array of that size is sufficient. (155)
 
@@ -358,6 +364,8 @@ The limits (LeetCode calls them "Constraints") are not noise. Before I code, I r
 - `pop()` returns the item that it removes. Write `int day = stack.pop();`. You do not need `peek()` before `pop()`.
 - `poll()` on a `PriorityQueue` also returns the item that it removes. `new PriorityQueue<>(Collections.reverseOrder())` is a max-heap.
 - For `Double` values, use `Double.compare(a, b)`, not `Integer.compare`. A lambda needs the arrow: `(a, b) -> Double.compare(a, b)`.
+- `(target - pos) / speed` with two `int` values divides as `int` first. Then Java stores the result in a `double`, but the fraction is already gone. Cast first: `(double) (target - pos) / speed`.
+- `Arrays.sort(cars, (a, b) -> Double.compare(b[0], a[0]))` sorts a `double[][]` by the first item of each row, from the largest to the smallest.
 - The type in `PriorityQueue<...>` decides the type of `a` and `b` in the comparator. To read `a[0]`, the heap must be `PriorityQueue<int[]>`.
 - A `for` loop examines its condition again before each pass. `i < stack.size()` reads the new size after each pop, and the loop stops in the middle. To pop all items, use `while (!stack.isEmpty())`.
 - `while (!stack.isEmpty())` with an `if` inside: if the `if` is false, nothing changes, and the loop never stops. Put all the conditions in the `while`.
@@ -422,6 +430,7 @@ Each `.py` file does the same steps as its `.java` file. These are the differenc
 - [ ] 901 Online Stock Span: put the condition in the `while`. Then solve 1475 Final Prices With a Special Discount in a Shop.
 - [ ] 1046 Last Stone Weight: write it with `Collections.reverseOrder()` and without `Math.abs`. Then solve 215 Kth Largest Element in an Array.
 - [ ] 973 K Closest Points to Origin: write the max-heap version with a maximum of k points (O(n log k)). Test `[[1,0],[0,1],[3,3]]`, k = 3.
+- [ ] 853 Car Fleet: solve version 1 again from an empty editor on Jan 1–2. Before each comparison, say in words which car is in front and which car is behind.
 - [ ] Solve 3 problems again from an empty editor after some days (1 / 3: 206 Reverse Linked List ✓).
 
 ## How I practice

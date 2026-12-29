@@ -50,6 +50,7 @@ The numbers in the tables are the problems that use the syntax. The column "Pyth
 | `list.set(i, x)` | `lst[i] = x` | 155 | The two only change an item that exists. For `i == size`, Java throws `IndexOutOfBoundsException`, and Python gives `IndexError`. Use `add` or `append`. |
 | `List.of(a, b)` | `[a, b]` | 18, 49 | A Python list can always change. |
 | `Arrays.sort(nums)` | `nums.sort()` or `sorted(nums)` | 15, 16, 18, 49 | `nums.sort()` returns `None`. Thus, `x = nums.sort()` makes `x` `None`. `sorted(s)` on a string gives a list: use `"".join(sorted(s))`. |
+| `Arrays.sort(cars, (a, b) -> Double.compare(b[0], a[0]))` | `cars.sort(key=lambda car: car[0], reverse=True)` | 853 | `key` gives the value to sort by. `reverse=True` sorts from the largest to the smallest. |
 | `Arrays.toString(count)` | `str(count)`, or `tuple(count)` as a key | 242 | A `list` cannot be a `dict` key (`TypeError: unhashable`). Use `tuple(count)`. |
 | `Arrays.copyOfRange(nums, a, b)` | `nums[a:b]` | 35 | The slice also makes a copy. |
 | `Arrays.fill(result, -1)` | `result = [-1] * n` | 503 | `[-1] * n` is correct for numbers. For a list of lists, use `[[] for _ in range(n)]`. |
@@ -74,6 +75,7 @@ The numbers in the tables are the problems that use the syntax. The column "Pyth
 |---|---|---|---|
 | `x / 10`, `x % 10` (int) | `x // 10`, `x % 10` | 2, 7, 9, 12 | `/` always gives a float. With negative numbers, `//` and `%` round to minus infinity: `-7 // 2 == -4` and `-7 % 10 == 3`. In Java, `-7 / 2 == -3` and `-7 % 10 == -7`. For digits of a negative number, use `abs(x)` first. |
 | `(double) (a + b) / 2` | `(a + b) / 2` | 4 | `4 / 2` is `2.0`, a float. |
+| `(double) (target - p) / speed` | `(target - p) / speed` | 853 | `/` always gives a float. In Java, `(target - p) / speed` with two `int` values removes the fraction before Java stores a `double`. |
 | `(int) x` | `int(x)` | 8, 242 | `int(-3.5)` is `-3`: toward zero, as in Java. `int("42abc")` is a `ValueError`. `int(" 42 ")` is `42`. |
 | `long`, `(long) a + b` | no cast | 7, 8, 18 | Python `int` values never overflow. Thus, Python does not tell you when a value is outside the `int` range. For 7 and 8, compare with `2**31 - 1` and `-2**31` yourself. |
 | `Integer.MAX_VALUE` | `2**31 - 1`, or `float("inf")` for a "best" value | 8 | — |
@@ -157,6 +159,7 @@ The numbers in the tables are the problems that use the syntax. The column "Pyth
 | 560 | `mapSum.put(key, )` | `mapSum.put(key, mapSum.getOrDefault(key, 0) + 1)` | `d[key] = d.get(key, 0) + 1` | — |
 | 560 | `mapSum.put(key, row.add(x))` | `row.add(x);`, then `mapSum.put(key, row);` | `row.append(x)`, then `d[key] = row` | `append` returns `None`. |
 | 503 | a `}` missing after the `while` body | close each block with `}` | the indentation ends the block | Python has no braces. A wrong indentation puts a line in the wrong block, without an error. |
+| 853 | `Deque<double[]> s = new ArrayDeque<>()` without `;` | `new ArrayDeque<>();` | `s = []` | Python needs no `;` at the end of a line. |
 
 ## 3. Python checklist
 
