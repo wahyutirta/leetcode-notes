@@ -92,6 +92,7 @@ The numbers in the tables are the problems that use the syntax. The column "Pyth
 | `stack.push(c)`, `stack.pop()`, `stack.peek()` | `stack.append(c)`, `stack.pop()`, `stack[-1]` | 20, 503, 739 | `pop()` on an empty list is an `IndexError`. Examine `if not stack` first. |
 | `while (!s.isEmpty() && t[s.peek()] < t[i])` | `while stack and t[stack[-1]] < t[i]:` | 503, 739 | `stack[-1]` on an empty list is an `IndexError`. Put `stack and` first. |
 | `Deque<int[]> ad = new ArrayDeque<>();`, `ad.push(new int[] {p, c});` | `stack.append((p, c))` | 901 | A tuple is a good pair in Python: `p, c = stack[-1]`. |
+| a queue: `q.offer(x)`, `q.poll()`, `q.peek()` | `collections.deque`: `q.append(x)`, `q.popleft()`, `q[0]` | 621 | `push` and `pop` make a stack, not a queue. |
 | `ArrayDeque`: `push`, `peek`, `pop` on the left; `add` on the right | `stack.append(c)`, `stack[-1]`, `stack.pop()`, all on the right | 402 | A Python list has one end for a stack: the right. There is no `add` or `push` trap. |
 | `d.descendingIterator()` (an `ArrayDeque` from the bottom to the top) | `for c in stack:` | 402 | A Python list reads from the bottom to the top. `"".join(stack)` gives the digits in order. |
 

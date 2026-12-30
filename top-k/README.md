@@ -9,6 +9,7 @@
 - `PriorityQueue` is a min-heap: `peek()` gives the smallest item. To get the k-th largest with `peek()`, keep only the k largest items (703).
 - If each step needs the largest item again, use a max-heap of all items. The heap is the set of items that are left: you do not change the array (1046).
 - If a heap holds keys and a map holds the items, poll one key for each item, or put each key in the heap only one time. Better: put the item itself in the heap, and compare by its key (973).
+- A task in cooldown is not in the heap. It waits in a queue with its ready box: the box where it ran + n + 1. All tasks wait the same n, so the front of the queue is always ready first (621).
 
 | The question | Do this |
 |---|---|
@@ -17,6 +18,7 @@
 | The k-th largest item after each new number (703) | The same min-heap, as a field of the class. It lives between the calls. Return `peek()`. |
 | The k closest points (973) | A heap ordered by `x*x + y*y`, then `poll()` k times. A max-heap with a maximum of k items is faster: O(n log k). |
 | The two largest items in each turn, until one item is left (1046) | A max-heap: `new PriorityQueue<>(Collections.reverseOrder())`. Each turn: `poll()` two times, then add the result back. |
+| The least time to run tasks with a cooldown n (621) | A max-heap of counts and a waiting queue of `[count left, ready box]`. When the heap is empty, jump to the ready box of the front. Faster: the formula. |
 
 ## General solution
 
@@ -98,6 +100,28 @@ map: 1 -> [1,0] [0,1]    4.24 -> [3,3]
 poll 1 -> [1,0]    poll 1 -> [0,1]    poll 4.24 -> [3,3]
 ```
 
+**A heap with a cooldown** (621):
+- Time is a row of boxes. A box holds one task, or nothing (idle).
+- The heap holds the counts of the tasks that can run now. Take the largest count first.
+- After a task runs in box b, it waits in a queue until box b + n + 1. It goes back into the heap at that box.
+- When the heap is empty, the next boxes are empty until the front of the queue is ready. Jump straight to that box.
+
+```text
+tasks = AAABBB, n = 2
+box:   1   2   3   4   5   6   7   8
+       A   B   _   A   B   _   A   B        A runs in box 1: ready in box 1 + 2 + 1 = 4
+```
+
+**The formula** (the 1 ms solutions): the task with the most copies decides the shape.
+
+```text
+A _ _ | A _ _ | A        (most - 1) groups of (n + 1) boxes, then the last group
+A B _ | A B _ | A B      the tasks with the most copies all go into the last group
+```
+
+- The answer is `max(tasks.length, (most - 1) * (n + 1) + ties)`. `ties` is the number of tasks with the most copies.
+- If many different tasks fill all the gaps, there is no idle time, and the answer is `tasks.length`.
+
 Other problems: 215 Kth Largest Element in an Array, 692 Top K Frequent Words, 451 Sort Characters By Frequency (buckets), 1985 Find the Kth Largest Integer in the Array.
 
 ---
@@ -152,6 +176,74 @@ read 2: add 2   result [1, 2]   kFill = 2 = k: stop
 - `countMap.put(i, countMap.getOrDefault(i, 0) + 1);` replaces the `if` / `else`.
 
 **Next step:** Write the min-heap with a maximum of k numbers: `Integer.compare(countMap.get(a), countMap.get(b))`, and `if (minHeap.size() > k) minHeap.poll();`. O(n log k).
+
+## 621. Task Scheduler (Medium) — `0621-task-scheduler.java` · `0621-task-scheduler.py`
+
+**Takeaway:** One loop is one box (one unit of time). A max-heap holds the counts. A task in cooldown waits in a queue with its ready box (the box where it ran + n + 1). When nothing can run, jump to the next ready box.
+
+https://leetcode.com/problems/task-scheduler/
+
+**The problem in short:** Each task takes one unit of time. The same letter needs at least n units between two runs. Return the least number of units, idle units included.
+
+**Method (a max-heap of counts and a waiting queue):**
+1. Count the letters in an `int[26]`. Put each count that is more than 0 into a max-heap.
+2. Each loop is one box: `num = num + 1`.
+3. If the heap is empty, jump: `num` = the ready box of the front of the queue.
+4. Move each waiting item with a ready box `<= num` back into the heap.
+5. `poll()` the largest count and subtract 1. If it is still more than 0, it waits: `[count left, num + n + 1]`.
+6. Stop when the heap and the queue are both empty. `num` is the answer.
+
+**Visualization:** `tasks = AAABBB`, `n = 2`.
+
+```text
+box  move back   runs   heap after   waiting after: [count left, ready box]
+1    —           3      [3]          [2, 4]
+2    —           3      []           [2, 4] [2, 5]
+3    jump to 4: [2, 4] goes back
+4    [2, 4]      2      []           [2, 5] [1, 7]
+5    [2, 5]      2      []           [1, 7] [1, 8]
+6    jump to 7: [1, 7] goes back
+7    [1, 7]      1      []           [1, 8]
+8    [1, 8]      1      []           —        stop: num = 8
+```
+
+- Box 3 and box 6 are empty. The code does not visit them: it jumps from box 2 to box 4, and from box 5 to box 7.
+- The heap holds only counts. The letter does not matter: A and B are both "3".
+
+**Complexity:** O(T log 26) for T tasks: each run is one heap operation, and the heap has a maximum of 26 counts. The jump skips the empty boxes. The formula is O(T).
+
+**My path:**
+1. A box-by-box simulation with a countdown for each waiting task. It was correct, but slow: one loop for each box, the empty boxes too. On 10^4 × A with n = 100, that is about 1 million boxes (28.7 ms in my test).
+2. Store the ready box instead of a countdown, and jump over the empty boxes. The same test took about 1.3 ms.
+3. Count with an `int[26]`, and put the counts in the heap, not the letters. The same test took about 0.5 ms. On LeetCode, my version with the map was at about 38 ms. The fastest solutions use the formula (1 to 4 ms).
+
+**Errors that I made:**
+- My first heap was `PriorityQueue<Integer>`, but its comparator called `taskCounter.get(a)` on a map with `Character` keys. `get` with an `Integer` returns `null`.
+- `while (!heap.isEmpty()) heap.peek();` never stopped: `peek()` does not remove the item.
+- The comparator made a min-heap: the task with the fewest left came first. Take the most left first.
+- My rounds version took all tasks in each round and counted the rounds, not the boxes. It had no idle boxes: `AAABBB`, n = 2 gave 3, not 8.
+- I thought that a queue in an `ArrayDeque` uses `push` and `pop`. They make a stack. A queue uses `offer` (or `add`) and `poll`.
+- I stored each waiting task as a map with one entry. `keySet()` gave a set, not the task. An `int[]` pair is simpler.
+- I tried to move ready tasks out of the queue with a for-each loop. A for-each loop cannot remove items. Use `while` with `peek()` and `poll()`.
+- `while (true)` had no `break`, so `return num;` was unreachable: a compile error.
+- The empty box: when every task that is left was waiting, the heap was empty, `poll()` gave `null`, and the code crashed.
+- Finished tasks went into the waiting queue. Later, the comparator called `get` on a removed key and crashed. A finished task must not wait.
+- I stored `n` (how many boxes to wait), not the ready box (`num + n + 1`). The task came back too early.
+- My first `int[26]` index was `'A' - task`. It is negative for each letter after A. Use `task - 'A'`.
+- My first versions visited each empty box one at a time. That is too slow when n is large.
+
+**Traps:**
+- The answer counts the empty boxes too.
+- After the last task, there is no idle time: stop when no task is left.
+- A task with 0 left must not go back into the heap or the queue.
+- `n = 0` means no cooldown: the answer is `tasks.length`.
+
+**Improvements:**
+- The empty `if (taskLeft == 0) { }` can go: write `if (taskLeft > 0)` and add the pair.
+- `int currentTask = heap.poll();`: `Integer` is not necessary.
+- The fastest version: the formula, with one pass that counts the letters.
+
+**Next step:** Write the formula version. Then solve 767 Reorganize String: the same max-heap, with the cooldown 1.
 
 ## 703. Kth Largest Element in a Stream (Easy) — `0703-kth-largest-element-in-a-stream.java` · `0703-kth-largest-element-in-a-stream.py`
 

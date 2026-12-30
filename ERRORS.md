@@ -1,6 +1,6 @@
 # Errors by cause
 
-This page groups the errors from the "Errors that I made" lists of all families by their cause. It has 252 errors from 42 problems. The number in front of each error is the problem. For the full text, open the problem in its family.
+This page groups the errors from the "Errors that I made" lists of all families by their cause. It has 265 errors from 43 problems. The number in front of each error is the problem. For the full text, open the problem in its family.
 
 Use this page to find the errors that come back. Before you submit, examine your code for the causes at the top of the table.
 
@@ -8,18 +8,18 @@ Use this page to find the errors that come back. Before you submit, examine your
 
 | Cause | Errors | Problems | How to prevent it |
 |---|---|---|---|
-| [Wrong rule in the method](#wrong-rule-in-the-method) | 62 | 2, 3, 4, 6, 7, 9, 12, 13, 14, 15, 17, 18, 22, 28, 206, 238, 347, 402, 496, 503, 560, 703, 724, 739, 853, 973, 1046, 2672 | Before you write code, write the rule in one sentence. Trace it on paper with a small example and with an unusual example. |
-| [Wrong value kept or returned](#wrong-value-kept-or-returned) | 28 | 1, 2, 4, 5, 8, 9, 14, 16, 26, 27, 28, 206, 238, 503, 560, 739, 853, 973, 2672 | Before you write the loop, write what the method returns. At the end, examine that the `return` uses that variable. |
-| [Java syntax and library](#java-syntax-and-library) | 37 | 2, 3, 6, 7, 8, 13, 17, 22, 28, 49, 155, 303, 347, 402, 503, 560, 703, 853, 973 | Keep the Java rules in the main README near you. Compile often, with small steps. |
-| [Off by one: indices, limits and counts](#off-by-one-indices-limits-and-counts) | 26 | 1, 5, 6, 9, 18, 19, 22, 26, 35, 49, 155, 206, 238, 303, 347, 560, 724, 2672 | Write what each index means ("the next empty position", "the node before the target"). Test the smallest input and the last index. |
-| [Empty, null and edge inputs](#empty-null-and-edge-inputs) | 19 | 2, 3, 6, 7, 17, 19, 20, 35, 155, 347, 402, 560, 973, 2672 | Test these inputs each time: empty, one item, two items, the first item removed, negative numbers. |
+| [Wrong rule in the method](#wrong-rule-in-the-method) | 65 | 2, 3, 4, 6, 7, 9, 12, 13, 14, 15, 17, 18, 22, 28, 206, 238, 347, 402, 496, 503, 560, 621, 703, 724, 739, 853, 973, 1046, 2672 | Before you write code, write the rule in one sentence. Trace it on paper with a small example and with an unusual example. |
+| [Wrong value kept or returned](#wrong-value-kept-or-returned) | 29 | 1, 2, 4, 5, 8, 9, 14, 16, 26, 27, 28, 206, 238, 503, 560, 621, 739, 853, 973, 2672 | Before you write the loop, write what the method returns. At the end, examine that the `return` uses that variable. |
+| [Java syntax and library](#java-syntax-and-library) | 40 | 2, 3, 6, 7, 8, 13, 17, 22, 28, 49, 155, 303, 347, 402, 503, 560, 621, 703, 853, 973 | Keep the Java rules in the main README near you. Compile often, with small steps. |
+| [Off by one: indices, limits and counts](#off-by-one-indices-limits-and-counts) | 27 | 1, 5, 6, 9, 18, 19, 22, 26, 35, 49, 155, 206, 238, 303, 347, 560, 621, 724, 2672 | Write what each index means ("the next empty position", "the node before the target"). Test the smallest input and the last index. |
+| [Empty, null and edge inputs](#empty-null-and-edge-inputs) | 20 | 2, 3, 6, 7, 17, 19, 20, 35, 155, 347, 402, 560, 621, 973, 2672 | Test these inputs each time: empty, one item, two items, the first item removed, negative numbers. |
 | [The int range and overflow](#the-int-range-and-overflow) | 12 | 7, 8, 9, 16, 18, 242, 402 | Find the largest possible value. Examine the range before the multiplication, or calculate in a `long`. Cast the first value. |
 | [Wrong order of steps](#wrong-order-of-steps) | 11 | 4, 5, 21, 22, 26, 28, 206, 560 | Write the steps of one pass as a numbered list. Ask for each step: "Which value does the next step need?" |
-| [Types and casts](#types-and-casts) | 14 | 1, 7, 8, 17, 155, 242, 347, 703 | Know the type of each expression. `char + int` is an `int`. A cast applies only to the value immediately after it. |
+| [Types and casts](#types-and-casts) | 15 | 1, 7, 8, 17, 155, 242, 347, 621, 703 | Know the type of each expression. `char + int` is an `int`. A cast applies only to the value immediately after it. |
 | [Objects, not values](#objects-not-values) | 9 | 3, 6, 20, 22, 28, 49, 560 | Use `.equals()` for `String` and `Integer`. Use `Arrays.toString` and `Arrays.equals` for arrays. |
 | [Arithmetic with / and %](#arithmetic-with--and-) | 9 | 2, 4, 7, 9, 12, 238, 853 | `% 10` gives the last digit. `/ 10` removes it. `int / int` removes the fraction. `%` on a negative number is negative. |
-| [Loops that do not stop or do not start](#loops-that-do-not-stop-or-do-not-start) | 9 | 3, 6, 12, 14, 18, 496, 503 | For each loop, find the line that moves it to the end. In a `while` loop, `continue` skips the update at the bottom. |
-| [Too slow](#too-slow) | 16 | 3, 15, 49, 155, 303, 496, 503, 560, 703, 739, 2672 | Calculate the number of steps for the largest input before you write the code. |
+| [Loops that do not stop or do not start](#loops-that-do-not-stop-or-do-not-start) | 11 | 3, 6, 12, 14, 18, 496, 503, 621 | For each loop, find the line that moves it to the end. In a `while` loop, `continue` skips the update at the bottom. |
+| [Too slow](#too-slow) | 17 | 3, 15, 49, 155, 303, 496, 503, 560, 621, 703, 739, 2672 | Calculate the number of steps for the largest input before you write the code. |
 
 ## Check before you submit
 
@@ -80,6 +80,9 @@ The code did what I wrote, but the rule was not correct. This is the most freque
 - **560:** A map of prefixes counted only the subarrays that start at index 0. Look for `key - k` at each index.
 - **560:** `if (key > k) break;` with negative numbers: a later number can make the sum smaller again.
 - **560:** `if (val == null)` was the wrong condition. Add only when the map found `key - k`.
+- **621:** The comparator made a min-heap: the task with the fewest left came first. Take the most left first.
+- **621:** My rounds version took all tasks in each round and counted the rounds, not the boxes. It had no idle boxes.
+- **621:** Finished tasks went into the waiting queue. A finished task must not wait.
 - **703:** I wanted to `peek()` many times to find the k-th largest. `peek()` shows only the top.
 - **703:** I thought that all numbers must stay in the heap. A number with k bigger numbers can never be the answer again: remove it.
 - **724:** I did not decide what each column means. The edges stored "the sum before" (0), but each step stored "the sum up to i, with `nums[i]`".
@@ -128,6 +131,7 @@ The loop was correct, but the code kept or returned the wrong variable.
 - **503:** I wrote the value from the stack, not the greater current value.
 - **560:** `count = count + key` added the sum, not the number of subarrays. Use `count + val`.
 - **560:** In my review, `result = result + 1` added 1, not the count. A test with only positive numbers cannot find this: test `[1, -1, 1]` with k = 1.
+- **621:** I stored `n` (how many boxes to wait), not the ready box (`num + n + 1`). The task came back too early.
 - **739:** I wanted to count the pops to get the wait. Some days leave the stack earlier. Push the index: the wait is `i - index`.
 - **739:** I mixed the day numbers in the stack with the waits in the result. A pop of day `d` on day `i` writes `answer[d] = i - d`.
 - **853:** I compared with one fleet position and the smallest speed of all cars. A fleet arrives at the time of its front car.
@@ -173,6 +177,9 @@ The code did not compile, or a library method did not do what I expected.
 - **560:** `if (val)` does not compile. A condition must be a `boolean`.
 - **560:** `mapSum.put(key, )` had no value.
 - **560:** I read `val != null` as "not found". `val != null` means that the map found the key.
+- **621:** I thought that a queue in an `ArrayDeque` uses `push` and `pop`. They make a stack. A queue uses `offer` and `poll`.
+- **621:** A map with one entry for each waiting task: `keySet()` gave a set, not the task. An `int[]` pair is simpler.
+- **621:** A for-each loop cannot remove items from the queue. Use `while` with `peek()` and `poll()`.
 - **703:** I thought that I must write the heap myself. Java has `PriorityQueue`.
 - **703:** I thought that the top of a `PriorityQueue` is the largest value. By default, it is a min-heap: the top is the smallest.
 - **703:** I looked for `empty()`. `PriorityQueue` has `isEmpty()`. Only `Stack` has `empty()`.
@@ -210,6 +217,7 @@ An index, a loop limit or a count was one step too large or too small.
 - **303:** After the shift, `sumRange` used the old indices (`left - 1`, `right`). The sum up to `nums[right]` is in slot `right + 1`.
 - **347:** `size() > k + 1` kept k + 1 numbers in the heap. Use `size() > k`.
 - **560:** The outer loop `i < nums.length - 1` did not start a subarray at the last index.
+- **621:** `taskCounter['A' - task]` is a negative index for each letter after A. Use `task - 'A'`.
 - **724:** Each step added `nums[i]`, not the neighbor (`nums[i - 1]` for the sum before, `nums[i + 1]` for the sum after).
 - **2672:** I used `i` (the query number) as the position. The position is `query[0]`.
 
@@ -236,6 +244,7 @@ The method worked for normal input, but not for an empty input, one item, the he
 - **402:** I examined the stack for the `"0"` answer. When only zeros are left (`"100"`, `k = 1`), the stack is not empty, but the answer is. Examine the answer.
 - **560:** `mapSum.get(k).size()` threw `NullPointerException` when no subarray had the sum `k`.
 - **560:** The map did not start with `0 → 1`. A subarray that starts at index 0 was lost.
+- **621:** The empty box: every task that was left was waiting, so `heap.poll()` gave `null` and the code crashed.
 - **973:** LeetCode accepted the version that crashes on ties: its hidden tests do not have that pattern. Add a custom testcase with equal distances.
 - **2672:** A query that paints the same color again: the code took away nothing and added the pairs again.
 
@@ -295,6 +304,7 @@ Java changed a type in a way that I did not expect, or a cast was missing or inc
 - **242:** `Arrays.toString` on a `char[]` shows characters, not numbers. Use an `int[]`.
 - **347:** `int count = map.get(i)`: an `int` cannot be `null`. For a new key, Java throws `NullPointerException`. Use `Integer`.
 - **347:** `heap.toArray()` gives an `Object[]`, not an `int[]`. Copy the values with `poll()` in a loop.
+- **621:** `PriorityQueue<Integer>` with a comparator that called `taskCounter.get(a)` on a map with `Character` keys. `get` with an `Integer` returns `null`.
 - **703:** I asked if `add` can return `null`. An `int` cannot be `null`, and `k <= nums.length + 1` makes sure that `add` always has an answer.
 
 ## Objects, not values
@@ -344,6 +354,8 @@ The loop condition or the loop update was not correct.
 - **496:** `for (int i = 0; i < nums.length; val++)` increased `val`, not `i`. `i` stayed 0, and LeetCode gave Time Limit Exceeded.
 - **503:** `while (!stackPos.empty())` with an `if` inside: when the `if` was false, nothing popped, and the loop never stopped (three versions). Put the comparison in the `while` condition.
 - **503:** `for (i = 0; i < stackPos.size(); i++)` with a `pop` inside stopped in the middle. `size()` gets smaller while `i` gets bigger. Use `while (!stackPos.empty())`.
+- **621:** `while (!heap.isEmpty()) heap.peek();` never stopped: `peek()` does not remove the item.
+- **621:** `while (true)` had no `break`, so `return num;` was unreachable: a compile error.
 
 ## Too slow
 
@@ -363,6 +375,7 @@ The result was correct, but the method did too much work.
 - **503:** `printf` in the loop: 1515 ms, not 74 ms. Remove the debug output before you submit.
 - **560:** I stored each prefix as a copied list: O(n²) or more. The problem asks only for the number.
 - **560:** A map of the sums of all subarrays: n² / 2 map operations. One `count` for the sum `k` is sufficient.
+- **621:** One loop for each box, the empty boxes too: about 1 million boxes for 10^4 × A with n = 100. Jump over the empty boxes.
 - **703:** A max-heap needs k - 1 polls on each `add` to see the k-th largest. Keep a min-heap with k numbers.
 - **739:** A nested loop is O(n²): about 5 billion steps for 100,000 days with the same temperature.
 - **2672:** I asked if I must walk to the ends of the array for each query: O(n · q). Only the two neighbors can change.

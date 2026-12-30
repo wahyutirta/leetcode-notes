@@ -54,7 +54,7 @@ Each `.py` file has the same solution in Python 3, with the same steps. You can 
 | [arrays-and-strings](arrays-and-strings/) | scan the input directly, and keep the answer so far | 14 |
 | [palindrome](palindrome/) | topic: compare the two ends, or expand from the center | 5, 9 |
 | [anagram](anagram/) | topic: get the anagram key, then compare or group by the key | 49, 242 |
-| [top-k](top-k/) | topic: the k most frequent or largest items: a min-heap of size k, or buckets by count | 347, 703, 973, 1046 |
+| [top-k](top-k/) | topic: the k most frequent or largest items: a min-heap of size k, or buckets by count | 347, 621, 703, 973, 1046 |
 | [prefix-sum](prefix-sum/) | store each balance (prefix sum); look for `key - k` | 238, 303, 560, 724 |
 | [running-count](running-count/) | keep one count for the full array; a query changes only the pairs next to its position | 2672 |
 
@@ -98,6 +98,7 @@ Each `.py` file has the same solution in Python 3, with the same steps. You can 
 | 496 | Next Greater Element I | Easy | [stack](stack/) | the stack on `nums2`, a map `value → next greater`; `nums1` reads the map |
 | 503 | Next Greater Element II | Medium | [stack](stack/) | monotonic stack, two rounds with `i % n`; push only in round 1; fill −1 first |
 | 560 | Subarray Sum Equals K | Medium | [prefix-sum](prefix-sum/) | store each balance; at each index, look for `key - k` |
+| 621 | Task Scheduler | Medium | [top-k](top-k/) | a max-heap of counts and a waiting queue of ready boxes; jump over the empty boxes (or the formula) |
 | 703 | Kth Largest Element in a Stream | Easy | [top-k](top-k/) | a min-heap with only the k largest numbers, as a field of the class; `peek()` is the answer |
 | 724 | Find Pivot Index | Easy | [prefix-sum](prefix-sum/) | the sum before i and the sum after i, without `nums[i]`; check from the left |
 | 739 | Daily Temperatures | Medium | [stack](stack/) | a stack of the days that wait; a warmer day pops them: `answer[d] = i - d` |
@@ -160,6 +161,7 @@ Each `.py` file has the same solution in Python 3, with the same steps. You can 
 - Min-heap with a maximum of k items: add each item. If the size is k + 1, do `poll()`. At the end, the heap has the top k. O(n log k).
 - k-th largest in a stream (703): keep the min-heap with k items as a field, between the calls. Each `add` is O(log k).
 - The largest item, again and again (1046): a max-heap of all items. Each turn polls the two largest and adds the result back.
+- Cooldown (621): a max-heap of counts and a waiting queue of `[count left, ready box]`. The ready box is the box where the task ran + n + 1.
 - The k closest points (973): a heap ordered by `x*x + y*y`. If the heap holds only the keys, equal keys need one poll for each item.
 - Java: `new PriorityQueue<>((a, b) -> Integer.compare(count.get(a), count.get(b)))` is a min-heap by count. Change the order of `a` and `b` for a max-heap.
 - Buckets: if the key is a count from 1 to n, use the count as the index of a list. Read from the highest index. O(n).
@@ -193,6 +195,7 @@ Each `.py` file has the same solution in Python 3, with the same steps. You can 
 | top k, the k most frequent, the k largest, the k-th largest | a min-heap with a maximum of k items, or buckets by count |
 | stream, add a number, the k-th largest after each add | a min-heap with k items as a field of the class |
 | the two heaviest in each turn, smash, until one is left | a max-heap; poll two, add the difference back |
+| cooldown, the same task must wait n units, idle, the least time | a max-heap of counts and a waiting queue of ready boxes; or the formula |
 | the k closest points, the distance to the origin, any order | a heap ordered by `x*x + y*y`; poll k times |
 | immutable, the sum of a range, many calls | prefix sums with an extra 0 slot, made in the constructor |
 | pivot, the sum on the left equals the sum on the right, leftmost | the total, then one pass from the left with the sum before i |
@@ -247,6 +250,7 @@ When I don't know what to loop, I ask: **"What do I do again and again, and how 
 - "sorted" and "insert position" → I cut the search range in half until it is empty. (35)
 - "linked list" → node by node until I get to `null`. (2, 19, 21, 206)
 - "the two heaviest" in each turn, "until one stone is left" → while the heap has 2 or more items. Each turn removes at least one item. (1046)
+- "tasks", "cooldown n" → one box at a time, while tasks are left. When nothing is ready, jump to the next ready box. (621)
 - "k closest" → each point one time into the heap, then `poll()` k times. (973)
 - "reverse the digits", "palindrome number" → I take the digits off with `% 10` and `/ 10` until none are left. (7, 9)
 - "next greater", "next warmer" → inside the `for`, a `while` pops until the top is not smaller. (739, 503)
@@ -292,7 +296,7 @@ The limits (LeetCode calls them "Constraints") are not noise. Before I code, I r
 - "all numbers are different" → a value can be a map key, and the stack can hold values, not indices. (496)
 - "all values of position are different" → no two cars start at the same place. The sort has no ties. (853)
 - "num has no zeros at the start" → the input has none, but the answer can have them after a removal (`"10200"` → `"0200"`). (402)
-- "lowercase letters" → an `int[26]` can count them. (242)
+- "lowercase letters" or "uppercase letters" → an `int[26]` can count them, with `c - 'a'` or `c - 'A'` as the index. (242, 621)
 - "a maximum of 3 * 10^4 calls" → an array of that size is sufficient. (155)
 
 ## Java rules to remember
@@ -367,6 +371,9 @@ The limits (LeetCode calls them "Constraints") are not noise. Before I code, I r
 - `new Integer(x)` is deprecated. Write `list.add(x)`. Java changes the `int` into an `Integer` automatically.
 - `Stack` is an old class, and it is slow. Use `ArrayDeque` (`push`, `pop`, `peek`, `isEmpty`).
 - On an empty `ArrayDeque`, `peek()` returns `null`, but `pop()` throws an exception. `ArrayDeque` does not allow `null` items.
+- For a queue in an `ArrayDeque`, use `offer` (or `add`) and `poll`. `push` and `pop` make a stack.
+- A for-each loop cannot remove items. To remove while you read, use `while` with `peek()` and `poll()`.
+- `while (true)` without a `break` makes the code after it unreachable: a compile error.
 - `pop()` returns the item that it removes. Write `int day = stack.pop();`. You do not need `peek()` before `pop()`.
 - `poll()` on a `PriorityQueue` also returns the item that it removes. `new PriorityQueue<>(Collections.reverseOrder())` is a max-heap.
 - For `Double` values, use `Double.compare(a, b)`, not `Integer.compare`. A lambda needs the arrow: `(a, b) -> Double.compare(a, b)`.
@@ -441,6 +448,7 @@ Each `.py` file does the same steps as its `.java` file. These are the differenc
 - [ ] 973 K Closest Points to Origin: write the max-heap version with a maximum of k points (O(n log k)). Test `[[1,0],[0,1],[3,3]]`, k = 3.
 - [ ] 853 Car Fleet: solve version 1 again from an empty editor on Jan 1–2. Before each comparison, say in words which car is in front and which car is behind.
 - [ ] 402 Remove K Digits: solve it again from an empty editor on Jan 2–3. Use only `push`, `peek` and `pop`, and remove the leftover k from the top.
+- [ ] 621 Task Scheduler: write the formula version. Then solve 767 Reorganize String.
 - [ ] Solve 3 problems again from an empty editor after some days (1 / 3: 206 Reverse Linked List ✓).
 
 ## How I practice
