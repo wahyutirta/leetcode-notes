@@ -1,6 +1,6 @@
 # Errors by cause
 
-This page groups the errors from the "Errors that I made" lists of all families by their cause. It has 265 errors from 43 problems. The number in front of each error is the problem. For the full text, open the problem in its family.
+This page groups the errors from the "Errors that I made" lists of all families by their cause. It has 266 errors from 44 problems. The number in front of each error is the problem. For the full text, open the problem in its family.
 
 Use this page to find the errors that come back. Before you submit, examine your code for the causes at the top of the table.
 
@@ -10,7 +10,7 @@ Use this page to find the errors that come back. Before you submit, examine your
 |---|---|---|---|
 | [Wrong rule in the method](#wrong-rule-in-the-method) | 65 | 2, 3, 4, 6, 7, 9, 12, 13, 14, 15, 17, 18, 22, 28, 206, 238, 347, 402, 496, 503, 560, 621, 703, 724, 739, 853, 973, 1046, 2672 | Before you write code, write the rule in one sentence. Trace it on paper with a small example and with an unusual example. |
 | [Wrong value kept or returned](#wrong-value-kept-or-returned) | 29 | 1, 2, 4, 5, 8, 9, 14, 16, 26, 27, 28, 206, 238, 503, 560, 621, 739, 853, 973, 2672 | Before you write the loop, write what the method returns. At the end, examine that the `return` uses that variable. |
-| [Java syntax and library](#java-syntax-and-library) | 40 | 2, 3, 6, 7, 8, 13, 17, 22, 28, 49, 155, 303, 347, 402, 503, 560, 621, 703, 853, 973 | Keep the Java rules in the main README near you. Compile often, with small steps. |
+| [Java syntax and library](#java-syntax-and-library) | 41 | 2, 3, 6, 7, 8, 13, 17, 22, 28, 49, 155, 303, 347, 402, 503, 560, 621, 703, 767, 853, 973 | Keep the Java rules in the main README near you. Compile often, with small steps. |
 | [Off by one: indices, limits and counts](#off-by-one-indices-limits-and-counts) | 27 | 1, 5, 6, 9, 18, 19, 22, 26, 35, 49, 155, 206, 238, 303, 347, 560, 621, 724, 2672 | Write what each index means ("the next empty position", "the node before the target"). Test the smallest input and the last index. |
 | [Empty, null and edge inputs](#empty-null-and-edge-inputs) | 20 | 2, 3, 6, 7, 17, 19, 20, 35, 155, 347, 402, 560, 621, 973, 2672 | Test these inputs each time: empty, one item, two items, the first item removed, negative numbers. |
 | [The int range and overflow](#the-int-range-and-overflow) | 12 | 7, 8, 9, 16, 18, 242, 402 | Find the largest possible value. Examine the range before the multiplication, or calculate in a `long`. Cast the first value. |
@@ -183,6 +183,7 @@ The code did not compile, or a library method did not do what I expected.
 - **703:** I thought that I must write the heap myself. Java has `PriorityQueue`.
 - **703:** I thought that the top of a `PriorityQueue` is the largest value. By default, it is a min-heap: the top is the smallest.
 - **703:** I looked for `empty()`. `PriorityQueue` has `isEmpty()`. Only `Stack` has `empty()`.
+- **767:** I named the constant `COUNTER_POS`, but the comparator used `COUNT_POS`: a compile error. Use one name.
 - **853:** A `;` was missing after `new ArrayDeque<>()`.
 - **973:** `(a,b) Integer.compare(a,b)` for `Double`: the `->` and a `)` were missing, and `Integer.compare` is for `int`. Use `Double.compare`.
 - **973:** `PriorityQueue<Double>` with a comparator that reads `a[0]`: 10 compile errors. The type in `<>` decides the type of `a` and `b`.

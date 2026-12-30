@@ -10,6 +10,7 @@
 - If each step needs the largest item again, use a max-heap of all items. The heap is the set of items that are left: you do not change the array (1046).
 - If a heap holds keys and a map holds the items, poll one key for each item, or put each key in the heap only one time. Better: put the item itself in the heap, and compare by its key (973).
 - A task in cooldown is not in the heap. It waits in a queue with its ready box: the box where it ran + n + 1. All tasks wait the same n, so the front of the queue is always ready first (621).
+- If you must build the answer, keep the letter in the heap item, not only the count (767). In 621, the count was enough.
 
 | The question | Do this |
 |---|---|
@@ -19,6 +20,7 @@
 | The k closest points (973) | A heap ordered by `x*x + y*y`, then `poll()` k times. A max-heap with a maximum of k items is faster: O(n log k). |
 | The two largest items in each turn, until one item is left (1046) | A max-heap: `new PriorityQueue<>(Collections.reverseOrder())`. Each turn: `poll()` two times, then add the result back. |
 | The least time to run tasks with a cooldown n (621) | A max-heap of counts and a waiting queue of `[count left, ready box]`. When the heap is empty, jump to the ready box of the front. Faster: the formula. |
+| Put letters in an order with no equal neighbors (767) | 621 with n = 1: a max-heap of `[letter, count left]`, and a waiting queue with the ready position i + 2. If the heap is empty and no letter is ready for the next position, return `""`. |
 
 ## General solution
 
@@ -121,6 +123,21 @@ A B _ | A B _ | A B      the tasks with the most copies all go into the last gro
 
 - The answer is `max(tasks.length, (most - 1) * (n + 1) + ties)`. `ties` is the number of tasks with the most copies.
 - If many different tasks fill all the gaps, there is no idle time, and the answer is `tasks.length`.
+
+**No equal neighbors: a cooldown of 1** (767):
+- The same heap and waiting queue as 621. The ready position is i + 2.
+- The heap item keeps the letter, because the answer is the string itself.
+- Not possible: the next position has no ready letter. A fast test before the loop: if a letter has more than (length + 1) / 2 copies, return `""`.
+- The O(n) way, with no heap: put the most common letter on the positions 0, 2, 4, …. Then put the other letters on the free even positions, then on 1, 3, 5, ….
+
+```text
+"aaabbc"
+positions:   0  1  2  3  4  5
+a (3):       a     a     a          the most common letter first, on the even positions
+b (2):          b     b             the even positions are full: go on with 1, 3, 5
+c (1):                      c
+result:      a  b  a  b  a  c
+```
 
 Other problems: 215 Kth Largest Element in an Array, 692 Top K Frequent Words, 451 Sort Characters By Frequency (buckets), 1985 Find the Kth Largest Integer in the Array.
 
@@ -297,6 +314,53 @@ add(4)    4 > 8: no       [8, 9, 10]     8
 - Change the names: `storage` to `heap`, and `maxSize` to `k`.
 
 **Next step:** Solve 215 Kth Largest Element in an Array with the same min-heap. Then try 973 K Closest Points to Origin.
+
+## 767. Reorganize String (Medium) — `0767-reorganize-string.java` · `0767-reorganize-string.py`
+
+**Takeaway:** It is 621 with n = 1: a letter placed at position i is ready again at i + 2. Keep the letter in the heap item, because you build the string. If no letter is ready for the next position, the order is not possible.
+
+https://leetcode.com/problems/reorganize-string/
+
+**The problem in short:** Put the letters of s in an order where no two neighbors are equal. Return that string, or `""` if no such order exists.
+
+**Method (621 with n = 1):**
+1. Count the letters in an `int[26]`. Put `[letter, count, 0]` in a max-heap ordered by the count.
+2. At each position i: move the waiting letters with a ready position `<= i` back into the heap.
+3. `poll()` the letter with the most left, and put it at position i. If it still has copies left, it waits: `[letter, count left, i + 2]`.
+4. After `i++`: if the heap is empty and the waiting letter is not ready at i, stop. The order is not possible.
+5. If the result is shorter than s, return `""`.
+
+**Visualization:** `"aab"` and `"aaab"`.
+
+```text
+"aab"     i   heap before    put   waiting after
+          0   [a2, b1]       a     [a, 1, ready 2]
+          1   [b1]           b     [a, 1, ready 2]       heap empty, a ready at 2: go on
+          2   [a1]           a     —                     result "aba"
+
+"aaab"    0   [a3, b1]       a     [a, 2, ready 2]
+          1   [b1]           b     [a, 2, ready 2]
+          2   [a2]           a     [a, 1, ready 4]       heap empty, a ready at 4, not 3: stop
+          result "aba" is shorter than "aaab": return ""
+```
+
+**Complexity:** O(n log 26) = O(n): each position is one heap operation, and the heap has a maximum of 26 letters. O(n) space for the result.
+
+**Errors that I made:**
+- I named the constant `COUNTER_POS`, but the comparator used `COUNT_POS`: a compile error. Use one name.
+
+**Traps:**
+- The heap must keep the letter. A count alone cannot build the string.
+- A string with one letter is already correct.
+- Not possible means that one letter has too many copies: more than (length + 1) / 2.
+
+**Improvements:**
+- `if (toPoll[COUNTER_POS] > 0)` is always true, because only letters with copies left go into the queue. You can remove it.
+- Do not filter the empty characters at the end. Check `i == s.length()` after the loop, then return `new String(charResult)`.
+- Check "most copies > (length + 1) / 2" before the loop, and return `""` at once.
+- The O(n) version with the even positions needs no heap and no queue.
+
+**Next step:** Write the O(n) version with the even positions. Then solve 1054 Distant Barcodes: the same problem with numbers.
 
 ## 973. K Closest Points to Origin (Medium) — `0973-k-closest-points-to-origin.java` · `0973-k-closest-points-to-origin.py`
 

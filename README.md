@@ -54,7 +54,7 @@ Each `.py` file has the same solution in Python 3, with the same steps. You can 
 | [arrays-and-strings](arrays-and-strings/) | scan the input directly, and keep the answer so far | 14 |
 | [palindrome](palindrome/) | topic: compare the two ends, or expand from the center | 5, 9 |
 | [anagram](anagram/) | topic: get the anagram key, then compare or group by the key | 49, 242 |
-| [top-k](top-k/) | topic: the k most frequent or largest items: a min-heap of size k, or buckets by count | 347, 621, 703, 973, 1046 |
+| [top-k](top-k/) | topic: the k most frequent or largest items: a min-heap of size k, or buckets by count | 347, 621, 703, 767, 973, 1046 |
 | [prefix-sum](prefix-sum/) | store each balance (prefix sum); look for `key - k` | 238, 303, 560, 724 |
 | [running-count](running-count/) | keep one count for the full array; a query changes only the pairs next to its position | 2672 |
 
@@ -102,6 +102,7 @@ Each `.py` file has the same solution in Python 3, with the same steps. You can 
 | 703 | Kth Largest Element in a Stream | Easy | [top-k](top-k/) | a min-heap with only the k largest numbers, as a field of the class; `peek()` is the answer |
 | 724 | Find Pivot Index | Easy | [prefix-sum](prefix-sum/) | the sum before i and the sum after i, without `nums[i]`; check from the left |
 | 739 | Daily Temperatures | Medium | [stack](stack/) | a stack of the days that wait; a warmer day pops them: `answer[d] = i - d` |
+| 767 | Reorganize String | Medium | [top-k](top-k/) | 621 with n = 1: a max-heap of `[letter, count left]`, ready again at i + 2; `""` if no letter is ready |
 | 853 | Car Fleet | Medium | [stack](stack/) | sort by position from the front; a new fleet when a car's time > the time of the last fleet (version 2: from the back, a stack pops the cars that catch up) |
 | 901 | Online Stock Span | Medium | [stack](stack/) | a stack of `[price, span]`; pop while the top price <= today, and add its span |
 | 973 | K Closest Points to Origin | Medium | [top-k](top-k/) | a heap of points ordered by `x*x + y*y` as an `int`; poll k times (version 1: a heap of distances and a map) |
@@ -162,6 +163,7 @@ Each `.py` file has the same solution in Python 3, with the same steps. You can 
 - k-th largest in a stream (703): keep the min-heap with k items as a field, between the calls. Each `add` is O(log k).
 - The largest item, again and again (1046): a max-heap of all items. Each turn polls the two largest and adds the result back.
 - Cooldown (621): a max-heap of counts and a waiting queue of `[count left, ready box]`. The ready box is the box where the task ran + n + 1.
+- No equal neighbors (767): 621 with n = 1. Keep the letter in the heap item, because you build the string. Return `""` if the next position has no ready letter.
 - The k closest points (973): a heap ordered by `x*x + y*y`. If the heap holds only the keys, equal keys need one poll for each item.
 - Java: `new PriorityQueue<>((a, b) -> Integer.compare(count.get(a), count.get(b)))` is a min-heap by count. Change the order of `a` and `b` for a max-heap.
 - Buckets: if the key is a count from 1 to n, use the count as the index of a list. Read from the highest index. O(n).
@@ -196,6 +198,7 @@ Each `.py` file has the same solution in Python 3, with the same steps. You can 
 | stream, add a number, the k-th largest after each add | a min-heap with k items as a field of the class |
 | the two heaviest in each turn, smash, until one is left | a max-heap; poll two, add the difference back |
 | cooldown, the same task must wait n units, idle, the least time | a max-heap of counts and a waiting queue of ready boxes; or the formula |
+| rearrange, no two neighbors are the same, or return "" | 621 with a cooldown of 1: a max-heap of `[letter, count]`, ready again at i + 2 |
 | the k closest points, the distance to the origin, any order | a heap ordered by `x*x + y*y`; poll k times |
 | immutable, the sum of a range, many calls | prefix sums with an extra 0 slot, made in the constructor |
 | pivot, the sum on the left equals the sum on the right, leftmost | the total, then one pass from the left with the sum before i |
@@ -251,6 +254,7 @@ When I don't know what to loop, I ask: **"What do I do again and again, and how 
 - "linked list" → node by node until I get to `null`. (2, 19, 21, 206)
 - "the two heaviest" in each turn, "until one stone is left" → while the heap has 2 or more items. Each turn removes at least one item. (1046)
 - "tasks", "cooldown n" → one box at a time, while tasks are left. When nothing is ready, jump to the next ready box. (621)
+- "rearrange", "no two neighbors are the same" → one position at a time, from 0 to `s.length() - 1`. Stop early if no letter is ready. (767)
 - "k closest" → each point one time into the heap, then `poll()` k times. (973)
 - "reverse the digits", "palindrome number" → I take the digits off with `% 10` and `/ 10` until none are left. (7, 9)
 - "next greater", "next warmer" → inside the `for`, a `while` pops until the top is not smaller. (739, 503)
@@ -296,7 +300,7 @@ The limits (LeetCode calls them "Constraints") are not noise. Before I code, I r
 - "all numbers are different" → a value can be a map key, and the stack can hold values, not indices. (496)
 - "all values of position are different" → no two cars start at the same place. The sort has no ties. (853)
 - "num has no zeros at the start" → the input has none, but the answer can have them after a removal (`"10200"` → `"0200"`). (402)
-- "lowercase letters" or "uppercase letters" → an `int[26]` can count them, with `c - 'a'` or `c - 'A'` as the index. (242, 621)
+- "lowercase letters" or "uppercase letters" → an `int[26]` can count them, with `c - 'a'` or `c - 'A'` as the index. (242, 621, 767)
 - "a maximum of 3 * 10^4 calls" → an array of that size is sufficient. (155)
 
 ## Java rules to remember
@@ -448,7 +452,8 @@ Each `.py` file does the same steps as its `.java` file. These are the differenc
 - [ ] 973 K Closest Points to Origin: write the max-heap version with a maximum of k points (O(n log k)). Test `[[1,0],[0,1],[3,3]]`, k = 3.
 - [ ] 853 Car Fleet: solve version 1 again from an empty editor on Jan 1–2. Before each comparison, say in words which car is in front and which car is behind.
 - [ ] 402 Remove K Digits: solve it again from an empty editor on Jan 2–3. Use only `push`, `peek` and `pop`, and remove the leftover k from the top.
-- [ ] 621 Task Scheduler: write the formula version. Then solve 767 Reorganize String.
+- [ ] 621 Task Scheduler: write the formula version.
+- [ ] 767 Reorganize String: write the O(n) version with the even positions. Then solve 1054 Distant Barcodes.
 - [ ] Solve 3 problems again from an empty editor after some days (1 / 3: 206 Reverse Linked List ✓).
 
 ## How I practice
