@@ -42,6 +42,8 @@ class Solution {
         int rightMultiply = 1;
         for (int i = nums.length - 1; i >= 0; i--) {
             if (i == nums.length - 1) {
+                // the last index: there are no numbers after it, so the product after i is 1.
+                // The result is only the product before i, without nums[i].
                 result[i] = beforePoint[i];
                 rightMultiply = rightMultiply * nums[i];
             } else {
