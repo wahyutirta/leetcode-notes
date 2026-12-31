@@ -300,7 +300,9 @@ SHAPE 4: EXPAND FROM THE CENTER (core code)
         }
 
 TRAPS:
-    - Exactly one pointer moves in each step. Two ifs can both run (4).
+    - 4, 11, 16, 26: exactly one pointer moves in each step. Use if / else:
+      two separate ifs can both run (4).
+      15, 18: after a match, both pointers move.
     - Skip duplicates two times: the outer value, and after a match (15, 18).
       In 18, the inner skip is j > i + 1, not j > 0.
     - 16: start closest with the first 3 numbers, not 0.
@@ -612,11 +614,13 @@ SKELETON (17 and 22 share this):
 WHAT CHANGES:
     17  STEPS = digits.length(): one letter for each digit.
         CHOICES = the letters of digit [step]. Always valid.
+        First line: if (digits.isEmpty()) return new ArrayList<>();
     22  STEPS = 2 * n: n "(" and n ")". CHOICES = "()".
         Balance: ( = +1, ) = -1. Valid: 0 <= balance <= 2n - length.
 
 TRAPS:
-    - 17: an empty input gives [], not [""].
+    - 17: an empty input gives [], not [""]. With 0 rounds, the skeleton
+      returns its start value [""], so check for empty input first.
     - 22: check both limits: balance >= 0 (no ")" before its "("), and
       balance <= the characters left.
     - item + c makes a new String each time.
