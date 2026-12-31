@@ -113,11 +113,13 @@ CORE CODE (does not merge):
         return heap.peek();
 
     347 Top K Frequent, buckets (no heap): index = count
+        int filled = 0;
         for (int num : countMap.keySet()) buckets.get(countMap.get(num)).add(num);
         for (int c = n; filled < k; c--)
             for (int num : buckets.get(c)) if (filled < k) result[filled++] = num;
 
     621 Task Scheduler: max-heap of counts + waiting queue [count left, ready box]
+        int box = 0; Deque<int[]> waiting = new ArrayDeque<>();
         while (true) {
             box++;
             if (heap.isEmpty()) box = waiting.peek()[1];        // jump
@@ -130,6 +132,7 @@ CORE CODE (does not merge):
         return box;
 
     767 Reorganize String: 621 with n = 1. The item is [letter, count, ready].
+        // before the loop: int i = 0; char[] result = new char[s.length()];
         while (!waiting.isEmpty() && waiting.peek()[READY] <= i) heap.add(waiting.poll());
         int[] curr = heap.poll();
         result[i] = (char) curr[LETTER];
@@ -181,26 +184,32 @@ SECOND, for a map: decide what the map value means.
 
 CORE CODE (no shared skeleton):
     303 Range Sum Query: n + 1 places
+        int[] slot = new int[n + 1];                // slot[0] = 0
         for (int i = 0; i < n; i++) slot[i + 1] = slot[i] + nums[i];
         return slot[right + 1] - slot[left];
 
     724 Pivot Index: the sum after i, then the sum before i
+        int[] before = new int[n], after = new int[n];   // before[0] = 0, after[n - 1] = 0
         for (int i = n - 2; i >= 0; i--) after[i]  = after[i + 1]  + nums[i + 1];
         for (int i = 1; i < n; i++)      before[i] = before[i - 1] + nums[i - 1];
         for (int i = 0; i < n; i++)      if (before[i] == after[i]) return i;
+        return -1;                                  // no pivot
 
     238 Product Except Self: the product before i x the product after i
+        int[] before = new int[n], result = new int[n];
         before[0] = 1;
         for (int i = 1; i < n; i++) before[i] = before[i - 1] * nums[i - 1];
         int after = 1;
         for (int i = n - 1; i >= 0; i--) { result[i] = before[i] * after; after *= nums[i]; }
 
     560 Subarray Sum Equals K: a map of balances, {0: 1} first
+        // before the loop: int balance = 0, count = 0; map.put(0, 1);
         balance += nums[i];
         count += map.getOrDefault(balance - k, 0);            // look first
         map.put(balance, map.getOrDefault(balance, 0) + 1);   // then store
 
     523 Continuous Subarray Sum: a map of remainders -> the first index, {0: -1} first
+        // before the loop: int key = 0; map.put(0, -1);
         key += nums[i];
         Integer first = map.get(key % k);
         if (first != null) { if (i - first >= 2) return true; }   // the same remainder again
@@ -267,6 +276,7 @@ WHAT CHANGES:
 
 SHAPE 2: READ AND WRITE (core code, does not merge)
     26 Remove Duplicates: i = the last value kept, j reads every value
+        int i = 0, j = 0;
         while (j < n) {
             if (nums[i] == nums[j]) j++;
             else { i++; nums[i] = nums[j]; }                // move, then write
@@ -274,6 +284,7 @@ SHAPE 2: READ AND WRITE (core code, does not merge)
         return i + 1;
 
     27 Remove Element: i = the next slot to fill, j looks for a value to keep
+        int i = 0, j = 0;
         while (j < n && i < n) {
             if (nums[i] != val) { if (i == j) j++; i++; }   // slot i is already good
             else if (nums[j] == val) j++;                   // j looks further
@@ -283,6 +294,8 @@ SHAPE 2: READ AND WRITE (core code, does not merge)
 
 SHAPE 3: MERGE WALK (core code)
     4 Median of Two Sorted Arrays: one pointer for each array
+        int total = n1 + n2; boolean isEven = total % 2 == 0;
+        int p1 = 0, p2 = 0, prev = 0, curr = 0;
         for (int i = 0; i <= total / 2; i++) {
             prev = curr;
             if (p1 < n1 && p2 < n2) curr = (nums1[p1] <= nums2[p2]) ? nums1[p1++] : nums2[p2++];
@@ -332,6 +345,7 @@ SIGNALS: "reverse the digits", "32-bit signed integer", "string to integer",
 
 CORE CODE (no shared skeleton):
     7 Reverse Integer: digits with %, read them back as a long
+        String result = "";
         if (x == 0) return 0;                      // or the String is empty, and parseLong crashes
         long carry = (x < 0) ? -(long) x : x;
         while (carry > 0) { result = result + (carry % 10); carry = carry / 10; }  // a String
@@ -339,6 +353,7 @@ CORE CODE (no shared skeleton):
         if (value > Integer.MAX_VALUE || value < Integer.MIN_VALUE) return 0;
 
     8 String to Integer: strip, a sign only at index 0, then digits
+        String input = s.strip(); int sign = 1; long result = 0;
         for (int i = 0; i < input.length(); i++) {
             char c = input.charAt(i);
             if (i == 0 && (c == '+' || c == '-')) { sign = (c == '-') ? -1 : 1; continue; }
@@ -360,6 +375,7 @@ CORE CODE (no shared skeleton):
         }
 
     12 Integer to Roman: one decimal place at a time, with (one, five, ten)
+        String result = "";
         result += digit(num / 1000, "M", "M", "M");  num %= 1000;
         result += digit(num / 100,  "C", "D", "M");  num %= 100;
         result += digit(num / 10,   "X", "L", "C");  num %= 10;
@@ -368,6 +384,7 @@ CORE CODE (no shared skeleton):
         //           5..8 -> five + (d-5) x one, 1..3 -> d x one
 
     13 Roman to Integer: subtract a symbol that is smaller than the next one
+        int num = 0;
         for (int i = 0; i < n; i++) {
             int v = value(s.charAt(i));
             if (i < n - 1 && v < value(s.charAt(i + 1))) num -= v;
@@ -375,6 +392,7 @@ CORE CODE (no shared skeleton):
         }
 
     6 Zigzag Conversion: one row at a time
+        int pos = 0; char[] result = new char[n];
         int cycle = (numRows == 1) ? 1 : 2 * numRows - 2;
         for (int r = 0; r < numRows; r++)
             for (int i = 0; i < n; i++) {
@@ -420,6 +438,7 @@ CORE CODE:
         return Arrays.toString(count);            // compare the keys of s and t
 
     49 Group Anagrams: the key is the sorted letters
+        // before the loop: Map<String, List<String>> map = new HashMap<>();
         char[] chars = s.toCharArray(); Arrays.sort(chars);
         String key = new String(chars);
         List<String> group = map.get(key);
@@ -460,6 +479,8 @@ SIGNALS: "substring", "longest ... without repeating", "first occurrence",
 
 CORE CODE:
     3 Longest Substring Without Repeating: a set holds the window
+        Set<Character> set = new HashSet<>();
+        int left = 0, right = 0, longest = 0;
         while (right < n) {
             char c = s.charAt(right);
             if (set.contains(c)) { set.remove(s.charAt(left)); left++; }  // shrink
@@ -500,6 +521,7 @@ SIGNALS: "sorted", "O(log n)", "insert position", "find the target"
 
 CORE CODE:
     35 Search Insert Position: recursive calls on half slices (your way)
+        int n = nums.length, middle = n / 2;
         if (nums.length == 0) return 0;
         if (nums.length == 1) return (target <= nums[0]) ? 0 : 1;
         if (nums[middle - 1] == target) return middle - 1;
@@ -537,6 +559,7 @@ SKELETON (all 4 walk like this):
 
 CORE CODE:
     206 Reverse: bookmark, turn, move prev, move curr
+        ListNode prev = null, curr = head, next = null;
         while (curr != null) {
             next = curr.next;
             curr.next = prev;
@@ -546,6 +569,7 @@ CORE CODE:
         return prev;
 
     21 Merge Two Sorted Lists: connect the smaller node, then move its pointer
+        ListNode head = null, tail = null;
         while (l1 != null || l2 != null) {
             ListNode take = (l2 == null || (l1 != null && l1.val <= l2.val)) ? l1 : l2;
             if (take == l1) l1 = l1.next; else l2 = l2.next;
@@ -554,6 +578,7 @@ CORE CODE:
         }
 
     2 Add Two Numbers: one digit at a time, with a carry
+        ListNode head = null, tail = null; int carry = 0;
         while (l1 != null || l2 != null || carry != 0) {
             int sum = carry;
             if (l1 != null) { sum += l1.val; l1 = l1.next; }
@@ -643,6 +668,8 @@ SIGNALS: "valid brackets", "matching", "getMin in O(1)", "push / pop / top"
 
 CORE CODE:
     20 Valid Parentheses: push the openers; a closer must match the top
+        Deque<Character> stack = new ArrayDeque<>();
+        Map<Character, Character> pairs = Map.of(')', '(', ']', '[', '}', '{');  // closer -> opener
         if (s.length() % 2 != 0) return false;
         for (char c : s.toCharArray()) {
             if (!pairs.containsKey(c)) stack.push(c);                   // an opener
@@ -652,6 +679,7 @@ CORE CODE:
         return stack.isEmpty();
 
     155 Min Stack: each row keeps [value, the minimum at its level]
+        start:       topPosition = 0; minVal = Integer.MAX_VALUE;
         push(value): minVal = Math.min(minVal, value);
                      store [value, minVal] at topPosition; topPosition++;
         pop():       topPosition--;
@@ -689,6 +717,8 @@ CORE CODE:
         return prefix;
 
     2672 Same Color Pairs: take away the old pairs, paint, then add the new pairs
+        // before the loop: int[] colors = new int[n], answer = new int[queries.length]; int pairs = 0;
+        // for each query q: int pos = queries[q][0], color = queries[q][1];
         if (color == colors[pos]) { answer[q] = pairs; continue; }
         if (colors[pos] != 0) {                                   // old pairs
             if (pos > 0 && colors[pos - 1] == colors[pos]) pairs--;
