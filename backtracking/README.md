@@ -1,5 +1,7 @@
 # Backtracking
 
+**Template:** [Template J: backtracking](../TEMPLATES.md#template-j-backtracking) for 17 and 22. **Cards:** [Backtracking](../CARDS.md#backtracking).
+
 ## Tips
 
 **If you do not know the number of nested loops, make each partial result one step longer in each round. Remove a partial result immediately when it cannot become a correct result.**

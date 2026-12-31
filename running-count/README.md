@@ -1,5 +1,7 @@
 # Running count
 
+**Template:** [Template L: keep the answer so far](../TEMPLATES.md#template-l-keep-the-answer-so-far) for 2672. **Cards:** [Running count](../CARDS.md#running-count).
+
 ## Tips
 
 **Keep one count for the full array. A query changes one position, and only the two pairs next to it can change: take away the old pairs, paint, then add the new pairs.**

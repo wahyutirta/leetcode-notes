@@ -27,6 +27,10 @@ Each `.py` file has the same solution in Python 3, with the same steps. You can 
 
 **Syntax:** [SYNTAX.md](SYNTAX.md) has the Java syntax that I use most, the compile errors that I made, and the same syntax in Python with its errors.
 
+**Templates:** [TEMPLATES.md](TEMPLATES.md) has one template for each group of problems with the same idea: the pattern, the signal words, the shared code or the core code of each problem, the traps and the improvements. At the end, it has the tricks to remember.
+
+**Cards:** [CARDS.md](CARDS.md) has one small card for each problem: a picture, the key line, one trap and one test. A card takes 10 seconds to read.
+
 **Side project:** [jsonparser](jsonparser/) is a small JSON parser in Java, with its own notes. It is not a LeetCode problem, so it is not in the tables below. `run_tests.sh` does not run its tests.
 
 **Sections in each family README:**
@@ -472,3 +476,4 @@ Each `.py` file does the same steps as its `.java` file. These are the differenc
 
    Then trace the loop on 4 small inputs: one item, all items equal, an input with a "not found" answer, and an input where a count can be more than 1 (560: `[1, -1, 1]`, k = 1).
 7. **Read the limits before I code.** They tell me how fast the code must be, which type to use, and which cases I can skip. See [Reading the limits](#reading-the-limits).
+8. **Start from the template and the cards.** Before a new problem, read the template of its group in [TEMPLATES.md](TEMPLATES.md) and the cards of its family in [CARDS.md](CARDS.md). After you solve it, add what changes, or its core code, to the template, and write its card.

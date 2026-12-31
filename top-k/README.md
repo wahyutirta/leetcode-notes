@@ -1,5 +1,7 @@
 # Top k
 
+**Template:** [Template B: heap and top k](../TEMPLATES.md#template-b-heap-and-top-k) for 347, 621, 703, 767, 973 and 1046. **Cards:** [Top k](../CARDS.md#top-k).
+
 ## Tips
 
 **To find the top k items, keep only k candidates in a min-heap, or put the items in buckets by their count.**

@@ -1,5 +1,7 @@
 # Palindrome
 
+**Template:** [Template D: two pointers](../TEMPLATES.md#template-d-two-pointers) for 5, and [Template E: math and simulation](../TEMPLATES.md#template-e-math-and-simulation) for 9. **Cards:** [Palindrome](../CARDS.md#palindrome).
+
 ## Tips
 
 **Compare the two sides: from the two ends to the center, or from a center to the two ends.**

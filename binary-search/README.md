@@ -1,5 +1,7 @@
 # Binary search
 
+**Template:** [Template H: binary search](../TEMPLATES.md#template-h-binary-search) for 35. **Cards:** [Binary search](../CARDS.md#binary-search).
+
 ## Tips
 
 **On sorted data, look at the middle value. Then remove the half that cannot contain the result.**

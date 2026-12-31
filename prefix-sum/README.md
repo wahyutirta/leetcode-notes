@@ -1,5 +1,7 @@
 # Prefix sum
 
+**Template:** [Template C: prefix sum](../TEMPLATES.md#template-c-prefix-sum) for 238, 303, 560 and 724. **Cards:** [Prefix sum](../CARDS.md#prefix-sum).
+
 ## Tips
 
 **For the sum of a subarray, store each balance (prefix sum). At each index, look for `key - k`.**

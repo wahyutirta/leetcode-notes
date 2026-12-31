@@ -1,5 +1,7 @@
 # Linked list
 
+**Template:** [Template I: linked list](../TEMPLATES.md#template-i-linked-list) for 2, 19, 21 and 206. **Cards:** [Linked list](../CARDS.md#linked-list).
+
 ## Tips
 
 **Save the next node before you change a link. Put a dummy node in front of the head.**

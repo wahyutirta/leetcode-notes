@@ -1,5 +1,7 @@
 # Two pointers
 
+**Template:** [Template D: two pointers](../TEMPLATES.md#template-d-two-pointers) for 4, 11, 26 and 27. **Cards:** [Two pointers](../CARDS.md#two-pointers).
+
 ## Tips
 
 **Give each pointer one function. Move each pointer in one direction only. Then each pointer passes each element one time, and the time is O(n).**

@@ -1,5 +1,7 @@
 # Anagram
 
+**Template:** [Template F: hash map](../TEMPLATES.md#template-f-hash-map) for 49 and 242. **Cards:** [Anagram](../CARDS.md#anagram).
+
 ## Tips
 
 **To solve an anagram problem, find the anagram key. Then use the key as the question needs.**

@@ -1,5 +1,7 @@
 # Sums (Two Sum, 3Sum, 3Sum Closest, 4Sum)
 
+**Template:** [Template D: two pointers](../TEMPLATES.md#template-d-two-pointers) for 15, 16 and 18, and [Template F: hash map](../TEMPLATES.md#template-f-hash-map) for 1. **Cards:** [Sums](../CARDS.md#sums).
+
 ## Tips
 
 **Sort the array. Hold some numbers with loops. Then find the last two numbers with two pointers from the two ends.**

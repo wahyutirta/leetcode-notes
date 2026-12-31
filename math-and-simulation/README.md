@@ -1,5 +1,7 @@
 # Math and simulation
 
+**Template:** [Template E: math and simulation](../TEMPLATES.md#template-e-math-and-simulation) for 6, 7, 8, 12 and 13. **Cards:** [Math and simulation](../CARDS.md#math-and-simulation).
+
 ## Tips
 
 **Do the steps of the problem exactly, with integer arithmetic. `% 10` gives the last digit, and `/ 10` removes it.**

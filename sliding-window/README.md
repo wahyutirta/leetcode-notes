@@ -1,5 +1,7 @@
 # Sliding window
 
+**Template:** [Template G: sliding window](../TEMPLATES.md#template-g-sliding-window) for 3 and 28. **Cards:** [Sliding window](../CARDS.md#sliding-window).
+
 ## Tips
 
 **For a contiguous subarray or substring, `right` adds an element to the window, and `left` removes an element. The two pointers never move back.**

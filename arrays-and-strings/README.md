@@ -1,5 +1,7 @@
 # Arrays and strings
 
+**Template:** [Template L: keep the answer so far](../TEMPLATES.md#template-l-keep-the-answer-so-far) for 14. **Cards:** [Arrays and strings](../CARDS.md#arrays-and-strings).
+
 ## Tips
 
 **Scan the input one time. Keep only the result so far, and make it correct for each next item.**

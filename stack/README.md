@@ -1,5 +1,7 @@
 # Stack
 
+**Template:** [Template A: monotonic stack](../TEMPLATES.md#template-a-monotonic-stack) for 402, 496, 503, 739, 853 and 901, and [Template K: stack basics](../TEMPLATES.md#template-k-stack-basics) for 20 and 155. **Cards:** [Stack](../CARDS.md#stack).
+
 ## Tips
 
 **Use a stack when an item waits for a later item that answers it, and the newest waiting item gets its answer first. To give the minimum in O(1), each item keeps the minimum at its level.**
