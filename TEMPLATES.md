@@ -103,7 +103,8 @@ WHAT CHANGES:
     347      number   countMap.get(number)   max    poll k times
     973      point    x*x + y*y              min    poll k times
     1046     stone    weight                 max    while size >= 2: poll 2,
-                                                    add the difference if > 0
+                                                    add the difference if > 0.
+                                                    Then return heap.isEmpty() ? 0 : heap.peek();
 
 CORE CODE (does not merge):
     703 Kth Largest in a Stream: min-heap of size k, as a class field
@@ -136,7 +137,9 @@ CORE CODE (does not merge):
         i++;
         if (heap.isEmpty() && waiting.isEmpty()) break;
         if (heap.isEmpty() && waiting.peek()[READY] > i) break;  // not possible
-        After: if the result is shorter than s, return "".
+        // after the loop: result is a char[], so check i, not the length of result
+        if (i < s.length()) return "";
+        return new String(result);
 
 TRAPS:
     - Java PriorityQueue is a min-heap by default.
@@ -207,8 +210,9 @@ CORE CODE (no shared skeleton):
 TRAPS:
     - Start with the "nothing" value: 0 for a sum, 1 for a product,
       {0: 1} in the map.
-    - If the start is "nothing", the step adds the neighbor (nums[i - 1]),
-      not nums[i].
+    - If the sum at i does not include nums[i] (724, 238), the step uses the
+      neighbor: nums[i - 1] for before, nums[i + 1] for after.
+      In 303, 523 and 560, the step adds nums[i].
     - 560: add the map value, not 1.
     - 523: one unit in the map. Indices: start {0: -1}. Counts of items: {0: 0}.
     - 523: do not overwrite the first index. It gives the longest subarray.
@@ -227,7 +231,8 @@ Families: [two-pointers](two-pointers/), [sums](sums/) (15, 16, 18), [palindrome
 Template D = two pointers (11, 15, 16, 18, 26, 27, 4, 5)
 
 PATTERN: Give each pointer one job. Move each pointer in one direction only.
-         Then each pointer passes each item one time: O(n).
+         Then one pass is O(n). Outer loops multiply it:
+         15, 16 and 5 are O(n^2), and 18 is O(n^3).
 SIGNALS: "sorted", "pair / triplet / quadruplet with sum", "closest sum",
          "most water / widest", "in place, return the new length",
          "two sorted arrays", "palindromic substring"
@@ -235,8 +240,9 @@ SIGNALS: "sorted", "pair / triplet / quadruplet with sum", "closest sum",
 WHEN TO SORT:
     - Sort if the answer is about values (a sum, a triplet) and you move
       the pointers by "too small: left++, too big: right--" (15, 16, 18).
-      This works only in a sorted array: left++ always gives a bigger
-      number, right-- always gives a smaller number.
+      This works only in a sorted array: left++ never gives a smaller
+      number, right-- never gives a bigger number. With duplicates, the
+      number can stay the same.
     - Don't sort if the answer is about positions: the width (11) or the
       indices (1). Sorting moves the items, so the positions are lost.
     - Don't sort if the input is already sorted (26, 4), or if the order
@@ -324,6 +330,7 @@ SIGNALS: "reverse the digits", "32-bit signed integer", "string to integer",
 
 CORE CODE (no shared skeleton):
     7 Reverse Integer: digits with %, read them back as a long
+        if (x == 0) return 0;                      // or the String is empty, and parseLong crashes
         long carry = (x < 0) ? -(long) x : x;
         while (carry > 0) { result = result + (carry % 10); carry = carry / 10; }  // a String
         long value = Long.parseLong(result);       // add "-" first for a negative x
@@ -341,6 +348,8 @@ CORE CODE (no shared skeleton):
         return (int) (result * sign);
 
     9 Palindrome Number: the first digit with / power, the last with % 10
+        if (x < 0) return false;
+        int power = 1;
         while (x / power >= 10) power *= 10;
         while (power != 0) {
             if (x / power != x % 10) return false;
@@ -396,7 +405,9 @@ Families: [anagram](anagram/), [sums](sums/) (1).
 Template F = hash map: count, key, lookup (242, 49, 1)
 
 PATTERN: Turn each item into a key. Equal keys mean the same group.
-         A map finds a key in O(1), so you need no second loop.
+         A map finds a key in O(1), so you need no second loop to look
+         for it (242, 49). The code for 1 below still has two loops: see
+         IMPROVEMENTS.
 SIGNALS: "anagram", "group", "same letters", "two numbers add up to target",
          "return the indices"
 
@@ -439,7 +450,9 @@ Family: [sliding-window](sliding-window/).
 Template G = sliding window (3, 28)
 
 PATTERN: A window [left, right] moves forward on the string.
-         Each pointer moves forward only.
+         3: each pointer moves forward only, so the time is O(n).
+         28: the window moves forward, but j starts again at 0 for each i,
+         so the time is O(n x m).
 SIGNALS: "substring", "longest ... without repeating", "first occurrence",
          "contiguous"
 
@@ -551,6 +564,7 @@ CORE CODE:
 
     19 Remove Nth From End: a dummy node, and a gap of n + 1
         ListNode dummy = new ListNode(0); dummy.next = head;
+        ListNode slow = dummy, fast = dummy; int gap = 0;
         while (fast != null) {
             fast = fast.next; gap++;
             if (gap > n + 1) { slow = slow.next; gap--; }
