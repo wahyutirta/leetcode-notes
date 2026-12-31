@@ -247,7 +247,7 @@ Problems: 347, 621, 703, 767, 973, 1046. Family: [top-k](top-k/).
 
 ## Prefix sum
 
-Problems: 238, 303, 560, 724. Family: [prefix-sum](prefix-sum/).
+Problems: 238, 303, 523, 560, 724. Family: [prefix-sum](prefix-sum/).
 
 **For the sum of a subarray, store each balance (prefix sum). At each index, look for `key - k`.**
 
@@ -272,12 +272,22 @@ Problems: 238, 303, 560, 724. Family: [prefix-sum](prefix-sum/).
 
 **The "nothing" value at the start.** Try a range or a subarray that starts at index 0.
 
-- If the formula then needs index −1 (`prefix[left - 1]`), or a subarray from index 0 is lost, put the "nothing" value at the start: 0 for a sum, 1 for a product, and `{0: 1}` in a map of balances.
+- If the formula then needs index −1 (`prefix[left - 1]`), or a subarray from index 0 is lost, put the "nothing" value at the start: 0 for a sum, 1 for a product, and `{0: 1}` in a map of balances, or `{0: -1}` in a map of first indices (523).
 - Does the array need an extra place? Ask: "What is the largest index that my formula reads?" If it reads the sum of all n numbers (303: `slot[right + 1]` with `right = n - 1`), the array needs n + 1 places. If it reads only "before i" for each index (724, 238), n places are sufficient: the "nothing" value goes at index 0.
+
+**What the map value means.** Before you write the map, decide what it stores for each balance or remainder: how many times (an occurrence), or where (a position).
+
+| The question asks | The map value | Start | When the key comes back |
+|---|---|---|---|
+| how many subarrays (560, 974) | how many times it appeared | `{0: 1}` | Add the value to the count. Then add 1 to the value. |
+| a subarray with a length (523) | the first index where it appeared | `{0: -1}` | Check the length `i - first index`. Do not overwrite the first index. |
+
+- Use one unit in the map. If the loop stores the index `i`, the start is −1. If it stores the count of items `i + 1`, the start is 0 (523).
 
 | The question | Do this |
 |---|---|
 | The number of subarrays with the sum k (560) | A map: balance → how many times. At each index, add the value of `key - k` to the count. Then store `key`. |
+| A subarray with 2 or more numbers and a sum that is a multiple of k (523) | Store `balance % k` → the first index. Start with `{0: -1}`. If a remainder comes back and `i - first index >= 2`, return true. |
 | The sum of many ranges `[left, right]` (303) | An array of balances with n + 1 slots. Slot 0 is 0. The sum is `prefix[right + 1] - prefix[left]`. Each call is O(1). |
 | The pivot: the sum on the left = the sum on the right (724) | The sum before i and the sum after i, without `nums[i]`. Check from the left. With the total: after = total − before − `nums[i]`. |
 | The product of all numbers except `nums[i]`, without division (238) | The product before i × the product after i. Start the two products at 1. A 0 needs no special case. |
@@ -286,6 +296,7 @@ Problems: 238, 303, 560, 724. Family: [prefix-sum](prefix-sum/).
 **Takeaways:**
 - **238. Product of Array Except Self:** The answer is the product before i × the product after i, without `nums[i]`. Start the two products at 1. No division, and a 0 needs no special case.
 - **303. Range Sum Query - Immutable:** The array never changes. Make the balances one time, in the constructor, with an extra 0 slot at the start. Then each sum is `slot[right + 1] - slot[left]`.
+- **523. Continuous Subarray Sum:** Store `balance % k`. If a remainder comes back, the numbers between add up to a multiple of k. The map stores the first index of each remainder (a position, not a count), because the subarray needs 2 or more numbers.
 - **560. Subarray Sum Equals K:** Store each balance. At each index, look for `key - k`: each earlier balance with this value starts one subarray with the sum k.
 - **724. Find Pivot Index:** First decide what each stored sum means: here, the sum before i and the sum after i, without `nums[i]`. Then each step adds the neighbor, not `nums[i]`. Check from the left.
 

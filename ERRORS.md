@@ -1,6 +1,6 @@
 # Errors by cause
 
-This page groups the errors from the "Errors that I made" lists of all families by their cause. It has 266 errors from 44 problems. The number in front of each error is the problem. For the full text, open the problem in its family.
+This page groups the errors from the "Errors that I made" lists of all families by their cause. It has 268 errors from 45 problems. The number in front of each error is the problem. For the full text, open the problem in its family.
 
 Use this page to find the errors that come back. Before you submit, examine your code for the causes at the top of the table.
 
@@ -8,10 +8,10 @@ Use this page to find the errors that come back. Before you submit, examine your
 
 | Cause | Errors | Problems | How to prevent it |
 |---|---|---|---|
-| [Wrong rule in the method](#wrong-rule-in-the-method) | 65 | 2, 3, 4, 6, 7, 9, 12, 13, 14, 15, 17, 18, 22, 28, 206, 238, 347, 402, 496, 503, 560, 621, 703, 724, 739, 853, 973, 1046, 2672 | Before you write code, write the rule in one sentence. Trace it on paper with a small example and with an unusual example. |
+| [Wrong rule in the method](#wrong-rule-in-the-method) | 66 | 2, 3, 4, 6, 7, 9, 12, 13, 14, 15, 17, 18, 22, 28, 206, 238, 347, 402, 496, 503, 523, 560, 621, 703, 724, 739, 853, 973, 1046, 2672 | Before you write code, write the rule in one sentence. Trace it on paper with a small example and with an unusual example. |
 | [Wrong value kept or returned](#wrong-value-kept-or-returned) | 29 | 1, 2, 4, 5, 8, 9, 14, 16, 26, 27, 28, 206, 238, 503, 560, 621, 739, 853, 973, 2672 | Before you write the loop, write what the method returns. At the end, examine that the `return` uses that variable. |
 | [Java syntax and library](#java-syntax-and-library) | 41 | 2, 3, 6, 7, 8, 13, 17, 22, 28, 49, 155, 303, 347, 402, 503, 560, 621, 703, 767, 853, 973 | Keep the Java rules in the main README near you. Compile often, with small steps. |
-| [Off by one: indices, limits and counts](#off-by-one-indices-limits-and-counts) | 27 | 1, 5, 6, 9, 18, 19, 22, 26, 35, 49, 155, 206, 238, 303, 347, 560, 621, 724, 2672 | Write what each index means ("the next empty position", "the node before the target"). Test the smallest input and the last index. |
+| [Off by one: indices, limits and counts](#off-by-one-indices-limits-and-counts) | 28 | 1, 5, 6, 9, 18, 19, 22, 26, 35, 49, 155, 206, 238, 303, 347, 523, 560, 621, 724, 2672 | Write what each index means ("the next empty position", "the node before the target"). Test the smallest input and the last index. |
 | [Empty, null and edge inputs](#empty-null-and-edge-inputs) | 20 | 2, 3, 6, 7, 17, 19, 20, 35, 155, 347, 402, 560, 621, 973, 2672 | Test these inputs each time: empty, one item, two items, the first item removed, negative numbers. |
 | [The int range and overflow](#the-int-range-and-overflow) | 12 | 7, 8, 9, 16, 18, 242, 402 | Find the largest possible value. Examine the range before the multiplication, or calculate in a `long`. Cast the first value. |
 | [Wrong order of steps](#wrong-order-of-steps) | 11 | 4, 5, 21, 22, 26, 28, 206, 560 | Write the steps of one pass as a numbered list. Ask for each step: "Which value does the next step need?" |
@@ -75,6 +75,7 @@ The code did what I wrote, but the rule was not correct. This is the most freque
 - **503:** An `if` popped only one item. Use a `while` loop.
 - **503:** I tried to find "not found" inside the loop with `valFromArr == 0` and `i == 2 * top`. An item is "not found" if it is still in the stack after the loop.
 - **503:** My code also pushed in round 2. With −1 written after the loop, the second copies got −1 over correct answers. Push only in round 1.
+- **523:** I wanted to write the new index when a remainder comes back. Keep the first index: it gives the longest subarray. `[1, 2, 2]` with k = 2 shows it.
 - **560:** I sorted the array, then used two pointers from the two ends. Sorting changes the order, and two pointers find pairs, not subarrays.
 - **560:** A sliding window does not work with negative numbers. A new number can make the sum smaller.
 - **560:** A map of prefixes counted only the subarrays that start at index 0. Look for `key - k` at each index.
@@ -217,6 +218,7 @@ An index, a loop limit or a count was one step too large or too small.
 - **303:** A row with one value has only position 0, but I read position 1 (`SUM_POS`).
 - **303:** After the shift, `sumRange` used the old indices (`left - 1`, `right`). The sum up to `nums[right]` is in slot `right + 1`.
 - **347:** `size() > k + 1` kept k + 1 numbers in the heap. Use `size() > k`.
+- **523:** I started the map with `put(0, 0)`, a count of items, but in the loop I stored the index `i`. `[2, 4]` with k = 6 gave false. With indices, the start is `put(0, -1)`.
 - **560:** The outer loop `i < nums.length - 1` did not start a subarray at the last index.
 - **621:** `taskCounter['A' - task]` is a negative index for each letter after A. Use `task - 'A'`.
 - **724:** Each step added `nums[i]`, not the neighbor (`nums[i - 1]` for the sum before, `nums[i + 1]` for the sum after).

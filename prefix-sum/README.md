@@ -1,6 +1,6 @@
 # Prefix sum
 
-**Template:** [Template C: prefix sum](../TEMPLATES.md#template-c-prefix-sum) for 238, 303, 560 and 724. **Cards:** [Prefix sum](../CARDS.md#prefix-sum).
+**Template:** [Template C: prefix sum](../TEMPLATES.md#template-c-prefix-sum) for 238, 303, 523, 560 and 724. **Cards:** [Prefix sum](../CARDS.md#prefix-sum).
 
 ## Tips
 
@@ -27,12 +27,22 @@
 
 **The "nothing" value at the start.** Try a range or a subarray that starts at index 0.
 
-- If the formula then needs index −1 (`prefix[left - 1]`), or a subarray from index 0 is lost, put the "nothing" value at the start: 0 for a sum, 1 for a product, and `{0: 1}` in a map of balances.
+- If the formula then needs index −1 (`prefix[left - 1]`), or a subarray from index 0 is lost, put the "nothing" value at the start: 0 for a sum, 1 for a product, and `{0: 1}` in a map of balances, or `{0: -1}` in a map of first indices (523).
 - Does the array need an extra place? Ask: "What is the largest index that my formula reads?" If it reads the sum of all n numbers (303: `slot[right + 1]` with `right = n - 1`), the array needs n + 1 places. If it reads only "before i" for each index (724, 238), n places are sufficient: the "nothing" value goes at index 0.
+
+**What the map value means.** Before you write the map, decide what it stores for each balance or remainder: how many times (an occurrence), or where (a position).
+
+| The question asks | The map value | Start | When the key comes back |
+|---|---|---|---|
+| how many subarrays (560, 974) | how many times it appeared | `{0: 1}` | Add the value to the count. Then add 1 to the value. |
+| a subarray with a length (523) | the first index where it appeared | `{0: -1}` | Check the length `i - first index`. Do not overwrite the first index. |
+
+- Use one unit in the map. If the loop stores the index `i`, the start is −1. If it stores the count of items `i + 1`, the start is 0 (523).
 
 | The question | Do this |
 |---|---|
 | The number of subarrays with the sum k (560) | A map: balance → how many times. At each index, add the value of `key - k` to the count. Then store `key`. |
+| A subarray with 2 or more numbers and a sum that is a multiple of k (523) | Store `balance % k` → the first index. Start with `{0: -1}`. If a remainder comes back and `i - first index >= 2`, return true. |
 | The sum of many ranges `[left, right]` (303) | An array of balances with n + 1 slots. Slot 0 is 0. The sum is `prefix[right + 1] - prefix[left]`. Each call is O(1). |
 | The pivot: the sum on the left = the sum on the right (724) | The sum before i and the sum after i, without `nums[i]`. Check from the left. With the total: after = total − before − `nums[i]`. |
 | The product of all numbers except `nums[i]`, without division (238) | The product before i × the product after i. Start the two products at 1. A 0 needs no special case. |
@@ -134,7 +144,18 @@ up to i:       3    4    6          sum(0, 1) = up[1] - up[-1]   -> no index -1
 slot:     0    3    4    6          4 places: sum(0, 1) = slot[2] - slot[0] = 4 - 0 = 4
 ```
 
-Other problems: 304 Range Sum Query 2D - Immutable, 525 Contiguous Array (count 0 as −1, then look for the same balance), 523 Continuous Subarray Sum, 974 Subarray Sums Divisible by K.
+**Same remainder: a multiple of k** (523):
+- Two balances with the same remainder `% k` differ by a multiple of k. Thus, the numbers between them add up to a multiple of k.
+- A balance that does not change also counts: the numbers between add up to 0, and 0 is a multiple of k.
+
+```text
+k = 6
+nums:          23     2     4
+balance:   0   23    25    29
+% 6:       0    5     1     5      5 comes back: 29 - 23 = 6 = 2 + 4
+```
+
+Other problems: 304 Range Sum Query 2D - Immutable, 525 Contiguous Array (count 0 as −1, then look for the same balance), 974 Subarray Sums Divisible by K.
 
 ---
 
@@ -237,6 +258,59 @@ sumRange(0, 5) = slot 6 - slot 0 = -3 - 0    = -3
 - `.intValue()` is not necessary.
 
 **Next step:** Write the `int[]` version: `slot[i + 1] = slot[i] + nums[i]`, and `return slot[right + 1] - slot[left];`. Then try 304 Range Sum Query 2D - Immutable.
+
+## 523. Continuous Subarray Sum (Medium) — `0523-continuous-subarray-sum.java` · `0523-continuous-subarray-sum.py`
+
+**Takeaway:** Store `balance % k`. If a remainder comes back, the numbers between add up to a multiple of k. The map stores the first index of each remainder (a position, not a count), because the subarray needs 2 or more numbers.
+
+https://leetcode.com/problems/continuous-subarray-sum/
+
+**The problem in short:** Return true if a subarray with 2 or more numbers has a sum that is a multiple of k.
+
+**Method (prefix sum + a map of remainders):**
+1. Before the loop, store remainder 0 with the index −1: the "nothing" value.
+2. `key = key + nums[i]`. Then `keyModByK = key % k`.
+3. If the remainder is already in the map: the length is `i - first index`. If it is 2 or more, return true.
+4. If not: store the remainder with `i`. Never overwrite it: the first index gives the longest subarray.
+5. After the loop, return false.
+
+**Visualization:** `[23, 2, 4, 6, 7]` with k = 6, and `[5, 0, 0, 0]` with k = 3.
+
+```text
+[23, 2, 4, 6, 7], k = 6
+i   key   key % 6   map
+-   0     0         {0: -1}
+0   23    5         {0: -1, 5: 0}
+1   25    1         {0: -1, 5: 0, 1: 1}
+2   29    5         5 is in the map, with 0: 2 - 0 = 2 -> true   (2 + 4 = 6)
+
+[5, 0, 0, 0], k = 3: the balance stays 5
+i   key   key % 3   map
+0   5     2         {0: -1, 2: 0}
+1   5     2         1 - 0 = 1, too short. Keep 2: 0
+2   5     2         2 - 0 = 2 -> true   (0 + 0 = 0, and 0 is a multiple of 3)
+```
+
+**Complexity:** O(n) time: one pass. O(min(n, k)) space: the map has a maximum of one entry for each remainder.
+
+**What the map value means (my review):**
+- 560 counts subarrays. Thus, its map stores how many times each balance appeared (an occurrence). The start is `{0: 1}`.
+- 523 needs the length of a subarray. Thus, its map stores where each remainder first appeared (a position). The start is `{0: -1}` with indices, or `{0: 0}` with counts of items. Use one unit for the start and for the loop.
+
+**Errors that I made:**
+- I started with `put(0, 0)`, a count of items, but in the loop I stored the index `i`: two units in one map. `[2, 4]` with k = 6 gave false, because the distance was 1 − 0 = 1. The real length is 2. With indices, the start is `put(0, -1)`.
+- I wanted to write the new index when a remainder comes back. Keep the first index. With `[1, 2, 2]` and k = 2, the new index gives 2 − 1 = 1 at the end, and the code misses `[2, 2]`.
+
+**Traps:**
+- 0 is a multiple of k. `[0, 0]` with k = 1 is true.
+- A subarray with 1 number does not count: `[5]` with k = 5 is false.
+- Without the "nothing" value, a subarray that starts at index 0 is lost: `[2, 4]` with k = 6.
+- The limits say that the numbers are 0 or more. Thus, `key % k` is never negative. In 974, negative numbers give negative remainders.
+
+**Improvements:**
+- Keep only the remainder: `key = (key + nums[i]) % k`. Then `key` never overflows, also without the limit on the total.
+
+**Next step:** Solve 974 Subarray Sums Divisible by K. It counts subarrays, so its map stores occurrences, like 560. Its numbers can be negative.
 
 ## 560. Subarray Sum Equals K (Medium) — `0560-subarray-sum-equals-k.java` · `0560-subarray-sum-equals-k.py`
 

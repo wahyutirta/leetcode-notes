@@ -59,7 +59,7 @@ Each `.py` file has the same solution in Python 3, with the same steps. You can 
 | [palindrome](palindrome/) | topic: compare the two ends, or expand from the center | 5, 9 |
 | [anagram](anagram/) | topic: get the anagram key, then compare or group by the key | 49, 242 |
 | [top-k](top-k/) | topic: the k most frequent or largest items: a min-heap of size k, or buckets by count | 347, 621, 703, 767, 973, 1046 |
-| [prefix-sum](prefix-sum/) | store each balance (prefix sum); look for `key - k` | 238, 303, 560, 724 |
+| [prefix-sum](prefix-sum/) | store each balance (prefix sum); look for `key - k` | 238, 303, 523, 560, 724 |
 | [running-count](running-count/) | keep one count for the full array; a query changes only the pairs next to its position | 2672 |
 
 ## Problems
@@ -101,6 +101,7 @@ Each `.py` file has the same solution in Python 3, with the same steps. You can 
 | 402 | Remove K Digits | Medium | [stack](stack/) | a stack that goes up; a smaller digit pops the bigger digits before it while removals are left; pop the rest from the top; skip the zeros at the start |
 | 496 | Next Greater Element I | Easy | [stack](stack/) | the stack on `nums2`, a map `value → next greater`; `nums1` reads the map |
 | 503 | Next Greater Element II | Medium | [stack](stack/) | monotonic stack, two rounds with `i % n`; push only in round 1; fill −1 first |
+| 523 | Continuous Subarray Sum | Medium | [prefix-sum](prefix-sum/) | store `balance % k` → the first index; the same remainder again with a length of 2 or more → true |
 | 560 | Subarray Sum Equals K | Medium | [prefix-sum](prefix-sum/) | store each balance; at each index, look for `key - k` |
 | 621 | Task Scheduler | Medium | [top-k](top-k/) | a max-heap of counts and a waiting queue of ready boxes; jump over the empty boxes (or the formula) |
 | 703 | Kth Largest Element in a Stream | Easy | [top-k](top-k/) | a min-heap with only the k largest numbers, as a field of the class; `peek()` is the answer |
@@ -177,7 +178,8 @@ Each `.py` file has the same solution in Python 3, with the same steps. You can 
 - At each index: `key = key + nums[i]`. Look for `key - k`, and add its value to `count`. Then store `key`.
 - Today's balance − earlier balance = `k`. Thus, look for the earlier balance `key - k`.
 - Many range sums (303): make the balances one time, with an extra 0 slot. The sum of `[left, right]` is `slot[right + 1] - slot[left]`.
-- The "nothing" value at the start (238, 303, 560, 724): use it when a range or a subarray can start at index 0. It is 0 for a sum, 1 for a product, and `{0: 1}` in a map of balances. Only 303 needs one extra place (n + 1), because it also reads the sum of all n numbers.
+- The "nothing" value at the start (238, 303, 523, 560, 724): use it when a range or a subarray can start at index 0. It is 0 for a sum, 1 for a product, `{0: 1}` in a map of counts, and `{0: -1}` in a map of first indices (523). Only 303 needs one extra place (n + 1), because it also reads the sum of all n numbers.
+- Same remainder (523): store `balance % k`. Two equal remainders mean that the numbers between add up to a multiple of k. The map stores a position (the first index) when the question needs a length, and an occurrence (how many times) when it asks how many.
 - Pivot (724): the sum before i and the sum after i, without `nums[i]`. With the total: after = total − before − `nums[i]`.
 - Except self (238): the product before i × the product after i. Start the two products at 1. No division.
 
@@ -191,6 +193,7 @@ Each `.py` file has the same solution in Python 3, with the same steps. You can 
 | sorted, pair, palindrome, two lines | two pointers from the two ends |
 | in place, O(1) extra space | read and write pointers |
 | subarray sum, the number of subarrays with the sum k, negative numbers | prefix sum + map: store each balance; look for `key - k` |
+| subarray, multiple of k, at least two elements | prefix sum + map of remainders: store `balance % k` → the first index; start with `{0: -1}` |
 | sorted, find a position or an insert position, O(log n) | binary search with `low` / `high` |
 | linked list: k-th node from the end, middle, cycle | two pointers (a gap, or slow and fast) |
 | linked list: the head can change, or you can remove it | dummy node |
@@ -224,6 +227,7 @@ When I don't know what to loop, I ask: **"What do I do again and again, and how 
 - "each day", "next warmer", "next greater" → each item, from left to right. (739)
 - "next greater" for the values of another array → each number of `nums2` one time with the stack, then each number of `nums1` one time with the map. (496)
 - "subarray", "sum equals k" → each item, and I keep a running sum. (560)
+- "subarray", "multiple of k", "at least two elements" → each item, with a running sum. I store each remainder one time, with its first index. (523)
 - "pivot", "sum to the left", "sum to the right" → each index one time from the left, with the sum before it. (724)
 - "except self", "without division" → two passes: left to right for the product before, right to left for the product after. (238)
 - "two numbers", "sum is target" → each number, and I ask the map for `target - nums[i]`. (1)
@@ -287,6 +291,7 @@ The limits (LeetCode calls them "Constraints") are not noise. Before I code, I r
 - Values up to 10^9, and I add 2 or more of them → the sum can be too large for an `int`. I use `long`. (18)
 - "each answer fits in a 32-bit int" → `int` is safe for the products. I do not need `long`. (238)
 - Negative values are allowed → a sliding window on sums does not work. (560)
+- `0 <= nums[i]` and "the total fits in a 32-bit int" → `key % k` is never negative, and `key` needs no `long`. (523)
 - 0 is allowed → 0 is a normal value. It is not a sign for "not found". (503)
 - 0 is not allowed (`1 <= color`) → I can use 0 to mean "nothing". (2672)
 - The full `int` range (`-2^31 <= x <= 2^31 - 1`) → I check the overflow when I reverse or read digits. (7, 8)
@@ -442,6 +447,7 @@ Each `.py` file does the same steps as its `.java` file. These are the differenc
 - [ ] 49 Group Anagrams: write the counting key (`int[26]` and `Arrays.toString`).
 - [ ] 347 Top K Frequent Elements: write the min-heap with a maximum of `k` numbers (O(n log k)).
 - [ ] 560 Subarray Sum Equals K: I did it again from memory, with one error (`+ 1`, not `+ val`). Next time, test `[1, -1, 1]` with k = 1 before I submit.
+- [ ] 523 Continuous Subarray Sum: solve it again from an empty editor. Test `[2, 4]` with k = 6 and `[5, 0, 0, 0]` with k = 3. Then solve 974 Subarray Sums Divisible by K.
 - [ ] 238 Product of Array Except Self: write the version with one array and no `if`. Start the two products at 1.
 - [ ] 2672 Number of Adjacent Elements With the Same Color: solve it again from an empty editor. Test a query that paints the same color again.
 - [ ] 155 Min Stack: write the version with two `int[]` arrays and one `top` index. Test: pop to empty, then push.

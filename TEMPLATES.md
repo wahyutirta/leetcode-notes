@@ -13,7 +13,7 @@ Before I solve a new problem, I read the template of its group. After I solve it
 |---|---|
 | [A: monotonic stack](#template-a-monotonic-stack) | 402, 496, 503, 739, 853, 901 |
 | [B: heap and top k](#template-b-heap-and-top-k) | 347, 621, 703, 767, 973, 1046 |
-| [C: prefix sum](#template-c-prefix-sum) | 238, 303, 560, 724 |
+| [C: prefix sum](#template-c-prefix-sum) | 238, 303, 523, 560, 724 |
 | [D: two pointers](#template-d-two-pointers) | 4, 5, 11, 15, 16, 18, 26, 27 |
 | [E: math and simulation](#template-e-math-and-simulation) | 6, 7, 8, 9, 12, 13 |
 | [F: hash map](#template-f-hash-map) | 1, 49, 242 |
@@ -153,10 +153,10 @@ IMPROVEMENTS:
 
 ## Template C: prefix sum
 
-Family: [prefix-sum](prefix-sum/). Problems: 303, 724, 238, 560. Next: 523 and 974.
+Family: [prefix-sum](prefix-sum/). Problems: 303, 724, 238, 560, 523. Next: 974.
 
 ```text
-Template C = prefix sum (303, 724, 238, 560, then 523 and 974)
+Template C = prefix sum (303, 724, 238, 560, 523, then 974)
 
 PATTERN: Keep a running sum, so you never add the same numbers two times.
 SIGNALS: "sum of the range [left, right]", "left sum equals right sum",
@@ -170,6 +170,11 @@ FIRST: write what the stored sum means, in one sentence.
     after i, without nums[i] (724, 238)     after[n-1] = 0  after[i] = after[i+1] + nums[i+1]
     extra 0 slot (303)                      slot[0] = 0     slot[i+1] = slot[i] + nums[i]
     For a product (238): start at 1, and use * instead of +.
+
+SECOND, for a map: decide what the map value means.
+    the question asks               the map value                  start
+    how many subarrays (560, 974)   how many times (occurrence)    {0: 1}
+    a length (523)                  the first index (position)     {0: -1}
 
 CORE CODE (no shared skeleton):
     303 Range Sum Query: n + 1 places
@@ -192,7 +197,11 @@ CORE CODE (no shared skeleton):
         count += map.getOrDefault(balance - k, 0);            // look first
         map.put(balance, map.getOrDefault(balance, 0) + 1);   // then store
 
-    523 Continuous Subarray Sum: ______ (fill after you solve it)
+    523 Continuous Subarray Sum: a map of remainders -> the first index, {0: -1} first
+        key += nums[i];
+        Integer first = map.get(key % k);
+        if (first != null) { if (i - first >= 2) return true; }   // the same remainder again
+        else map.put(key % k, i);                                 // only the first index
     974 Subarray Sums Divisible by K: ______ (fill after you solve it)
 
 TRAPS:
@@ -201,10 +210,13 @@ TRAPS:
     - If the start is "nothing", the step adds the neighbor (nums[i - 1]),
       not nums[i].
     - 560: add the map value, not 1.
+    - 523: one unit in the map. Indices: start {0: -1}. Counts of items: {0: 0}.
+    - 523: do not overwrite the first index. It gives the longest subarray.
     - Negative numbers: a sliding window fails. A prefix sum works.
 
 IMPROVEMENTS:
     - 724: no arrays. after = total - before - nums[i]. 4 ms instead of 126 ms.
+    - 523: key = (key + nums[i]) % k. Then key never overflows.
 ```
 
 ## Template D: two pointers
@@ -697,3 +709,5 @@ A template cannot give these. Each one is a fact or a formula to remember, becau
 11. **Cooldown formula (621):** `max(tasks.length, (most − 1) × (n + 1) + ties)`.
 12. **Possible or not (767):** a letter can have a maximum of `(length + 1) / 2` copies.
 13. **How many rounds (17, 22):** the outer loop count is the length of one finished result: `digits.length()` in 17, `2n` in 22.
+14. **Same remainder (523):** two balances with the same remainder `% k` differ by a multiple of k. Thus, the numbers between them add up to a multiple of k.
+15. **Occurrence or position (560, 523):** before you write a map of balances, decide what its value means: how many times (to count subarrays, start `{0: 1}`), or the first index (to check a length, start `{0: -1}`).

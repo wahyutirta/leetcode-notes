@@ -530,6 +530,19 @@ Test: sum(2, 5) -> -1
 ```
 
 ```text
+523 Continuous Subarray Sum (Medium)
+
+[23, 2, 4, 6, 7], k = 6        map: remainder -> the first index, start {0: -1}
+i = 0:  23 % 6 = 5    store 5: 0
+i = 1:  25 % 6 = 1    store 1: 1
+i = 2:  29 % 6 = 5    5 is there, with 0: 2 - 0 = 2  ->  true   (2 + 4 = 6)
+
+Map:  a length is needed -> store a position (the first index), not a count.
+Trap: one unit: indices -> {0: -1}. Don't overwrite: the first index is the longest.
+Test: [5, 0, 0, 0], 3 -> true      [5], 5 -> false
+```
+
+```text
 560 Subarray Sum Equals K (Medium)
 
 [1, 1, 1], k = 2               the map starts as {0: 1}
