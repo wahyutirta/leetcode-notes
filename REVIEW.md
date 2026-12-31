@@ -266,7 +266,7 @@ Problems: 238, 303, 523, 560, 724. Family: [prefix-sum](prefix-sum/).
 | the sum after i, without `nums[i]` (724) | `after[n - 1] = 0` | `after[i] = after[i + 1] + nums[i + 1]` |
 | an extra 0 slot: `slot[i + 1]` is the sum up to i (303) | `slot[0] = 0` | `slot[i + 1] = slot[i] + nums[i]` |
 
-- If the start is 0 ("nothing before" or "nothing after"), the step adds the neighbor, not `nums[i]`.
+- Look at what the sum at `i` means, not at the start value. If it does not include `nums[i]` (724, 238), the step uses the neighbor: `nums[i - 1]` for before, `nums[i + 1]` for after. If the step makes a sum that includes `nums[i]` (303, 560), it adds `nums[i]`.
 - A fast check: write index 1 by hand. `before[1]` must be `nums[0]`, and `up[1]` must be `nums[0] + nums[1]`.
 - For products, the same table works, but the start is 1, not 0: 1 is "nothing" for a product (238).
 
